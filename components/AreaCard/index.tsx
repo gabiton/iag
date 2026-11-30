@@ -2,7 +2,7 @@ import { Icon } from "../Icon";
 
 const blockClass = "AreaCard";
 
-export const AreaCard = ({ children }: { children: React.ReactNode }) => {
+export const AreaCard = () => {
     return (
         <div className={blockClass}>
             <div className="AreaCard__icon">

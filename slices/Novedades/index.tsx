@@ -9,7 +9,7 @@ import { Desktop, Mobile } from "../../components/Layout/Container/Responsive";
 
 const blockClass = "novedades";
 
-export const Novedades = ({ children }: { children: React.ReactNode }) => {
+export const Novedades = () => {
     const swiperRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {

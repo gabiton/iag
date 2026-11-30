@@ -2,7 +2,7 @@ import { Icon } from "@/components/Icon";
 
 const blockClass = "Newsletter";
 
-export const Newsletter = ({ children }: { children: React.ReactNode }) => {
+export const Newsletter = () => {
     return (
         <div className={blockClass}>
             <div className="container">

@@ -1,5 +1,16 @@
 import { isFilled } from "@prismicio/client";
-import type { Content } from "@prismicio/client";
+
+type SiteSettingsData = {
+    menu_items: Array<{
+        label: string | null;
+        link: Parameters<typeof isFilled.link>[0];
+    }>;
+    social_links: Array<{
+        network: string | null;
+        url: Parameters<typeof isFilled.link>[0];
+        handle: string | null;
+    }>;
+};
 
 export type SocialNetwork = "facebook" | "x" | "instagram" | "youtube" | "tiktok";
 
@@ -38,7 +49,7 @@ const socialNetworks: SocialNetwork[] = [
     "tiktok",
 ];
 
-export function mapSiteSettings(data: Content.SettingsDocument["data"]) {
+export function mapSiteSettings(data: SiteSettingsData) {
     const menuItems = data.menu_items
         .filter((item) => item.label)
         .map((item) => ({

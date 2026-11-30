@@ -2,7 +2,7 @@ import { Icon } from "../Icon";
 
 const blockClass = "EventCard";
 
-export const EventCard = ({ children }: { children: React.ReactNode }) => {
+export const EventCard = () => {
     return (
         <div className="EventCard">
             <div className="EventCard__top">

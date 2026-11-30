@@ -2,7 +2,7 @@ import { AreaCard } from "@/components/AreaCard";
 
 const blockClass = "Areas";
 
-export const Areas = ({ children }: { children: React.ReactNode }) => {
+export const Areas = () => {
     return (
         <div className={blockClass}>
             <div className="container">
