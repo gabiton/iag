@@ -1,0 +1,149 @@
+@use "sass:math";
+@use "./variables" as *;
+@use "./functions" as *;
+
+/* Text Block Custom Style */
+
+@mixin text_block() {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        @include fontsizes(h1);
+    }
+
+    h2 {
+        @include fontsizes(h2);
+    }
+
+    h3 {
+        @include fontsizes(h3);
+    }
+
+    h4 {
+        @include fontsizes(h4);
+    }
+
+    h5 {
+        @include fontsizes(h5);
+    }
+
+    h6 {
+        @include fontsizes(h6);
+    }
+
+    ul,
+    ol {
+        padding-left: 15px;
+        margin-bottom: 28px;
+        line-height: 1.6;
+    }
+
+    ul {
+        margin-left: 15px;
+        li {
+            list-style: disc;
+        }
+    }
+
+    a:not(.button) {
+        color: $brand_blue;
+        transition: 0.3s;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    blockquote {
+        padding-left: 30px;
+        border-left: 3px solid $brand_blue;
+
+        p {
+            @include fontsizes(h4);
+        }
+    }
+
+    img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        margin: 0 0 28px 0;
+    }
+
+    .alignleft {
+        float: left;
+        max-width: 50%;
+        margin-right: 30px;
+
+        @include responsive("mobile-h") {
+            max-width: 100%;
+        }
+    }
+
+    .aligncenter {
+        margin: 30px auto;
+        display: block;
+    }
+
+    .alignright {
+        float: right;
+        max-width: 50%;
+        margin-left: 30px;
+
+        @include responsive("mobile-h") {
+            max-width: 100%;
+        }
+    }
+}
+.text_block {
+    @include text_block();
+}
+
+@mixin inputs() {
+    height: 40px;
+    line-height: 40px;
+    background: none;
+    padding: 0 25px;
+    @include fontsizes(h6);
+    color: $text_primary;
+
+    &::placeholder {
+        color: $border_navigation;
+    }
+}
+
+@mixin body {
+    font-size: 18px;
+    line-height: math.div(30, 18);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    font-family: $default-font;
+}
+@mixin bodys {
+    font-size: 16px;
+    line-height: math.div(24, 16);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+}
+@mixin label {
+    font-size: 14px;
+    line-height: math.div(20, 14);
+    font-weight: 500;
+}
+@mixin action {
+    font-size: 14px;
+    line-height: math.div(20, 14);
+    font-weight: 500;
+    font-family: $secondary-font;
+}
+@mixin legal {
+    font-size: 12px;
+    line-height: math.div(16, 12);
+    font-weight: 400;
+}

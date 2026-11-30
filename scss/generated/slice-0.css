@@ -1,0 +1,219 @@
+@charset "UTF-8";
+.image-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+.image-background img,
+.image-background video,
+.image-background iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-background:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: "";
+}
+
+/* 
+Responsive between
+Ej: @include responsiveB('mobile-v', 'mobile-h'){
+*/
+/*
+tr( duracion, propiedades, delay)
+*/
+/*
+tre( duracion, propiedades, delay)
+a diferencia de tr(), tre tiene un easign aplicado que hace la animacion mas natural
+*/
+/*
+fade( x, y, defaulttransition, delay );
+Añade transformacion x e y, y opacity 0 al elemento.
+Se pueden pasar valores negativos, por ejemplo, para desplazar x hacia la izquierda
+Tambien se puede pasar un porcentaje
+defaulttransition aplica la variable $transition-default definida en _variables.scss
+delay aplica un delay multiplicando el valor por $transition-default-delay para hacer aparecer los elementos de forma escalonada
+*/
+.in {
+  --fade-opacity: 1;
+  --fade-transform: translateX(0px) translateY(0px);
+  --p100: 100%;
+  --p0: 0%;
+  --v1: 1;
+  --v0: 0;
+}
+
+/*
+fadein();
+Aplica transformX(0px), transformY(0px) y opacity 1 para hacer aparecer el objecto
+*/
+/*
+Se usa igual que fade, pero crea un loop para animar los elementos de forma ordenada
+*/
+/*
+Use:
+@if editor() {
+  font-size: 90px;
+}
+*/
+/* Text Block Custom Style */
+.text_block h1,
+.text_block h2,
+.text_block h3,
+.text_block h4,
+.text_block h5,
+.text_block h6 {
+  margin-bottom: 20px;
+}
+.text_block h1 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(120px, 120px + 0 * 100vw, 120px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.0833333333;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.text_block h2 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(34px, -6.2px + 0.067 * 100vw, 64px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.125;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.text_block h3 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(25px, -5.6px + 0.051 * 100vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.text_block h4 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(18px, -0.6px + 0.031 * 100vw, 32px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.text_block h5 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(18px, 12.6px + 0.009 * 100vw, 22px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.3636363636;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.text_block h6 {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(16px, 10.6px + 0.009 * 100vw, 20px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.text_block ul,
+.text_block ol {
+  padding-left: 15px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.text_block ul {
+  margin-left: 15px;
+}
+.text_block ul li {
+  list-style: disc;
+}
+.text_block a:not(.button) {
+  color: #007ec2;
+  transition: 0.3s;
+}
+.text_block a:not(.button):hover {
+  text-decoration: underline;
+}
+.text_block blockquote {
+  padding-left: 30px;
+  border-left: 3px solid #007ec2;
+}
+.text_block blockquote p {
+  font-family: "Clan", sans-serif;
+  font-size: clamp(18px, -0.6px + 0.031 * 100vw, 32px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.text_block img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: 0 0 28px 0;
+}
+.text_block .alignleft {
+  float: left;
+  max-width: 50%;
+  margin-right: 30px;
+}
+@media only screen and (max-width: 750px) {
+  .text_block .alignleft {
+    max-width: 100%;
+  }
+}
+.text_block .aligncenter {
+  margin: 30px auto;
+  display: block;
+}
+.text_block .alignright {
+  float: right;
+  max-width: 50%;
+  margin-left: 30px;
+}
+@media only screen and (max-width: 750px) {
+  .text_block .alignright {
+    max-width: 100%;
+  }
+}
+
+.HomeHero {
+  height: 100dvh;
+  background: #002c65;
+  color: #ffffff;
+}
+.HomeHero .container {
+  height: 100dvh;
+  align-items: center;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.HomeHero .container__content {
+  max-width: 870px;
+}
+.HomeHero .container h1 {
+  margin-bottom: 40px;
+}
+.HomeHero .container p {
+  max-width: 740px;
+  margin: 0 auto;
+}
+.HomeHero__buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}

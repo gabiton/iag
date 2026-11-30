@@ -1,0 +1,124 @@
+@use "../block" as *;
+
+.pageContent {
+    min-height: calc(100dvh - 370px);
+}
+
+.tag {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    border-radius: 4px;
+    height: 30px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    border: 1px solid $border_control;
+    background: $background_light-base;
+
+    &--white {
+        border-color: $border_control;
+        background: $background_light-base;
+        color: $text_primary;
+    }
+    &--lime {
+        border-color: $area_grass-accent;
+        background: $surface_grass;
+        color: $area_grass-accent;
+    }
+    &--blue {
+        border-color: $brand_cyan;
+        background: $surface_cyan;
+        color: $brand_cyan;
+    }
+    &--green {
+        border-color: $area_grass-accent;
+        background: $surface_green;
+        color: $area_grass-accent;
+    }
+    &--dblue {
+        border-color: $area_cyan-accent;
+        background: $surface_blue;
+        color: $area_cyan-accent;
+    }
+    &--orange {
+        border-color: $area_orange-accent;
+        background: $surface_orange;
+        color: $area_orange-accent;
+    }
+    &--purple {
+        border-color: $area_purple-accent;
+        background: $surface_purple;
+        color: $area_purple-accent;
+    }
+    &--pink {
+        border-color: $area_magent-accent;
+        background: $surface_magent;
+        color: $area_magent-accent;
+    }
+    &--yellow {
+        border-color: $area_yellow-accent;
+        background: $surface_yellow;
+        color: $area_yellow-accent;
+    }
+}
+
+.swiper-nav {
+    display: flex;
+    gap: 8px;
+    button {
+        width: 48px;
+        aspect-ratio: 1;
+        border-radius: 6px;
+        background: $surface_page;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid $border_divider;
+        cursor: pointer;
+        &:first-child {
+            transform: scaleX(-1);
+        }
+    }
+}
+
+.block-top {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    h2 {
+        max-width: 740px;
+    }
+    p {
+        max-width: 640px;
+    }
+    &--left {
+        justify-content: flex-start;
+        text-align: left;
+        align-items: flex-start;
+    }
+}
+
+.vermas {
+    margin-top: 48px;
+    @include action;
+    text-transform: uppercase;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    line-height: 1;
+    transition: 0.3s;
+}
+
+figure {
+    img {
+        display: block;
+        object-fit: cover;
+    }
+}

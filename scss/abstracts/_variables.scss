@@ -1,0 +1,124 @@
+/// @type List
+$default-font: var(--font-inter), sans-serif;
+$secondary-font: "Clan", sans-serif;
+
+$white: #fff;
+$black: #000;
+
+// Default.tokens.json
+$background_light-base: #ffffff;
+$background_light-grey: #edf2f6;
+$background_dark-grey: #141415;
+$background_dark-blue: #012d57;
+$background_dark-blue-secondary: #01498d;
+
+$brand_blue: #007ec2;
+$brand_cyan: #05baee;
+$brand_green: #90c479;
+$brand_lime: #bbce00;
+$brand_navy: #001f47;
+
+$border_divider: #d8e2e9;
+$border_card: #cad3d9;
+$border_navigation: #b4bcc2;
+$border_article: #959ca1;
+$border_control: #747a7e;
+$border_active: #0062bd;
+
+$text_article-title: #000b19;
+$text_body: #3d4042;
+$text_helper: #0062bd;
+$text_label: #27282a;
+$text_muted: #64696d;
+$text_primary: #141415;
+$text_secondary: #64696d;
+$text_hero-dark: #012d57;
+$text_article-dark: #000b19;
+$text_input-dark: #012241;
+
+$area_cyan-accent: #009cc9;
+$area_blue-accent: #007ec2;
+$area_purple-accent: #984ed9;
+$area_magent-accent: #d94cc1;
+$area_orange-accent: #ea5f15;
+$area_yellow-accent: #dcaa2f;
+$area_grass-accent: #66a14d;
+
+$surface_page: #f9fcff;
+$surface_cyan: #ecfaff;
+$surface_blue: #ecfaff;
+$surface_purple: #f4e7ff;
+$surface_magent: #ffedfc;
+$surface_red: #f9f1f1;
+$surface_orange: #ffede4;
+$surface_yellow: #fff3d4;
+$surface_green: #f4ffef;
+$surface_grass: #f4ffef;
+
+$button_default: #007ec2;
+$button_hover: #0062bd;
+
+// Token alias: text.inverse -> surface.page
+$text_inverse: $surface_page;
+
+/// @type Length
+$site-widths: (
+    "full-width": 100%,
+    "max-width": 1440px, //Site width without padding
+) !default;
+
+$site-padding: 48px;
+$site-padding-mobile: 20px;
+
+$font-sizes: (
+    "h1": 120px,
+    "h2": 64px,
+    "h3": 40px,
+    "h4": 32px,
+    "h5": 22px,
+    "h6": 20px,
+    "h7": 12px,
+) !default;
+
+$font-sizes-mobile: (
+    "h1": 120px,
+    "h2": 34px,
+    "h3": 25px,
+    "h4": 18px,
+    "h5": 18px,
+    "h6": 16px,
+    "h7": 12px,
+) !default;
+
+$font-weights: (
+    "light": 300,
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "demi": 600,
+    "bold": 700,
+) !default;
+
+/// @prop {String} keys - Keys are identifiers mapped to a given length
+/// @prop {Map} values - Values are actual breakpoints expressed in pixels
+
+$breakpoints: (
+    "menu-bp": 900px,
+    "mobile-v": 600px,
+    "mobile-h": 750px,
+    "tablet-v": 900px,
+    "tablet-h": 1050px,
+    "desktop-s": 1200px,
+    "desktop": 1440px,
+) !default;
+
+$breakpoints-cols: (
+    "sm": 600px,
+    "md": 900px,
+    "lg": 1050px,
+    "xl": 1200px,
+);
+
+$transition-default: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+$transition-default-delay: 0.2s;
+$block-breakpoint: "mobile-h";

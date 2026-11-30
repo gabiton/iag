@@ -1,0 +1,20 @@
+<svg width="632" height="551" viewBox="0 0 632 551" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-40" y="-40" width="712" height="559"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(20px);clip-path:url(#bgblur_0_313_4303_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="40">
+
+<g filter="url(#filter1_f_313_4303)">
+<rect x="150.5" y="108" width="349" height="363" rx="174.5" fill="url(#paint0_linear_313_4303)"/>
+</g>
+
+</g>
+<defs>
+<filter id="filter1_f_313_4303" x="70.5" y="28" width="509" height="523" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_313_4303"/>
+</filter>
+<linearGradient id="paint0_linear_313_4303" x1="325" y1="108" x2="325" y2="471" gradientUnits="userSpaceOnUse">
+<stop stop-color="#05BAEE"/>
+<stop offset="1" stop-color="#036A88" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

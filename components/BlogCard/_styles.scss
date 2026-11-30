@@ -1,0 +1,20 @@
+@use "../../scss/block" as *;
+
+.BlogCard {
+    background: $white;
+    border: 1px solid $border-card;
+    padding: 24px;
+    border-radius: 16px;
+    figure {
+        margin-bottom: 16px;
+        img {
+            aspect-ratio: 368/280;
+            border-radius: 8px;
+        }
+    }
+    &__tags {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 16px;
+    }
+}

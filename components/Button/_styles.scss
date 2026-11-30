@@ -1,0 +1,35 @@
+@use "../../scss/block" as *;
+
+.button {
+    background: $button_default;
+    color: $text_inverse;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: 4px;
+    font-family: $secondary-font;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-block;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &--white {
+        background: $background_light-base;
+        color: $text_primary;
+    }
+
+    &--green {
+        background: $brand_green;
+    }
+
+    &--outline {
+        background: $surface_page;
+        border: 1px solid $border_divider;
+        color: $text_primary;
+    }
+}

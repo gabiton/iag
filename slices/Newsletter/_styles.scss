@@ -1,0 +1,73 @@
+@use "../../scss/block" as *;
+
+.Newsletter {
+    padding-bottom: 24px;
+    &__content {
+        background: var(
+            --gradient-dark-blue,
+            linear-gradient(
+                270deg,
+                var(--text-hero-dark, #012d57) 0%,
+                var(--brand-blue, #007ec2) 100%
+            )
+        );
+        padding: 48px;
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        border-radius: 16px;
+
+        &__left {
+            color: $white;
+            max-width: 460px;
+            h2 {
+                margin-bottom: 16px;
+            }
+            p {
+                font-size: 16px;
+            }
+        }
+        form {
+            background: $background_dark-blue;
+            border-radius: 8px;
+            border: 1px solid $brand_blue;
+            width: 100%;
+            max-width: 632px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            input {
+                height: 48px;
+                background: none;
+                padding-left: 16px;
+                font-size: 16px;
+                color: $white;
+                border: none;
+                width: 100%;
+
+                &:focus {
+                    outline: none;
+                }
+            }
+            ::placeholder {
+                color: $white;
+            }
+            button {
+                border-radius: 8px;
+                aspect-ratio: 1;
+                height: 48px;
+                display: flex;
+                justify-content: center;
+                color: $white;
+                background: $brand_blue;
+                align-items: center;
+                cursor: pointer;
+                transition: 0.3s;
+                &:hover {
+                    background: $brand_cyan;
+                }
+            }
+        }
+    }
+}

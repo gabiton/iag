@@ -1,0 +1,30 @@
+@use "../../../scss/block" as *;
+
+.header {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    .container {
+        justify-content: space-between;
+        display: flex;
+        align-items: center;
+    }
+
+    &__right {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+
+        &__search {
+            width: 48px;
+            aspect-ratio: 1;
+            border-radius: 4px;
+            background: $border_divider;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}

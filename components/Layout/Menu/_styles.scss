@@ -1,0 +1,15 @@
+@use "../../../scss/block" as *;
+
+.main-menu {
+    &__menu {
+        display: flex;
+        gap: 48px;
+        align-items: center;
+        margin-right: 24px;
+        a {
+            @include action;
+            color: $text_inverse;
+            text-transform: uppercase;
+        }
+    }
+}

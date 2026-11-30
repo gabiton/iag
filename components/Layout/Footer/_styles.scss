@@ -1,0 +1,102 @@
+@use "../../../scss/block" as *;
+
+.footer {
+    &__content {
+        padding: 96px 48px 48px;
+        background: $white;
+        border-radius: 32px;
+
+        h4 {
+            @include action;
+            border-bottom: 1px solid $border_divider;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+        &__top {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 96px;
+            &__col {
+                width: 25%;
+                ul {
+                    display: flex;
+                    flex-direction: column;
+                    a {
+                        color: $text_secondary;
+                        font-weight: 500;
+                        font-size: 14px;
+                        font-family: $secondary-font;
+                    }
+                }
+            }
+        }
+        &__socialrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 96px;
+            border-bottom: 1px solid $border_divider;
+            &__left {
+            }
+            &__social {
+                width: 25%;
+                &__networks {
+                    display: flex;
+                    gap: 24px;
+                    align-items: center;
+                    a {
+                        display: block;
+                    }
+                }
+            }
+        }
+        &__copy {
+            padding-top: 38px;
+            align-items: center;
+            display: flex;
+            > * {
+                width: 33%;
+            }
+            p {
+                font-size: 12px;
+                text-align: center;
+                margin: 0 !important;
+            }
+            .by {
+                color: $text_primary;
+                text-align: right;
+                a {
+                    color: $text_primary;
+                    transition: 0.3s;
+                    &:hover {
+                        color: $brand_blue;
+                    }
+                }
+            }
+            path[fill="#F9FCFF"] {
+                fill: $brand_navy;
+            }
+        }
+    }
+    &__legal {
+        padding-top: 48px;
+        padding-bottom: 48px;
+        display: flex;
+        justify-content: center;
+        ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            a {
+                color: $text_body;
+                font-size: 12px;
+                transition: 0.3s;
+                &:hover {
+                    color: $brand_blue;
+                }
+            }
+        }
+    }
+}

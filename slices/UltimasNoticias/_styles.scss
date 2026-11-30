@@ -1,0 +1,52 @@
+@use "../../scss/block" as *;
+
+.UltimasNoticias {
+    &__swiper {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 64px 100px 0 rgba(177, 217, 255, 0.6);
+
+        .tag {
+            top: 40px;
+            left: 40px;
+            position: absolute;
+            z-index: 1;
+        }
+        &__nav {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1;
+        }
+        &__content {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            max-width: 578px;
+            color: $text_inverse;
+            h2 {
+                margin-bottom: 16px;
+            }
+            .button__cont {
+                margin-top: 16px;
+            }
+        }
+        .swiper-slide {
+            position: relative;
+            aspect-ratio: 1280/696;
+        }
+        figure {
+            @include image-background;
+            &:after {
+                content: "";
+                @include absolute;
+                background: linear-gradient(
+                    to bottom,
+                    rgba($background_dark-grey, 0) 0%,
+                    rgba($background_dark-grey, 0.7) 100%
+                );
+            }
+        }
+    }
+}

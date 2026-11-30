@@ -1,0 +1,22 @@
+@use "../../scss/block" as *;
+
+.novedades {
+    padding-top: 96px;
+    padding-bottom: 96px;
+    position: relative;
+    overflow: hidden;
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    .swiper {
+        overflow: visible;
+        @include responsiveMin("tablet-v") {
+            display: none;
+        }
+        .swiper-slide {
+            max-width: 400px;
+        }
+    }
+}
