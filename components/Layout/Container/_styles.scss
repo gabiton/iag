@@ -17,7 +17,7 @@
 
     &--large {
         max-width: map.get($site-widths, max-width) + $site-padding * 2 +
-            48px +48px;
+            48px + 48px;
     }
 
     &.flex {
