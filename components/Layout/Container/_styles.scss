@@ -15,6 +15,11 @@
         margin-top: rv(20px, 30px);
     }
 
+    &--large {
+        max-width: map.get($site-widths, max-width) + $site-padding * 2 +
+            48px +48px;
+    }
+
     &.flex {
         display: flex;
         gap: 32px;

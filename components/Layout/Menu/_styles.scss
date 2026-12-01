@@ -1,6 +1,12 @@
 @use "../../../scss/block" as *;
 
 .main-menu {
+    --color: #{$text_inverse};
+
+    body:has(.has-darkheader) & {
+        --color: #{$text_input_dark};
+    }
+
     &__menu {
         display: flex;
         gap: 48px;
@@ -8,7 +14,7 @@
         margin-right: 24px;
         a {
             @include action;
-            color: $text_inverse;
+            color: var(--color);
             text-transform: uppercase;
         }
     }

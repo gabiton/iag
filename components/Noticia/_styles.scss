@@ -1,0 +1,100 @@
+@use "../../scss/block" as *;
+
+.Noticia {
+    padding-top: 176px;
+    padding-bottom: 32px;
+    &__content {
+        background: linear-gradient(
+            180deg,
+            #fff 80%,
+            rgba(255, 255, 255, 0) 100%
+        );
+
+        border-radius: 32px 32px;
+        padding: 48px;
+        &__tags {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+        &__image {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 80px;
+            position: relative;
+            img {
+                aspect-ratio: 1280/698;
+                width: 100%;
+            }
+            .swiper-nav {
+                position: absolute;
+                bottom: 40px;
+                right: 40px;
+                z-index: 10;
+            }
+        }
+        &__daterow {
+            padding-top: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            &__date {
+            }
+            &__share {
+            }
+        }
+        &__content {
+            border-top: 1px solid $border_divider;
+            border-bottom: 1px solid $border_divider;
+            display: flex;
+            gap: 44px;
+
+            &__sidebar {
+                padding-top: 40px;
+                padding-bottom: 40px;
+                width: 416px;
+                &__authors {
+                    margin-top: 24px;
+                    margin-bottom: 64px;
+                    &__author {
+                        display: flex;
+                        align-items: center;
+                        gap: 16px;
+                        padding: 8px 0;
+                        &:not(:last-child) {
+                            border-bottom: 1px solid $border_divider;
+                        }
+                        figure {
+                            width: 48px;
+                            img {
+                                display: block;
+                                border-radius: 100%;
+                                aspect-ratio: 1;
+                                object-fit: cover;
+                            }
+                        }
+                    }
+                }
+                &__downloads {
+                    margin-top: 16px;
+                }
+            }
+            &__main {
+                width: 820px;
+                border-left: 1px solid $border_divider;
+                padding: 80px;
+            }
+        }
+    }
+
+    &__related {
+        padding-bottom: 80px;
+        &__top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+    }
+}

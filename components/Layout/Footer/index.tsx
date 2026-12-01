@@ -16,7 +16,7 @@ export function Footer({
 }) {
     return (
         <footer className="footer">
-            <div className="container">
+            <div className="container container--large">
                 <div className="footer__content">
                     <div className="footer__content__top">
                         <div className="footer__content__top__col">

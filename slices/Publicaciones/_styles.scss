@@ -1,0 +1,169 @@
+@use "../../scss/block" as *;
+
+.Publicaciones {
+    &__hero {
+        padding-top: 245px;
+        background: $brand_blue;
+        padding-bottom: 760px;
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+        h1 {
+            color: $white;
+            max-width: 720px;
+            margin-top: 16px;
+        }
+
+        &--author {
+            background: none;
+        }
+        &__author {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            width: 100%;
+            figure {
+                width: 104px;
+                img {
+                    aspect-ratio: 1;
+                    border-radius: 100%;
+                    border: 2px solid $surface_cyan;
+                    display: block;
+                }
+            }
+            h1 {
+                font-size: 40px;
+                color: $text_primary;
+            }
+            .position {
+                font-size: 16px;
+            }
+            &__social {
+                margin-left: auto;
+                display: flex;
+                gap: 16px;
+            }
+        }
+
+        &--areas {
+            background: var(
+                --gradient-green,
+                linear-gradient(180deg, $surface_page 23%, $brand_green 100%)
+            );
+
+            .container {
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                h1 {
+                    color: $text_primary;
+                }
+                p {
+                    margin-top: 24px;
+                    max-width: 848px;
+                }
+            }
+        }
+    }
+    &__content {
+        margin-top: -600px;
+        padding-bottom: 60px;
+        &__box {
+            background: $white;
+            padding: 48px;
+            border-radius: 32px;
+        }
+        &__filter {
+            display: flex;
+            gap: 16px;
+            border-bottom: 1px solid $border_divider;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            .select {
+                flex: 1;
+            }
+            .input {
+                flex: 2;
+            }
+            .select,
+            .input {
+                background: $surface_page;
+                height: 44px;
+                border: 1px solid $border_divider;
+                box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 14px;
+            }
+            .select {
+                font-size: 16px;
+                color: $border_control;
+            }
+            .input {
+                input {
+                    width: 100%;
+                    font-size: 16px;
+                    color: $border_control;
+                    background: none;
+                    border: none;
+                    &:focus {
+                        outline: none;
+                    }
+                }
+            }
+        }
+        &__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        &__pagination {
+            margin-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            &__nav {
+                display: flex;
+                gap: 16px;
+            }
+            &__count {
+                font-size: 16px;
+            }
+        }
+        &__list {
+            display: flex;
+            flex-direction: column;
+            &__colsnames {
+                display: flex;
+                gap: 16px;
+                .lab {
+                    font-size: 12px;
+                    color: $text_muted;
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-family: $secondary-font;
+                    &:nth-child(1) {
+                        width: 50%;
+                    }
+                    &:nth-child(2) {
+                        width: 10%;
+                    }
+                    &:nth-child(3) {
+                        width: 20%;
+                    }
+                    &:nth-child(4) {
+                        width: 20%;
+                    }
+                    &:nth-child(5) {
+                        width: 20%;
+                    }
+                }
+            }
+        }
+    }
+}

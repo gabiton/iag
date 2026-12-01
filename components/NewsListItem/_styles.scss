@@ -1,0 +1,35 @@
+@use "../../scss/block" as *;
+
+.NewsListItem {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid $border_article;
+    align-items: center;
+    h3 {
+        width: 50%;
+    }
+    &__date {
+        @include label;
+        width: 10%;
+    }
+    &__area {
+        width: 20%;
+        display: flex;
+        justify-content: flex-start;
+    }
+    &__cat {
+        width: 20%;
+        display: flex;
+        justify-content: flex-start;
+    }
+    &__dl {
+        width: 20%;
+        display: flex;
+        justify-content: flex-end;
+        a {
+            @include action;
+            color: $text_primary;
+        }
+    }
+}

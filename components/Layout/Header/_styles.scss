@@ -12,6 +12,11 @@
         align-items: center;
     }
 
+    body:has(.has-darkheader) & {
+        path[fill="#F9FCFF"] {
+            fill: $brand_navy;
+        }
+    }
     &__right {
         display: flex;
         gap: 24px;
