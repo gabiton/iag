@@ -221,6 +221,61 @@ export interface NovedadesDocumentDataAuthorsItem {
 }
 
 /**
+ * Item in *Novedades → Galería*
+ */
+export interface NovedadesDocumentDataGalleryItem {
+	/**
+	 * Imagen field in *Novedades → Galería*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.gallery[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+}
+
+/**
+ * Item in *Novedades → Descargas*
+ */
+export interface NovedadesDocumentDataDownloadsItem {
+	/**
+	 * Título field in *Novedades → Descargas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.downloads[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Archivo field in *Novedades → Descargas*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.downloads[].file
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	file: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Novedades → Relacionadas*
+ */
+export interface NovedadesDocumentDataRelatedItem {
+	/**
+	 * Novedad field in *Novedades → Relacionadas*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.related[].novedad
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	novedad: ContentRelationshipFieldWithData<[{"fields":["title",{"fields":["image"],"id":"gallery"},"meta_image"],"id":"novedades"}]>;
+}
+
+/**
  * Content for Novedades documents
  */
 interface NovedadesDocumentData {
@@ -277,7 +332,62 @@ interface NovedadesDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	authors: prismic.GroupField<Simplify<NovedadesDocumentDataAuthorsItem>>;/**
+	authors: prismic.GroupField<Simplify<NovedadesDocumentDataAuthorsItem>>;
+	
+	/**
+	 * Galería field in *Novedades*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.gallery[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	gallery: prismic.GroupField<Simplify<NovedadesDocumentDataGalleryItem>>;
+	
+	/**
+	 * Texto intro field in *Novedades*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Texto cuerpo field in *Novedades*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.body
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Descargas field in *Novedades*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.downloads[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	downloads: prismic.GroupField<Simplify<NovedadesDocumentDataDownloadsItem>>;
+	
+	/**
+	 * Relacionadas field in *Novedades*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.related[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	related: prismic.GroupField<Simplify<NovedadesDocumentDataRelatedItem>>;/**
 	 * Meta Title field in *Novedades*
 	 *
 	 * - **Field Type**: Text
@@ -348,6 +458,9 @@ declare module "@prismicio/client" {
 			NovedadesDocumentDataSlicesSlice,
 			NovedadesDocumentDataCategoriesItem,
 			NovedadesDocumentDataAuthorsItem,
+			NovedadesDocumentDataGalleryItem,
+			NovedadesDocumentDataDownloadsItem,
+			NovedadesDocumentDataRelatedItem,
 			AllDocumentTypes
 		}
 	}

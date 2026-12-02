@@ -14,9 +14,14 @@ const blockClass = "Noticia";
 type NoticiaProps = {
     title?: string;
     text?: ReactNode;
+    gallery?: ReactNode;
+    sidebar?: ReactNode;
+    related?: ReactNode;
+    tags?: ReactNode;
+    date?: string;
 };
 
-export const Noticia = ({ title, text }: NoticiaProps) => {
+export const Noticia = ({ title, text, gallery, sidebar, related, tags, date }: NoticiaProps) => {
     const swiperRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
     const prevButtonRef = useRef<HTMLButtonElement>(null);
@@ -69,14 +74,15 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                 <div className="Noticia__content">
                     <div className="Noticia__content__tags">
                         <div className="tag">NOVEDADES</div>
-                        <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>
+                        {tags ?? <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>}
                     </div>
                     <h1 className="h3">
                         {title ?? "Quiénes son los 3,6 millones de deudores “irrecuperables”"}
                     </h1>
-                    <figure className="Noticia__content__image">
+                    {gallery !== null && <figure className="Noticia__content__image">
                         <div className="swiper" ref={swiperRef}>
                             <div className="swiper-wrapper">
+                                {gallery ?? <>
                                 <div className="swiper-slide">
                                     <img
                                         src="https://placehold.co/600x400"
@@ -95,6 +101,7 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                                         alt=""
                                     />
                                 </div>
+                                </>}
                             </div>
                         </div>
                         <div className="swiper-nav">
@@ -113,11 +120,11 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                                 <Icon icon="arrow" />
                             </button>
                         </div>
-                    </figure>
+                    </figure>}
 
                     <div className="Noticia__content__daterow">
                         <div className="Noticia__content__daterow__date">
-                            <strong>Fecha:</strong> Fecha: 21/07/2026
+                            <strong>Fecha:</strong> {date ?? "21/07/2026"}
                         </div>
                         <div className="Noticia__content__daterow__share">
                             <button className="button button--outline">
@@ -131,6 +138,7 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
 
                     <div className="Noticia__content__content">
                         <div className="Noticia__content__content__sidebar">
+                            {sidebar ?? <>
                             <h4 className="h5">Autores/as</h4>
                             <div className="Noticia__content__content__sidebar__authors">
                                 <div className="Noticia__content__content__sidebar__authors__author">
@@ -162,6 +170,7 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                                     </span>
                                 </a>
                             </div>
+                            </>}
                         </div>
                         {/*-- sidebar --*/}
 
@@ -205,7 +214,7 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                     </div>
                     {/*-- content --*/}
                 </div>
-                <div className="Noticia__related">
+                {related !== null && <div className="Noticia__related">
                     <div className="Noticia__related__top">
                         <h2 className="h4">Relacionadas</h2>
                         <div className="swiper-nav">
@@ -227,6 +236,7 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                     </div>
                     <div className="swiper" ref={relatedSwiperRef}>
                         <div className="swiper-wrapper">
+                            {related ?? <>
                             <div className="swiper-slide">
                                 <BlogCard />
                             </div>
@@ -245,9 +255,10 @@ export const Noticia = ({ title, text }: NoticiaProps) => {
                             <div className="swiper-slide">
                                 <BlogCard />
                             </div>
+                            </>}
                         </div>
                     </div>
-                </div>
+                </div>}
             </div>
         </div>
     );

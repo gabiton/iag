@@ -1,6 +1,9 @@
 @use "../../scss/block" as *;
 
 .BlogCard {
+    display: block;
+    color: inherit;
+    text-decoration: none;
     background: $white;
     border: 1px solid $border-card;
     padding: 24px;

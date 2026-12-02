@@ -83,6 +83,85 @@
           "label": "Autores"
         },
         "type": "Group"
+      },
+      "gallery": {
+        "config": {
+          "fields": {
+            "image": {
+              "config": {
+                "label": "Imagen"
+              },
+              "type": "Image"
+            }
+          },
+          "label": "Galería"
+        },
+        "type": "Group"
+      },
+      "intro": {
+        "config": {
+          "label": "Texto intro",
+          "multi": "paragraph,strong,em,hyperlink"
+        },
+        "type": "StructuredText"
+      },
+      "body": {
+        "config": {
+          "label": "Texto cuerpo",
+          "multi": "heading2,heading3,paragraph,strong,em,hyperlink,list-item,o-list-item"
+        },
+        "type": "StructuredText"
+      },
+      "downloads": {
+        "config": {
+          "fields": {
+            "title": {
+              "config": {
+                "label": "Título"
+              },
+              "type": "Text"
+            },
+            "file": {
+              "config": {
+                "label": "Archivo",
+                "select": "media"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Descargas"
+        },
+        "type": "Group"
+      },
+      "related": {
+        "config": {
+          "fields": {
+            "novedad": {
+              "config": {
+                "customtypes": [
+                  {
+                    "fields": [
+                      "title",
+                      {
+                        "fields": [
+                          "image"
+                        ],
+                        "id": "gallery"
+                      },
+                      "meta_image"
+                    ],
+                    "id": "novedades"
+                  }
+                ],
+                "label": "Novedad",
+                "select": "document"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Relacionadas"
+        },
+        "type": "Group"
       }
     },
     "SEO & Metadata": {
