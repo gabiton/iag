@@ -126,6 +126,17 @@ interface AutorDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	youtube: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Posición field in *Autor*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.posicion
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	posicion: prismic.KeyTextField;
 }
 
 /**
