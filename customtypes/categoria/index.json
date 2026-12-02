@@ -1,0 +1,44 @@
+{
+  "format": "custom",
+  "id": "categoria",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Nombre"
+        },
+        "type": "Text"
+      },
+      "color": {
+        "config": {
+          "label": "Color",
+          "options": [
+            "cyan-accent",
+            "blue-accent",
+            "purple-accent",
+            "magent-accent",
+            "orange-accent",
+            "yellow-accent",
+            "grass-accent"
+          ]
+        },
+        "type": "Select"
+      },
+      "icon": {
+        "config": {
+          "label": "Icono"
+        },
+        "type": "Image"
+      }
+    }
+  },
+  "label": "Categoria",
+  "repeatable": true,
+  "status": true
+}

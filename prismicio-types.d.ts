@@ -46,6 +46,55 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
+/**
+ * Content for Categoria documents
+ */
+interface CategoriaDocumentData {
+	/**
+	 * Nombre field in *Categoria*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Color field in *Categoria*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.color
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	color: prismic.SelectField<"cyan-accent" | "blue-accent" | "purple-accent" | "magent-accent" | "orange-accent" | "yellow-accent" | "grass-accent">;
+	
+	/**
+	 * Icono field in *Categoria*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.icon
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	icon: prismic.ImageField<never>;
+}
+
+/**
+ * Categoria document from Prismic
+ *
+ * - **API ID**: `categoria`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CategoriaDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaDocumentData>, "categoria", Lang>;
+
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
@@ -83,7 +132,18 @@ interface NovedadesDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	text: prismic.RichTextField;/**
+	text: prismic.RichTextField;
+	
+	/**
+	 * Categoria field in *Novedades*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.category
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	category: ContentRelationshipFieldWithData<[{"fields":["name","color","icon"],"id":"categoria"}]>;/**
 	 * Meta Title field in *Novedades*
 	 *
 	 * - **Field Type**: Text
@@ -128,7 +188,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-export type AllDocumentTypes = NovedadesDocument;
+export type AllDocumentTypes = CategoriaDocument | NovedadesDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -145,6 +205,8 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			CategoriaDocument,
+			CategoriaDocumentData,
 			NovedadesDocument,
 			NovedadesDocumentData,
 			NovedadesDocumentDataSlicesSlice,

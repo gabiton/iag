@@ -29,6 +29,23 @@
           "multi": "paragraph,strong,em,hyperlink"
         },
         "type": "StructuredText"
+      },
+      "category": {
+        "config": {
+          "customtypes": [
+            {
+              "fields": [
+                "name",
+                "color",
+                "icon"
+              ],
+              "id": "categoria"
+            }
+          ],
+          "label": "Categoria",
+          "select": "document"
+        },
+        "type": "Link"
       }
     },
     "SEO & Metadata": {
