@@ -3,6 +3,7 @@ import {
   type ClientConfig,
 } from "@prismicio/client";
 import { enableAutoPreviews } from "@prismicio/next";
+import prismicConfig from "./prismic.config.json";
 
 /** Repository name comes from .env.local when a Prismic repository exists. */
 export const repositoryName =
@@ -16,7 +17,10 @@ export function createClient(config: ClientConfig = {}) {
     );
   }
 
-  const client = createPrismicClient(repositoryName, config);
+  const client = createPrismicClient(repositoryName, {
+    routes: prismicConfig.routes,
+    ...config,
+  });
   enableAutoPreviews({ client });
   return client;
 }

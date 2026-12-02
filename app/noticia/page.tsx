@@ -1,6 +1,5 @@
 ﻿import { Noticia } from "@/components/Noticia";
-import { Publicaciones } from "@/slices/Publicaciones";
 
-export default function PublicacionesPage() {
+export default function NoticiaPage() {
     return <Noticia />;
 }

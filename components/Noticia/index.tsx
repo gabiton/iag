@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import Swiper from "swiper";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
@@ -10,7 +11,12 @@ import { BlogCard } from "../BlogCard";
 
 const blockClass = "Noticia";
 
-export const Noticia = () => {
+type NoticiaProps = {
+    title?: string;
+    text?: ReactNode;
+};
+
+export const Noticia = ({ title, text }: NoticiaProps) => {
     const swiperRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
     const prevButtonRef = useRef<HTMLButtonElement>(null);
@@ -66,8 +72,7 @@ export const Noticia = () => {
                         <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>
                     </div>
                     <h1 className="h3">
-                        Quiénes son los 3,6 millones de deudores
-                        “irrecuperables”
+                        {title ?? "Quiénes son los 3,6 millones de deudores “irrecuperables”"}
                     </h1>
                     <figure className="Noticia__content__image">
                         <div className="swiper" ref={swiperRef}>
@@ -161,18 +166,20 @@ export const Noticia = () => {
                         {/*-- sidebar --*/}
 
                         <div className="Noticia__content__content__main">
-                            <p className="intro">
-                                El modelo económico de Milei ya muestra con
-                                claridad quienes son los ganadores y los
-                                perdedores. Entre estos últimos se encuentran
-                                todas las personas que no pueden hacer frente a
-                                las deudas adquiridas. Hoy, 3,6 millones de
-                                personas tienen una línea de crédito
-                                “irrecuperable”: son 2,3 millones más que hace
-                                un año y hoy son el 17% de los deudores totales
-                                del sistema.
-                            </p>
-                            <p>
+                            {text ?? (
+                                <>
+                                    <p className="intro">
+                                        El modelo económico de Milei ya muestra con
+                                        claridad quienes son los ganadores y los
+                                        perdedores. Entre estos últimos se encuentran
+                                        todas las personas que no pueden hacer frente a
+                                        las deudas adquiridas. Hoy, 3,6 millones de
+                                        personas tienen una línea de crédito
+                                        “irrecuperable”: son 2,3 millones más que hace
+                                        un año y hoy son el 17% de los deudores totales
+                                        del sistema.
+                                    </p>
+                                    <p>
                                 Las deudas son pequeñas: la mitad de las líneas
                                 de crédito que tienen un atraso de 1 año o más
                                 en sus pagos son de $309 mil pesos o menos. Los
@@ -191,7 +198,9 @@ export const Noticia = () => {
                                 Neuquén, Chubut, Chaco y Santa Fe son las
                                 provincias donde el porcentaje de deudores
                                 irrecuperables más (12 p.p.)
-                            </p>
+                                    </p>
+                                </>
+                            )}
                         </div>
                     </div>
                     {/*-- content --*/}
