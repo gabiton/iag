@@ -1,0 +1,9 @@
+{
+  "repositoryName": "instituto-argentina-grande",
+  "routes": [
+    {
+      "type": "novedades",
+      "path": "/novedades/:uid"
+    }
+  ]
+}
