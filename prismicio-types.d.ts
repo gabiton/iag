@@ -174,7 +174,7 @@ interface CategoriaDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	color: prismic.SelectField<"cyan-accent" | "blue-accent" | "purple-accent" | "magent-accent" | "orange-accent" | "yellow-accent" | "grass-accent">;
+	color: prismic.SelectField<"Celeste" | "Azul" | "Violeta" | "Magenta" | "Naranja" | "Amarillo" | "Verde">;
 	
 	/**
 	 * Icono field in *Categoria*

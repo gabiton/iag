@@ -19,13 +19,13 @@
         "config": {
           "label": "Color",
           "options": [
-            "cyan-accent",
-            "blue-accent",
-            "purple-accent",
-            "magent-accent",
-            "orange-accent",
-            "yellow-accent",
-            "grass-accent"
+            "Celeste",
+            "Azul",
+            "Violeta",
+            "Magenta",
+            "Naranja",
+            "Amarillo",
+            "Verde"
           ]
         },
         "type": "Select"

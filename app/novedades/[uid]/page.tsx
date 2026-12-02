@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Noticia } from "@/components/Noticia";
 import { Icon } from "@/components/Icon";
 import { createClient } from "@/prismicio";
+import { getAreaColor } from "@/lib/areaColors";
 
 type Props = { params: Promise<{ uid: string }> };
 
@@ -47,7 +48,7 @@ export default async function NovedadesPage({ params }: Props) {
     return <Noticia
         title={asText(page.data.title)}
         date={new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(page.first_publication_date))}
-        tags={<>{categories.map((category) => <div key={category.id} className={`tag tag--area-${category.data?.color ?? "blue-accent"}`}>{category.data?.name}</div>)}</>}
+        tags={<>{categories.map((category) => <div key={category.id} className={`tag tag--area-${getAreaColor(category.data?.color)}`}>{category.data?.name}</div>)}</>}
         gallery={images.length ? images.map(({ image }, index) => <div className="swiper-slide" key={index}><PrismicImage field={image} /></div>) : null}
         text={<>
             <PrismicRichText field={page.data.intro} components={{ paragraph: ({ children }) => <p className="intro">{children}</p> }} />
