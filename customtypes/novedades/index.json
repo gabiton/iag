@@ -30,22 +30,59 @@
         },
         "type": "StructuredText"
       },
-      "category": {
+      "categories": {
         "config": {
-          "customtypes": [
-            {
-              "fields": [
-                "name",
-                "color",
-                "icon"
-              ],
-              "id": "categoria"
+          "fields": {
+            "category": {
+              "config": {
+                "customtypes": [
+                  {
+                    "fields": [
+                      "name",
+                      "color",
+                      "icon"
+                    ],
+                    "id": "categoria"
+                  }
+                ],
+                "label": "Categoría",
+                "select": "document"
+              },
+              "type": "Link"
             }
-          ],
-          "label": "Categoria",
-          "select": "document"
+          },
+          "label": "Categorías"
         },
-        "type": "Link"
+        "type": "Group"
+      },
+      "authors": {
+        "config": {
+          "fields": {
+            "author": {
+              "config": {
+                "customtypes": [
+                  {
+                    "fields": [
+                      "name",
+                      "foto",
+                      "instagram",
+                      "linkedin",
+                      "x",
+                      "facebook",
+                      "youtube"
+                    ],
+                    "id": "autor"
+                  }
+                ],
+                "label": "Autor",
+                "select": "document"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Autores"
+        },
+        "type": "Group"
       }
     },
     "SEO & Metadata": {

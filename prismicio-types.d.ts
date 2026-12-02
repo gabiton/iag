@@ -191,6 +191,36 @@ export type CategoriaDocument<Lang extends string = string> = prismic.PrismicDoc
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
+ * Item in *Novedades → Categorías*
+ */
+export interface NovedadesDocumentDataCategoriesItem {
+	/**
+	 * Categoría field in *Novedades → Categorías*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.categories[].category
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	category: ContentRelationshipFieldWithData<[{"fields":["name","color","icon"],"id":"categoria"}]>;
+}
+
+/**
+ * Item in *Novedades → Autores*
+ */
+export interface NovedadesDocumentDataAuthorsItem {
+	/**
+	 * Autor field in *Novedades → Autores*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.authors[].author
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	author: ContentRelationshipFieldWithData<[{"fields":["name","foto","instagram","linkedin","x","facebook","youtube"],"id":"autor"}]>;
+}
+
+/**
  * Content for Novedades documents
  */
 interface NovedadesDocumentData {
@@ -228,15 +258,26 @@ interface NovedadesDocumentData {
 	text: prismic.RichTextField;
 	
 	/**
-	 * Categoria field in *Novedades*
+	 * Categorías field in *Novedades*
 	 *
-	 * - **Field Type**: Content Relationship
+	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: novedades.category
+	 * - **API ID Path**: novedades.categories[]
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	category: ContentRelationshipFieldWithData<[{"fields":["name","color","icon"],"id":"categoria"}]>;/**
+	categories: prismic.GroupField<Simplify<NovedadesDocumentDataCategoriesItem>>;
+	
+	/**
+	 * Autores field in *Novedades*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.authors[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	authors: prismic.GroupField<Simplify<NovedadesDocumentDataAuthorsItem>>;/**
 	 * Meta Title field in *Novedades*
 	 *
 	 * - **Field Type**: Text
@@ -305,6 +346,8 @@ declare module "@prismicio/client" {
 			NovedadesDocument,
 			NovedadesDocumentData,
 			NovedadesDocumentDataSlicesSlice,
+			NovedadesDocumentDataCategoriesItem,
+			NovedadesDocumentDataAuthorsItem,
 			AllDocumentTypes
 		}
 	}
