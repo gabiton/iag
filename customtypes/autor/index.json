@@ -1,0 +1,69 @@
+{
+  "format": "custom",
+  "id": "autor",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Nombre"
+        },
+        "type": "Text"
+      },
+      "foto": {
+        "config": {
+          "label": "Foto"
+        },
+        "type": "Image"
+      },
+      "instagram": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Instagram",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "linkedin": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "LinkedIn",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "x": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "X",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "facebook": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Facebook",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "youtube": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "YouTube",
+          "select": "web"
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Autor",
+  "repeatable": true,
+  "status": true
+}

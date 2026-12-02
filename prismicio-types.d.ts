@@ -47,6 +47,99 @@ type ContentRelationshipFieldWithData<
 }[Exclude<TCustomType[number], string>["id"]];
 
 /**
+ * Content for Autor documents
+ */
+interface AutorDocumentData {
+	/**
+	 * Nombre field in *Autor*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Foto field in *Autor*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.foto
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	foto: prismic.ImageField<never>;
+	
+	/**
+	 * Instagram field in *Autor*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.instagram
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	instagram: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * LinkedIn field in *Autor*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.linkedin
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	linkedin: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * X field in *Autor*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.x
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	x: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Facebook field in *Autor*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.facebook
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	facebook: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * YouTube field in *Autor*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: autor.youtube
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	youtube: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Autor document from Prismic
+ *
+ * - **API ID**: `autor`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AutorDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<AutorDocumentData>, "autor", Lang>;
+
+/**
  * Content for Categoria documents
  */
 interface CategoriaDocumentData {
@@ -188,7 +281,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-export type AllDocumentTypes = CategoriaDocument | NovedadesDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | NovedadesDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -205,6 +298,8 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			AutorDocument,
+			AutorDocumentData,
 			CategoriaDocument,
 			CategoriaDocumentData,
 			NovedadesDocument,
