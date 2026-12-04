@@ -19,9 +19,10 @@ type NoticiaProps = {
     related?: ReactNode;
     tags?: ReactNode;
     date?: string;
+    publicationCategory?: string;
 };
 
-export const Noticia = ({ title, text, gallery, sidebar, related, tags, date }: NoticiaProps) => {
+export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, publicationCategory = "Novedad" }: NoticiaProps) => {
     const swiperRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
     const prevButtonRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +74,7 @@ export const Noticia = ({ title, text, gallery, sidebar, related, tags, date }: 
             <div className="container container--large has-darkheader">
                 <div className="Noticia__content">
                     <div className="Noticia__content__tags">
-                        <div className="tag">NOVEDADES</div>
+                        <div className="tag">{publicationCategory}</div>
                         {tags ?? <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>}
                     </div>
                     <h1 className="h3">

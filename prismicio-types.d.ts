@@ -151,11 +151,11 @@ interface AutorDocumentData {
 export type AutorDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<AutorDocumentData>, "autor", Lang>;
 
 /**
- * Content for Categoria documents
+ * Content for Áreas documents
  */
 interface CategoriaDocumentData {
 	/**
-	 * Nombre field in *Categoria*
+	 * Nombre field in *Áreas*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -166,7 +166,7 @@ interface CategoriaDocumentData {
 	name: prismic.KeyTextField;
 	
 	/**
-	 * Color field in *Categoria*
+	 * Color field in *Áreas*
 	 *
 	 * - **Field Type**: Select
 	 * - **Placeholder**: *None*
@@ -177,7 +177,7 @@ interface CategoriaDocumentData {
 	color: prismic.SelectField<"Celeste" | "Azul" | "Violeta" | "Magenta" | "Naranja" | "Amarillo" | "Verde">;
 	
 	/**
-	 * Icono field in *Categoria*
+	 * Icono field in *Áreas*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -189,7 +189,7 @@ interface CategoriaDocumentData {
 }
 
 /**
- * Categoria document from Prismic
+ * Áreas document from Prismic
  *
  * - **API ID**: `categoria`
  * - **Repeatable**: `true`
@@ -202,11 +202,11 @@ export type CategoriaDocument<Lang extends string = string> = prismic.PrismicDoc
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
- * Item in *Novedades → Categorías*
+ * Item in *Publicaciones → Áreas*
  */
 export interface NovedadesDocumentDataCategoriesItem {
 	/**
-	 * Categoría field in *Novedades → Categorías*
+	 * Área field in *Publicaciones → Áreas*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -217,11 +217,11 @@ export interface NovedadesDocumentDataCategoriesItem {
 }
 
 /**
- * Item in *Novedades → Autores*
+ * Item in *Publicaciones → Autores*
  */
 export interface NovedadesDocumentDataAuthorsItem {
 	/**
-	 * Autor field in *Novedades → Autores*
+	 * Autor field in *Publicaciones → Autores*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -232,11 +232,11 @@ export interface NovedadesDocumentDataAuthorsItem {
 }
 
 /**
- * Item in *Novedades → Galería*
+ * Item in *Publicaciones → Galería*
  */
 export interface NovedadesDocumentDataGalleryItem {
 	/**
-	 * Imagen field in *Novedades → Galería*
+	 * Imagen field in *Publicaciones → Galería*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -247,11 +247,11 @@ export interface NovedadesDocumentDataGalleryItem {
 }
 
 /**
- * Item in *Novedades → Descargas*
+ * Item in *Publicaciones → Descargas*
  */
 export interface NovedadesDocumentDataDownloadsItem {
 	/**
-	 * Título field in *Novedades → Descargas*
+	 * Título field in *Publicaciones → Descargas*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -261,7 +261,7 @@ export interface NovedadesDocumentDataDownloadsItem {
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Archivo field in *Novedades → Descargas*
+	 * Archivo field in *Publicaciones → Descargas*
 	 *
 	 * - **Field Type**: Link to Media
 	 * - **Placeholder**: *None*
@@ -272,11 +272,11 @@ export interface NovedadesDocumentDataDownloadsItem {
 }
 
 /**
- * Item in *Novedades → Relacionadas*
+ * Item in *Publicaciones → Relacionadas*
  */
 export interface NovedadesDocumentDataRelatedItem {
 	/**
-	 * Novedad field in *Novedades → Relacionadas*
+	 * Publicación field in *Publicaciones → Relacionadas*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -287,11 +287,11 @@ export interface NovedadesDocumentDataRelatedItem {
 }
 
 /**
- * Content for Novedades documents
+ * Content for Publicaciones documents
  */
 interface NovedadesDocumentData {
 	/**
-	 * Slice Zone field in *Novedades*
+	 * Slice Zone field in *Publicaciones*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
@@ -302,7 +302,7 @@ interface NovedadesDocumentData {
 	slices: prismic.SliceZone<NovedadesDocumentDataSlicesSlice>;
 	
 	/**
-	 * Título field in *Novedades*
+	 * Título field in *Publicaciones*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -313,7 +313,7 @@ interface NovedadesDocumentData {
 	title: prismic.RichTextField;
 	
 	/**
-	 * Texto field in *Novedades*
+	 * Texto field in *Publicaciones*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -324,7 +324,7 @@ interface NovedadesDocumentData {
 	text: prismic.RichTextField;
 	
 	/**
-	 * Categorías field in *Novedades*
+	 * Áreas field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -335,7 +335,7 @@ interface NovedadesDocumentData {
 	categories: prismic.GroupField<Simplify<NovedadesDocumentDataCategoriesItem>>;
 	
 	/**
-	 * Autores field in *Novedades*
+	 * Autores field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -346,7 +346,7 @@ interface NovedadesDocumentData {
 	authors: prismic.GroupField<Simplify<NovedadesDocumentDataAuthorsItem>>;
 	
 	/**
-	 * Galería field in *Novedades*
+	 * Galería field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -357,7 +357,7 @@ interface NovedadesDocumentData {
 	gallery: prismic.GroupField<Simplify<NovedadesDocumentDataGalleryItem>>;
 	
 	/**
-	 * Texto intro field in *Novedades*
+	 * Texto intro field in *Publicaciones*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -368,7 +368,7 @@ interface NovedadesDocumentData {
 	intro: prismic.RichTextField;
 	
 	/**
-	 * Texto cuerpo field in *Novedades*
+	 * Texto cuerpo field in *Publicaciones*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -379,7 +379,7 @@ interface NovedadesDocumentData {
 	body: prismic.RichTextField;
 	
 	/**
-	 * Descargas field in *Novedades*
+	 * Descargas field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -390,7 +390,7 @@ interface NovedadesDocumentData {
 	downloads: prismic.GroupField<Simplify<NovedadesDocumentDataDownloadsItem>>;
 	
 	/**
-	 * Relacionadas field in *Novedades*
+	 * Relacionadas field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -398,8 +398,19 @@ interface NovedadesDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	related: prismic.GroupField<Simplify<NovedadesDocumentDataRelatedItem>>;/**
-	 * Meta Title field in *Novedades*
+	related: prismic.GroupField<Simplify<NovedadesDocumentDataRelatedItem>>;
+	
+	/**
+	 * Categoría de publicación field in *Publicaciones*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.publication_category
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	publication_category: prismic.SelectField<"Novedad" | "Informe">;/**
+	 * Meta Title field in *Publicaciones*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A title of the page used for social media and search engines
@@ -410,7 +421,7 @@ interface NovedadesDocumentData {
 	meta_title: prismic.KeyTextField;
 	
 	/**
-	 * Meta Description field in *Novedades*
+	 * Meta Description field in *Publicaciones*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A brief summary of the page
@@ -421,7 +432,7 @@ interface NovedadesDocumentData {
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Novedades*
+	 * Meta Image field in *Publicaciones*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -433,7 +444,7 @@ interface NovedadesDocumentData {
 }
 
 /**
- * Novedades document from Prismic
+ * Publicaciones document from Prismic
  *
  * - **API ID**: `novedades`
  * - **Repeatable**: `true`

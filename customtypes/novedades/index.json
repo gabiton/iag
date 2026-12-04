@@ -45,13 +45,13 @@
                     "id": "categoria"
                   }
                 ],
-                "label": "Categoría",
+                "label": "Área",
                 "select": "document"
               },
               "type": "Link"
             }
           },
-          "label": "Categorías"
+          "label": "Áreas"
         },
         "type": "Group"
       },
@@ -153,7 +153,7 @@
                     "id": "novedades"
                   }
                 ],
-                "label": "Novedad",
+                "label": "Publicación",
                 "select": "document"
               },
               "type": "Link"
@@ -162,6 +162,16 @@
           "label": "Relacionadas"
         },
         "type": "Group"
+      },
+      "publication_category": {
+        "config": {
+          "label": "Categoría de publicación",
+          "options": [
+            "Novedad",
+            "Informe"
+          ]
+        },
+        "type": "Select"
       }
     },
     "SEO & Metadata": {
@@ -192,7 +202,7 @@
       }
     }
   },
-  "label": "Novedades",
+  "label": "Publicaciones",
   "repeatable": true,
   "status": true
 }

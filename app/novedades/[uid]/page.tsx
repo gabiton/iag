@@ -46,6 +46,7 @@ export default async function NovedadesPage({ params }: Props) {
     const downloads = (page.data.downloads ?? []).filter(({ file }) => isFilled.linkToMedia(file));
 
     return <Noticia
+        publicationCategory={page.data.publication_category ?? "Novedad"}
         title={asText(page.data.title)}
         date={new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(page.first_publication_date))}
         tags={<>{categories.map((category) => <div key={category.id} className={`tag tag--area-${getAreaColor(category.data?.color)}`}>{category.data?.name}</div>)}</>}
@@ -64,7 +65,7 @@ export default async function NovedadesPage({ params }: Props) {
             const image = document.data.gallery?.find(({ image }) => isFilled.image(image))?.image ?? document.data.meta_image;
             return <div className="swiper-slide" key={document.id}><Link className="BlogCard" href={document.url || `/novedades/${document.uid}`}>
                 {isFilled.image(image) && <figure><PrismicImage field={image} /></figure>}
-                <div className="BlogCard__tags"><div className="tag">NOVEDADES</div></div>
+                <div className="BlogCard__tags"><div className="tag">{document.data.publication_category ?? "Novedad"}</div></div>
                 <h3 className="h5">{asText(document.data.title)}</h3>
                 <div className="vermas">Ver más <Icon icon="arrow-top-right" /></div>
             </Link></div>;
