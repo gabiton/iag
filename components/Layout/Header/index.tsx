@@ -18,21 +18,23 @@ export const Header = ({
 }) => {
     return (
         <header className="header">
-            <div className="container">
-                <div className="header__left">
-                    <HeaderLogo />
-                </div>
+            <div className="container container--large">
+                <div className="header__cont">
+                    <div className="header__left">
+                        <HeaderLogo />
+                    </div>
 
-                <div className="header__right">
-                    <Menu items={menuItems} socialLinks={socialLinks} />
+                    <div className="header__right">
+                        <Menu items={menuItems} socialLinks={socialLinks} />
 
-                    <button className="header__right__search">
-                        <Icon icon="search" />
-                    </button>
+                        <button className="header__right__search">
+                            <Icon icon="search" />
+                        </button>
 
-                    <a href="" className="button button--green">
-                        APOYANOS
-                    </a>
+                        <a href="" className="button button--green">
+                            APOYANOS
+                        </a>
+                    </div>
                 </div>
             </div>
         </header>

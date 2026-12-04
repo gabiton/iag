@@ -3,7 +3,7 @@
   "routes": [
     {
       "type": "novedades",
-      "path": "/novedades/:uid"
+      "path": "/publicacion/:uid"
     }
   ]
 }

@@ -4,6 +4,7 @@ import "../scss/main.scss";
 import { Header } from "@/components/Layout/Header";
 import { Footer } from "@/components/Layout/Footer";
 import { Newsletter } from "@/slices/Newsletter";
+import { ScrollClasses } from "@/components/ScrollClasses";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -44,6 +45,7 @@ export default function RootLayout({
     return (
         <html lang="es" className={inter.variable}>
             <body>
+                <ScrollClasses />
                 <Header></Header>
                 {children}
                 <Newsletter />

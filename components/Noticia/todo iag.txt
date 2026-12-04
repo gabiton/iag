@@ -1,0 +1,4 @@
+area -> escuela gobierno
+categoria -> novedad, informe
+novedad -> publicacion
+en los medios -> link externo (cpt)

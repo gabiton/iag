@@ -10,7 +10,7 @@ import { getAreaColor } from "@/lib/areaColors";
 
 type Props = { params: Promise<{ uid: string }> };
 
-export default async function NovedadesPage({ params }: Props) {
+export default async function PublicacionPage({ params }: Props) {
     const { uid } = await params;
     const client = createClient();
     const page = await client.getByUID("novedades", uid).catch((error) => {
@@ -63,7 +63,7 @@ export default async function NovedadesPage({ params }: Props) {
         </>}
         related={related.length ? related.map((document) => {
             const image = document.data.gallery?.find(({ image }) => isFilled.image(image))?.image ?? document.data.meta_image;
-            return <div className="swiper-slide" key={document.id}><Link className="BlogCard" href={document.url || `/novedades/${document.uid}`}>
+            return <div className="swiper-slide" key={document.id}><Link className="BlogCard" href={document.url || `/publicacion/${document.uid}`}>
                 {isFilled.image(image) && <figure><PrismicImage field={image} /></figure>}
                 <div className="BlogCard__tags"><div className="tag">{document.data.publication_category ?? "Novedad"}</div></div>
                 <h3 className="h5">{asText(document.data.title)}</h3>
