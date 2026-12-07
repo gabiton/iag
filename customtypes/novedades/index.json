@@ -23,6 +23,22 @@
         },
         "type": "StructuredText"
       },
+      "date": {
+        "config": {
+          "label": "Fecha"
+        },
+        "type": "Date"
+      },
+      "publication_category": {
+        "config": {
+          "label": "Categoría de publicación",
+          "options": [
+            "Novedad",
+            "Informe"
+          ]
+        },
+        "type": "Select"
+      },
       "categories": {
         "config": {
           "fields": {
@@ -155,22 +171,6 @@
           "label": "Relacionadas"
         },
         "type": "Group"
-      },
-      "publication_category": {
-        "config": {
-          "label": "Categoría de publicación",
-          "options": [
-            "Novedad",
-            "Informe"
-          ]
-        },
-        "type": "Select"
-      },
-      "date": {
-        "config": {
-          "label": "Fecha"
-        },
-        "type": "Date"
       }
     },
     "SEO & Metadata": {

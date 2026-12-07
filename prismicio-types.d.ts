@@ -313,6 +313,28 @@ interface NovedadesDocumentData {
 	title: prismic.RichTextField;
 	
 	/**
+	 * Fecha field in *Publicaciones*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	date: prismic.DateField;
+	
+	/**
+	 * Categoría de publicación field in *Publicaciones*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.publication_category
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	publication_category: prismic.SelectField<"Novedad" | "Informe">;
+	
+	/**
 	 * Áreas field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
@@ -387,29 +409,7 @@ interface NovedadesDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	related: prismic.GroupField<Simplify<NovedadesDocumentDataRelatedItem>>;
-	
-	/**
-	 * Categoría de publicación field in *Publicaciones*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: novedades.publication_category
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	publication_category: prismic.SelectField<"Novedad" | "Informe">;
-	
-	/**
-	 * Fecha field in *Publicaciones*
-	 *
-	 * - **Field Type**: Date
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: novedades.date
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/date
-	 */
-	date: prismic.DateField;/**
+	related: prismic.GroupField<Simplify<NovedadesDocumentDataRelatedItem>>;/**
 	 * Meta Title field in *Publicaciones*
 	 *
 	 * - **Field Type**: Text
