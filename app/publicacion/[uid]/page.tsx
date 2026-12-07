@@ -34,7 +34,7 @@ export default async function PublicacionPage({ params }: Props) {
                 filter.not("document.id", page.id),
                 filter.any("my.novedades.categories.category", categories.map(({ id }) => id)),
             ],
-            orderings: [{ field: "document.first_publication_date", direction: "desc" }],
+            orderings: [{ field: "my.novedades.date", direction: "desc" }],
             pageSize: 6,
         });
         related = result.results;
@@ -48,12 +48,14 @@ export default async function PublicacionPage({ params }: Props) {
     return <Noticia
         publicationCategory={page.data.publication_category ?? "Novedad"}
         title={asText(page.data.title)}
-        date={new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(page.first_publication_date))}
+        date={page.data.date
+            ? new Intl.DateTimeFormat("es-AR", { timeZone: "UTC" }).format(new Date(`${page.data.date}T00:00:00Z`))
+            : null}
         tags={<>{categories.map((category) => <div key={category.id} className={`tag tag--area-${getAreaColor(category.data?.color)}`}>{category.data?.name}</div>)}</>}
         gallery={images.length ? images.map(({ image }, index) => <div className="swiper-slide" key={index}><PrismicImage field={image} /></div>) : null}
         text={<>
             <PrismicRichText field={page.data.intro} components={{ paragraph: ({ children }) => <p className="intro">{children}</p> }} />
-            <PrismicRichText field={isFilled.richText(page.data.body) ? page.data.body : page.data.text} />
+            <PrismicRichText field={page.data.body} />
         </>}
         sidebar={<>
             {authors.length > 0 && <><h4 className="h5">Autores/as</h4><div className="Noticia__content__content__sidebar__authors">{authors.map((author) => <div className="Noticia__content__content__sidebar__authors__author" key={author.id}>

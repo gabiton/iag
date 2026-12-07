@@ -18,7 +18,7 @@ type NoticiaProps = {
     sidebar?: ReactNode;
     related?: ReactNode;
     tags?: ReactNode;
-    date?: string;
+    date?: string | null;
     publicationCategory?: string;
 };
 
@@ -124,9 +124,9 @@ export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, pu
                     </figure>}
 
                     <div className="Noticia__content__daterow">
-                        <div className="Noticia__content__daterow__date">
+                        {date !== null && <div className="Noticia__content__daterow__date">
                             <strong>Fecha:</strong> {date ?? "21/07/2026"}
-                        </div>
+                        </div>}
                         <div className="Noticia__content__daterow__share">
                             <button className="button button--outline">
                                 <span>

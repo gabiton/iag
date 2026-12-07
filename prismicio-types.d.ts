@@ -313,17 +313,6 @@ interface NovedadesDocumentData {
 	title: prismic.RichTextField;
 	
 	/**
-	 * Texto field in *Publicaciones*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: novedades.text
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-	
-	/**
 	 * Áreas field in *Publicaciones*
 	 *
 	 * - **Field Type**: Group
@@ -409,7 +398,18 @@ interface NovedadesDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	publication_category: prismic.SelectField<"Novedad" | "Informe">;/**
+	publication_category: prismic.SelectField<"Novedad" | "Informe">;
+	
+	/**
+	 * Fecha field in *Publicaciones*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	date: prismic.DateField;/**
 	 * Meta Title field in *Publicaciones*
 	 *
 	 * - **Field Type**: Text

@@ -23,13 +23,6 @@
         },
         "type": "StructuredText"
       },
-      "text": {
-        "config": {
-          "label": "Texto",
-          "multi": "paragraph,strong,em,hyperlink"
-        },
-        "type": "StructuredText"
-      },
       "categories": {
         "config": {
           "fields": {
@@ -172,6 +165,12 @@
           ]
         },
         "type": "Select"
+      },
+      "date": {
+        "config": {
+          "label": "Fecha"
+        },
+        "type": "Date"
       }
     },
     "SEO & Metadata": {
