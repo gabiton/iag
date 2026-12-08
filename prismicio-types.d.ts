@@ -237,6 +237,88 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
+/**
+ * Content for Eventos documents
+ */
+interface EventosDocumentData {
+	/**
+	 * Título field in *Eventos*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Tag field in *Eventos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.tag
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+	
+	/**
+	 * Fecha field in *Eventos*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	date: prismic.DateField;
+	
+	/**
+	 * Hora field in *Eventos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 18:00 hs
+	 * - **API ID Path**: eventos.time
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	time: prismic.KeyTextField;
+	
+	/**
+	 * Dirección field in *Eventos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.address
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	address: prismic.KeyTextField;
+	
+	/**
+	 * Link field in *Eventos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Eventos document from Prismic
+ *
+ * - **API ID**: `eventos`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type EventosDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<EventosDocumentData>, "eventos", Lang>;
+
 type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice | EnLosMediosSlice
 
 /**
@@ -705,7 +787,7 @@ interface TeamDocumentData {
  */
 export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | HomepageDocument | MediosDocument | NovedadesDocument | TeamDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | HomepageDocument | MediosDocument | NovedadesDocument | TeamDocument;
 
 /**
  * Item in *Areas → Default → Primary → Áreas*
@@ -1238,6 +1320,8 @@ declare module "@prismicio/client" {
 			CategoriaDocumentData,
 			CategoriaPublicacionDocument,
 			CategoriaPublicacionDocumentData,
+			EventosDocument,
+			EventosDocumentData,
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,

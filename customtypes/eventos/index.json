@@ -1,0 +1,57 @@
+{
+  "format": "custom",
+  "id": "eventos",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "title": {
+        "config": {
+          "label": "Título",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "tag": {
+        "config": {
+          "label": "Tag"
+        },
+        "type": "Text"
+      },
+      "date": {
+        "config": {
+          "label": "Fecha"
+        },
+        "type": "Date"
+      },
+      "time": {
+        "config": {
+          "label": "Hora",
+          "placeholder": "18:00 hs"
+        },
+        "type": "Text"
+      },
+      "address": {
+        "config": {
+          "label": "Dirección"
+        },
+        "type": "Text"
+      },
+      "link": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Link"
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Eventos",
+  "repeatable": true,
+  "status": true
+}
