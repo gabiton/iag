@@ -1,206 +1,69 @@
+import { isFilled, NotFoundError } from "@prismicio/client";
+import { PrismicLink } from "@prismicio/react";
+import { createClient } from "@/prismicio";
 import { Icon } from "@/components/Icon";
-import {
-    defaultNavigationItems,
-    defaultSocialLinks,
-    type NavigationItem,
-    type SocialLink,
-} from "../siteSettings";
 import { HeaderLogo } from "../Header/Logo";
 
-export function Footer({
-    menuItems = defaultNavigationItems,
-    socialLinks = defaultSocialLinks,
-}: {
-    menuItems?: NavigationItem[];
-    socialLinks?: SocialLink[];
-}) {
+const socialIcons = {
+    Instagram: "instagram",
+    LinkedIn: "linkedin",
+    X: "x",
+    Facebook: "facebook",
+    YouTube: "youtibe",
+} as const;
+
+export async function Footer() {
+    const document = await createClient().getSingle("footer").catch((error) => {
+        if (error instanceof NotFoundError) return null;
+        throw error;
+    });
+    const data = document?.data;
+    const menu = data?.menu ?? [];
+    const contact = data?.contact_button;
+    const socialLinks = (data?.social_links ?? []).filter((item) => item.network && isFilled.link(item.link));
+    const legalLinks = (data?.legal_links ?? []).filter((link) => isFilled.link(link) && link.text);
+
     return (
         <footer className="footer">
             <div className="container container--large">
                 <div className="footer__content">
-                    <div className="footer__content__top">
-                        <div className="footer__content__top__col">
-                            <h4>ÁREAS</h4>
+                    {menu.length > 0 && <div className="footer__content__top">
+                        {menu.map((column, index) => <div className="footer__content__top__col" key={index}>
+                            {column.title && <h4>{column.title}</h4>}
                             <ul>
-                                <li>
-                                    <a href="">Economía y producción</a>
-                                </li>
-                                <li>
-                                    <a href="">Trabajo y condiciones de vida</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Infraestructura, inversión y desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Estado, Democracia y Transparencia
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Juventud, Género e Inclusión</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Proyectos de Cooperación y Desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Opinión Pública</a>
-                                </li>
+                                {(column.links ?? []).map((link, linkIndex) => isFilled.link(link) && link.text
+                                    ? <li key={linkIndex}><PrismicLink field={link}>{link.text}</PrismicLink></li>
+                                    : null)}
                             </ul>
-                        </div>
-                        <div className="footer__content__top__col">
-                            <h4>ÁREAS</h4>
-                            <ul>
-                                <li>
-                                    <a href="">Economía y producción</a>
-                                </li>
-                                <li>
-                                    <a href="">Trabajo y condiciones de vida</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Infraestructura, inversión y desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Estado, Democracia y Transparencia
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Juventud, Género e Inclusión</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Proyectos de Cooperación y Desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Opinión Pública</a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="footer__content__top__col">
-                            <h4>ÁREAS</h4>
-                            <ul>
-                                <li>
-                                    <a href="">Economía y producción</a>
-                                </li>
-                                <li>
-                                    <a href="">Trabajo y condiciones de vida</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Infraestructura, inversión y desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Estado, Democracia y Transparencia
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Juventud, Género e Inclusión</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Proyectos de Cooperación y Desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Opinión Pública</a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="footer__content__top__col">
-                            <h4>ÁREAS</h4>
-                            <ul>
-                                <li>
-                                    <a href="">Economía y producción</a>
-                                </li>
-                                <li>
-                                    <a href="">Trabajo y condiciones de vida</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Infraestructura, inversión y desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Estado, Democracia y Transparencia
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Juventud, Género e Inclusión</a>
-                                </li>
-                                <li>
-                                    <a href="">
-                                        Proyectos de Cooperación y Desarrollo
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="">Opinión Pública</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+                        </div>)}
+                    </div>}
 
-                    <div className="footer__content__socialrow">
+                    {(isFilled.link(contact) || socialLinks.length > 0) && <div className="footer__content__socialrow">
                         <div className="footer__content__socialrow__left">
-                            <a href="#" className="button button--outline">
-                                <span>
-                                    <Icon icon="email" />
-                                    CONTACTANOS
-                                </span>
-                            </a>
+                            {isFilled.link(contact) && <PrismicLink field={contact} className="button button--outline">
+                                <span><Icon icon="email" />{contact.text || "Contactanos"}</span>
+                            </PrismicLink>}
                         </div>
-                        <div className="footer__content__socialrow__social">
+                        {socialLinks.length > 0 && <div className="footer__content__socialrow__social">
                             <h4>SEGUÍNOS</h4>
                             <div className="footer__content__socialrow__social__networks">
-                                <a href="">
-                                    <img src="icons/instagram.svg" alt="" />
-                                </a>
-                                <a href="">
-                                    <img src="icons/linkedin.svg" alt="" />
-                                </a>
-                                <a href="">
-                                    <img src="icons/x.svg" alt="" />
-                                </a>
-                                <a href="">
-                                    <img src="icons/facebook.svg" alt="" />
-                                </a>
-                                <a href="">
-                                    <img src="icons/youtibe.svg" alt="" />
-                                </a>
+                                {socialLinks.map((item, index) => item.network && <PrismicLink field={item.link} key={index} target="_blank" rel="noopener noreferrer" aria-label={item.network}>
+                                    <img src={`/icons/${socialIcons[item.network]}.svg`} alt="" />
+                                </PrismicLink>)}
                             </div>
-                        </div>
-                    </div>
+                        </div>}
+                    </div>}
 
                     <div className="footer__content__copy">
-                        <div className="footer__content__copy__logo">
-                            <HeaderLogo />
-                        </div>
-                        <p>© 2026. Todos los derechos reservados</p>
-                        <p className="by">
-                            <a href="">by Freela™ Studio</a>
-                        </p>
+                        <div className="footer__content__copy__logo"><HeaderLogo /></div>
+                        <p>{data?.copyright ?? "© 2026. Todos los derechos reservados"}</p>
+                        <p className="by"><a href="">by Freela™ Studio</a></p>
                     </div>
                 </div>
 
-                <div className="footer__legal">
-                    <ul>
-                        <li>
-                            <a href="">Políticas de Privacidad</a>
-                        </li>
-                        <li>
-                            <a href="">Políticas de Cookies</a>
-                        </li>
-                    </ul>
-                </div>
+                {legalLinks.length > 0 && <div className="footer__legal">
+                    <ul>{legalLinks.map((link, index) => <li key={index}><PrismicLink field={link}>{link.text}</PrismicLink></li>)}</ul>
+                </div>}
             </div>
         </footer>
     );

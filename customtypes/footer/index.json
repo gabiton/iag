@@ -1,0 +1,86 @@
+{
+  "format": "custom",
+  "id": "footer",
+  "json": {
+    "Main": {
+      "menu": {
+        "config": {
+          "fields": {
+            "title": {
+              "config": {
+                "label": "Título"
+              },
+              "type": "Text"
+            },
+            "links": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Enlaces",
+                "repeat": true
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Columnas del menú"
+        },
+        "type": "Group"
+      },
+      "contact_button": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Botón de contacto"
+        },
+        "type": "Link"
+      },
+      "social_links": {
+        "config": {
+          "fields": {
+            "network": {
+              "config": {
+                "label": "Red",
+                "options": [
+                  "Instagram",
+                  "LinkedIn",
+                  "X",
+                  "Facebook",
+                  "YouTube"
+                ]
+              },
+              "type": "Select"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Enlace",
+                "select": "web"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Redes"
+        },
+        "type": "Group"
+      },
+      "copyright": {
+        "config": {
+          "label": "Copyright"
+        },
+        "type": "Text"
+      },
+      "legal_links": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Enlaces legales",
+          "repeat": true
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Footer",
+  "repeatable": false,
+  "status": true
+}

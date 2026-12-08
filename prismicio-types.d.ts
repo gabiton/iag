@@ -319,6 +319,127 @@ interface EventosDocumentData {
  */
 export type EventosDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<EventosDocumentData>, "eventos", Lang>;
 
+/**
+ * Item in *Footer → Columnas del menú*
+ */
+export interface FooterDocumentDataMenuItem {
+	/**
+	 * Título field in *Footer → Columnas del menú*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.menu[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Enlaces field in *Footer → Columnas del menú*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.menu[].links
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	links: prismic.Repeatable<prismic.LinkField<string, string, unknown, prismic.FieldState, never>>;
+}
+
+/**
+ * Item in *Footer → Redes*
+ */
+export interface FooterDocumentDataSocialLinksItem {
+	/**
+	 * Red field in *Footer → Redes*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_links[].network
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	network: prismic.SelectField<"Instagram" | "LinkedIn" | "X" | "Facebook" | "YouTube">;
+	
+	/**
+	 * Enlace field in *Footer → Redes*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Content for Footer documents
+ */
+interface FooterDocumentData {
+	/**
+	 * Columnas del menú field in *Footer*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.menu[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	menu: prismic.GroupField<Simplify<FooterDocumentDataMenuItem>>;
+	
+	/**
+	 * Botón de contacto field in *Footer*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.contact_button
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	contact_button: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Redes field in *Footer*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_links[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	social_links: prismic.GroupField<Simplify<FooterDocumentDataSocialLinksItem>>;
+	
+	/**
+	 * Copyright field in *Footer*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.copyright
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	copyright: prismic.KeyTextField;
+	
+	/**
+	 * Enlaces legales field in *Footer*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.legal_links
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	legal_links: prismic.Repeatable<prismic.LinkField<string, string, unknown, prismic.FieldState, never>>;
+}
+
+/**
+ * Footer document from Prismic
+ *
+ * - **API ID**: `footer`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type FooterDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<FooterDocumentData>, "footer", Lang>;
+
 type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice | EnLosMediosSlice | EventosSlice
 
 /**
@@ -849,7 +970,7 @@ interface TeamDocumentData {
  */
 export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | HomepageDocument | MediosDocument | MenuDocument | NovedadesDocument | TeamDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | FooterDocument | HomepageDocument | MediosDocument | MenuDocument | NovedadesDocument | TeamDocument;
 
 /**
  * Item in *Areas → Default → Primary → Áreas*
@@ -1422,6 +1543,10 @@ declare module "@prismicio/client" {
 			CategoriaPublicacionDocumentData,
 			EventosDocument,
 			EventosDocumentData,
+			FooterDocument,
+			FooterDocumentData,
+			FooterDocumentDataMenuItem,
+			FooterDocumentDataSocialLinksItem,
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,
