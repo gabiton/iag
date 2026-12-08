@@ -74,7 +74,7 @@ export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, pu
             <div className="container container--large has-darkheader">
                 <div className="Noticia__content">
                     <div className="Noticia__content__tags">
-                        <div className="tag">{publicationCategory}</div>
+                        {publicationCategory && <div className="tag">{publicationCategory}</div>}
                         {tags ?? <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>}
                     </div>
                     <h1 className="h3">

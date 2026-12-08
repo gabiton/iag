@@ -199,6 +199,33 @@ interface CategoriaDocumentData {
  */
 export type CategoriaDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaDocumentData>, "categoria", Lang>;
 
+/**
+ * Content for Categorías de publicación documents
+ */
+interface CategoriaPublicacionDocumentData {
+	/**
+	 * Nombre field in *Categorías de publicación*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria_publicacion.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+}
+
+/**
+ * Categorías de publicación document from Prismic
+ *
+ * - **API ID**: `categoria_publicacion`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
+
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
@@ -326,13 +353,13 @@ interface NovedadesDocumentData {
 	/**
 	 * Categoría de publicación field in *Publicaciones*
 	 *
-	 * - **Field Type**: Select
+	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: novedades.publication_category
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	publication_category: prismic.SelectField<"Novedad" | "Informe">;
+	publication_category: ContentRelationshipFieldWithData<[{"fields":["name"],"id":"categoria_publicacion"}]>;
 	
 	/**
 	 * Áreas field in *Publicaciones*
@@ -454,7 +481,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | NovedadesDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | NovedadesDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -475,6 +502,8 @@ declare module "@prismicio/client" {
 			AutorDocumentData,
 			CategoriaDocument,
 			CategoriaDocumentData,
+			CategoriaPublicacionDocument,
+			CategoriaPublicacionDocumentData,
 			NovedadesDocument,
 			NovedadesDocumentData,
 			NovedadesDocumentDataSlicesSlice,

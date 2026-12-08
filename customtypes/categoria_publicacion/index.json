@@ -1,0 +1,23 @@
+{
+  "format": "custom",
+  "id": "categoria_publicacion",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Nombre"
+        },
+        "type": "Text"
+      }
+    }
+  },
+  "label": "Categorías de publicación",
+  "repeatable": true,
+  "status": true
+}

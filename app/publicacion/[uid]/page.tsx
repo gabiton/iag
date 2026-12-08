@@ -7,6 +7,7 @@ import { Noticia } from "@/components/Noticia";
 import { Icon } from "@/components/Icon";
 import { createClient } from "@/prismicio";
 import { getAreaColor } from "@/lib/areaColors";
+import { getPublicationCategoryName } from "@/lib/publicationCategory";
 
 type Props = { params: Promise<{ uid: string }> };
 
@@ -46,7 +47,7 @@ export default async function PublicacionPage({ params }: Props) {
     const downloads = (page.data.downloads ?? []).filter(({ file }) => isFilled.linkToMedia(file));
 
     return <Noticia
-        publicationCategory={page.data.publication_category ?? "Novedad"}
+        publicationCategory={getPublicationCategoryName(page.data.publication_category)}
         title={asText(page.data.title)}
         date={page.data.date
             ? new Intl.DateTimeFormat("es-AR", { timeZone: "UTC" }).format(new Date(`${page.data.date}T00:00:00Z`))
@@ -67,7 +68,7 @@ export default async function PublicacionPage({ params }: Props) {
             const image = document.data.gallery?.find(({ image }) => isFilled.image(image))?.image ?? document.data.meta_image;
             return <div className="swiper-slide" key={document.id}><Link className="BlogCard" href={document.url || `/publicacion/${document.uid}`}>
                 {isFilled.image(image) && <figure><PrismicImage field={image} /></figure>}
-                <div className="BlogCard__tags"><div className="tag">{document.data.publication_category ?? "Novedad"}</div></div>
+                <div className="BlogCard__tags">{getPublicationCategoryName(document.data.publication_category) && <div className="tag">{getPublicationCategoryName(document.data.publication_category)}</div>}</div>
                 <h3 className="h5">{asText(document.data.title)}</h3>
                 <div className="vermas">Ver más <Icon icon="arrow-top-right" /></div>
             </Link></div>;

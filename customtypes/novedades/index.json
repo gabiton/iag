@@ -31,13 +31,18 @@
       },
       "publication_category": {
         "config": {
+          "customtypes": [
+            {
+              "fields": [
+                "name"
+              ],
+              "id": "categoria_publicacion"
+            }
+          ],
           "label": "Categoría de publicación",
-          "options": [
-            "Novedad",
-            "Informe"
-          ]
+          "select": "document"
         },
-        "type": "Select"
+        "type": "Link"
       },
       "categories": {
         "config": {
