@@ -319,7 +319,7 @@ interface EventosDocumentData {
  */
 export type EventosDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<EventosDocumentData>, "eventos", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice | EnLosMediosSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice | EnLosMediosSlice | EventosSlice
 
 /**
  * Content for Homepage documents
@@ -1045,6 +1045,44 @@ type EnLosMediosSliceVariation = EnLosMediosSliceDefault
 export type EnLosMediosSlice = prismic.SharedSlice<"en_los_medios", EnLosMediosSliceVariation>;
 
 /**
+ * Primary content in *Eventos → Default → Primary*
+ */
+export interface EventosSliceDefaultPrimary {
+	/**
+	 * Título field in *Eventos → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: eventos.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Eventos Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Próximos encuentros
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventosSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EventosSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Eventos*
+ */
+type EventosSliceVariation = EventosSliceDefault
+
+/**
+ * Eventos Shared Slice
+ *
+ * - **API ID**: `eventos`
+ * - **Description**: Próximos eventos ordenados por fecha
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventosSlice = prismic.SharedSlice<"eventos", EventosSliceVariation>;
+
+/**
  * Item in *HomeHero → Default → Primary → Botones (máximo 2 visibles)*
  */
 export interface HomeHeroSliceDefaultPrimaryButtonsItem {
@@ -1352,6 +1390,10 @@ declare module "@prismicio/client" {
 			EnLosMediosSliceDefaultPrimary,
 			EnLosMediosSliceVariation,
 			EnLosMediosSliceDefault,
+			EventosSlice,
+			EventosSliceDefaultPrimary,
+			EventosSliceVariation,
+			EventosSliceDefault,
 			HomeHeroSlice,
 			HomeHeroSliceDefaultPrimaryButtonsItem,
 			HomeHeroSliceDefaultPrimary,

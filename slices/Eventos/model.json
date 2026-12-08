@@ -1,0 +1,26 @@
+{
+  "description": "Próximos eventos ordenados por fecha",
+  "id": "eventos",
+  "name": "Eventos",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Próximos encuentros",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

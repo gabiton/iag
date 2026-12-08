@@ -16,6 +16,8 @@ const getHomepage = cache(async () => createClient().getSingle("homepage").catch
     throw error;
 }));
 
+export const revalidate = 3600;
+
 export async function generateMetadata() {
     const page = await getHomepage();
     return page ? buildPageMetadata(page.data, "/") : {};
@@ -30,7 +32,7 @@ export default async function Home() {
             {!slices.some((slice) => slice.slice_type === "areas") && <Areas />}
             {!slices.some((slice) => slice.slice_type === "novedades") && <Novedades />}
             {!slices.some((slice) => slice.slice_type === "en_los_medios") && <EnLosMedios />}
-            <Eventos />
+            {!slices.some((slice) => slice.slice_type === "eventos") && <Eventos />}
         </>
     );
 }

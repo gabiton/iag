@@ -23,6 +23,9 @@
             },
             "en_los_medios": {
               "type": "SharedSlice"
+            },
+            "eventos": {
+              "type": "SharedSlice"
             }
           }
         },

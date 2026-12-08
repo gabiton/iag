@@ -3,6 +3,7 @@
 import Areas from "./Areas";
 import EnDatos from "./EnDatos";
 import EnLosMedios from "./EnLosMedios";
+import Eventos from "./Eventos";
 import HomeHero from "./HomeHero";
 import Novedades from "./Novedades";
 import UltimasNoticias from "./UltimasNoticias";
@@ -11,6 +12,7 @@ export const components = {
 	areas: Areas,
 	en_datos: EnDatos,
 	en_los_medios: EnLosMedios,
+	eventos: Eventos,
 	home_hero: HomeHero,
 	novedades: Novedades,
 	ultimas_noticias: UltimasNoticias

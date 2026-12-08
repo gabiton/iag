@@ -1,6 +1,11 @@
 @use "../../scss/block" as *;
 
 .Eventos {
+    .swiper-wrapper { align-items: stretch; }
+    .swiper-slide { height: auto; display: flex; }
+    .EventCard { width: 100%; }
+    .swiper-button-lock { display: none; }
+    .swiper-button-disabled { opacity: 0.4; cursor: default; }
     padding-top: 120px;
     padding-bottom: 160px;
     background: $background_light-grey;
