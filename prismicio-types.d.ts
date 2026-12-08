@@ -226,6 +226,66 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice
+
+/**
+ * Content for Homepage documents
+ */
+interface HomepageDocumentData {
+	/**
+	 * Slice Zone field in *Homepage*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: homepage.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<HomepageDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Homepage*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: homepage.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Homepage*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: homepage.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Homepage*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: homepage.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Homepage document from Prismic
+ *
+ * - **API ID**: `homepage`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
+
 /**
  * Content for Medios documents
  */
@@ -623,7 +683,7 @@ interface TeamDocumentData {
  */
 export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | MediosDocument | NovedadesDocument | TeamDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | HomepageDocument | MediosDocument | NovedadesDocument | TeamDocument;
 
 /**
  * Primary content in *EnLosMedios → Default → Primary*
@@ -673,6 +733,110 @@ type EnLosMediosSliceVariation = EnLosMediosSliceDefault
  */
 export type EnLosMediosSlice = prismic.SharedSlice<"en_los_medios", EnLosMediosSliceVariation>;
 
+/**
+ * Item in *HomeHero → Default → Primary → Botones (máximo 2 visibles)*
+ */
+export interface HomeHeroSliceDefaultPrimaryButtonsItem {
+	/**
+	 * Botón field in *HomeHero → Default → Primary → Botones (máximo 2 visibles)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.buttons[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *HomeHero → Default → Primary*
+ */
+export interface HomeHeroSliceDefaultPrimary {
+	/**
+	 * Título field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Botones (máximo 2 visibles) field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.buttons[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	buttons: prismic.GroupField<Simplify<HomeHeroSliceDefaultPrimaryButtonsItem>>;
+	
+	/**
+	 * Tipo de fondo field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Video
+	 * - **API ID Path**: home_hero.default.primary.background_type
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	background_type: prismic.SelectField<"Imagen" | "Video", "filled">;
+	
+	/**
+	 * Imagen de fondo field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.background_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	background_image: prismic.ImageField<never>;
+	
+	/**
+	 * Video de fondo field in *HomeHero → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: home_hero.default.primary.background_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	background_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for HomeHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Hero
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HomeHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<HomeHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *HomeHero*
+ */
+type HomeHeroSliceVariation = HomeHeroSliceDefault
+
+/**
+ * HomeHero Shared Slice
+ *
+ * - **API ID**: `home_hero`
+ * - **Description**: Hero de la página de inicio
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -694,6 +858,9 @@ declare module "@prismicio/client" {
 			CategoriaDocumentData,
 			CategoriaPublicacionDocument,
 			CategoriaPublicacionDocumentData,
+			HomepageDocument,
+			HomepageDocumentData,
+			HomepageDocumentDataSlicesSlice,
 			MediosDocument,
 			MediosDocumentData,
 			NovedadesDocument,
@@ -710,7 +877,12 @@ declare module "@prismicio/client" {
 			EnLosMediosSlice,
 			EnLosMediosSliceDefaultPrimary,
 			EnLosMediosSliceVariation,
-			EnLosMediosSliceDefault
+			EnLosMediosSliceDefault,
+			HomeHeroSlice,
+			HomeHeroSliceDefaultPrimaryButtonsItem,
+			HomeHeroSliceDefaultPrimary,
+			HomeHeroSliceVariation,
+			HomeHeroSliceDefault
 		}
 	}
 }

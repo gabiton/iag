@@ -1,0 +1,73 @@
+{
+  "description": "Hero de la página de inicio",
+  "id": "home_hero",
+  "name": "HomeHero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Hero",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "buttons": {
+          "config": {
+            "fields": {
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Botón"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Botones (máximo 2 visibles)"
+          },
+          "type": "Group"
+        },
+        "background_type": {
+          "config": {
+            "default_value": "Video",
+            "label": "Tipo de fondo",
+            "options": [
+              "Imagen",
+              "Video"
+            ]
+          },
+          "type": "Select"
+        },
+        "background_image": {
+          "config": {
+            "label": "Imagen de fondo"
+          },
+          "type": "Image"
+        },
+        "background_video": {
+          "config": {
+            "label": "Video de fondo",
+            "select": "media"
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

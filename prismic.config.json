@@ -2,6 +2,10 @@
   "repositoryName": "instituto-argentina-grande",
   "routes": [
     {
+      "type": "homepage",
+      "path": "/"
+    },
+    {
       "type": "novedades",
       "path": "/publicacion/:uid"
     }
