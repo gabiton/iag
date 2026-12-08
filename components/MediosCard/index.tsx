@@ -1,26 +1,25 @@
-import { Icon } from "../Icon";
+import { asText, isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import { PrismicImage, PrismicLink } from "@prismicio/react";
 
-const blockClass = "MediosCard";
+export const MediosCard = ({ medio }: { medio: Content.MediosDocument }) => {
+    const { photo, date, title, url } = medio.data;
+    const heading = asText(title);
 
-export const MediosCard = () => {
     return (
         <div className="MediosCard">
-            <figure>
-                <img src="" alt="" />
-            </figure>
-            <div className="EventCard__content">
-                <div className="EventCard__content__meta">
-                    <div className="EventCard__content__meta__date">
-                        4-11-2026
-                    </div>
-                    <span>-</span>
-                    <strong>Ambito</strong>
+            {isFilled.image(photo) && <figure><PrismicImage field={photo} /></figure>}
+            <div className="MediosCard__content">
+                <div className="MediosCard__content__meta">
+                    {date && <time dateTime={date} className="MediosCard__content__meta__date">
+                        {new Intl.DateTimeFormat("es-AR", { timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`))}
+                    </time>}
+                    {date && medio.data.medio && <span>-</span>}
+                    {medio.data.medio && <strong>{medio.data.medio}</strong>}
                 </div>
-                <h3 className="h4">
-                    Crisis de cobertura médica: los afiliados a obras sociales y
-                    prepagas caen a su nivel más bajo desde 2016
-                </h3>
+                <h3 className="h5">{heading}</h3>
             </div>
+            {isFilled.link(url) && <PrismicLink field={url} target="_blank" rel="noopener noreferrer" aria-label={heading || "Abrir nota en el medio"} />}
         </div>
     );
 };

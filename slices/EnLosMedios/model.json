@@ -1,0 +1,34 @@
+{
+  "description": "Las últimas notas del IAG en los medios",
+  "id": "en_los_medios",
+  "name": "EnLosMedios",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "En los medios",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "button": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Botón"
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": "custom",
+  "id": "medios",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "photo": {
+        "config": {
+          "label": "Foto"
+        },
+        "type": "Image"
+      },
+      "medio": {
+        "config": {
+          "label": "Medio"
+        },
+        "type": "Text"
+      },
+      "date": {
+        "config": {
+          "label": "Fecha"
+        },
+        "type": "Date"
+      },
+      "title": {
+        "config": {
+          "label": "Título",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "url": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "URL",
+          "select": "web"
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Medios",
+  "repeatable": true,
+  "status": true
+}

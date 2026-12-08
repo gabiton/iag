@@ -226,6 +226,77 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
+/**
+ * Content for Medios documents
+ */
+interface MediosDocumentData {
+	/**
+	 * Foto field in *Medios*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: medios.photo
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	photo: prismic.ImageField<never>;
+	
+	/**
+	 * Medio field in *Medios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: medios.medio
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	medio: prismic.KeyTextField;
+	
+	/**
+	 * Fecha field in *Medios*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: medios.date
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	date: prismic.DateField;
+	
+	/**
+	 * Título field in *Medios*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: medios.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * URL field in *Medios*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: medios.url
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Medios document from Prismic
+ *
+ * - **API ID**: `medios`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type MediosDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<MediosDocumentData>, "medios", Lang>;
+
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
@@ -481,7 +552,55 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | NovedadesDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | MediosDocument | NovedadesDocument;
+
+/**
+ * Primary content in *EnLosMedios → Default → Primary*
+ */
+export interface EnLosMediosSliceDefaultPrimary {
+	/**
+	 * Título field in *EnLosMedios → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_los_medios.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Botón field in *EnLosMedios → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_los_medios.default.primary.button
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	button: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for EnLosMedios Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: En los medios
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnLosMediosSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EnLosMediosSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EnLosMedios*
+ */
+type EnLosMediosSliceVariation = EnLosMediosSliceDefault
+
+/**
+ * EnLosMedios Shared Slice
+ *
+ * - **API ID**: `en_los_medios`
+ * - **Description**: Las últimas notas del IAG en los medios
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnLosMediosSlice = prismic.SharedSlice<"en_los_medios", EnLosMediosSliceVariation>;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -504,6 +623,8 @@ declare module "@prismicio/client" {
 			CategoriaDocumentData,
 			CategoriaPublicacionDocument,
 			CategoriaPublicacionDocumentData,
+			MediosDocument,
+			MediosDocumentData,
 			NovedadesDocument,
 			NovedadesDocumentData,
 			NovedadesDocumentDataSlicesSlice,
@@ -512,7 +633,11 @@ declare module "@prismicio/client" {
 			NovedadesDocumentDataGalleryItem,
 			NovedadesDocumentDataDownloadsItem,
 			NovedadesDocumentDataRelatedItem,
-			AllDocumentTypes
+			AllDocumentTypes,
+			EnLosMediosSlice,
+			EnLosMediosSliceDefaultPrimary,
+			EnLosMediosSliceVariation,
+			EnLosMediosSliceDefault
 		}
 	}
 }
