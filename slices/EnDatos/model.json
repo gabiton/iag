@@ -70,6 +70,14 @@
                   "label": "Etiqueta"
                 },
                 "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Enlace (opcional)"
+                },
+                "type": "Link"
               }
             },
             "label": "Datos"

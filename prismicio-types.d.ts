@@ -823,6 +823,16 @@ export interface EnDatosSliceDefaultPrimarySlidesItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	label: prismic.KeyTextField;
+	
+	/**
+	 * Enlace (opcional) field in *EnDatos → Default → Primary → Datos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
