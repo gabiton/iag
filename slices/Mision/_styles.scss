@@ -1,0 +1,42 @@
+@use "../../scss/block" as *;
+
+.Mision {
+    .img1 {
+        max-width: 412px;
+        margin-bottom: 72px;
+        img {
+            border-radius: 32px;
+            aspect-ratio: 103/72;
+        }
+    }
+    .flex {
+        display: flex;
+        justify-content: space-between;
+    }
+    &__top {
+        margin-bottom: 168px;
+        &__content {
+            width: 100%;
+            max-width: 524px;
+            h2 {
+                margin-bottom: 48px;
+            }
+        }
+    }
+    .img2 {
+        width: 100%;
+        max-width: 520;
+        img {
+            border-radius: 32px;
+            aspect-ratio: 53/51;
+        }
+    }
+    .img3 {
+        img {
+            width: 100%;
+            aspect-ratio: 1280/696px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+    }
+}

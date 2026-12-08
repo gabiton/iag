@@ -6,7 +6,7 @@ export const Areas = () => {
     return (
         <div className={blockClass}>
             <div className="container">
-                <div className="Areas__content">
+                <div className="Areas__content fadedbox">
                     <div className="block-top">
                         <div className="tag">ÁREAS DE TRABAJO</div>
                         <h2 className="h3">Pensar una Argentina Grande</h2>

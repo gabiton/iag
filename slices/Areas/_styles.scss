@@ -9,11 +9,4 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
     }
-    &__content {
-        padding: 0 48px 68px;
-        background: var(
-            --gradient-light,
-            linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%)
-        );
-    }
 }

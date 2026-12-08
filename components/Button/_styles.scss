@@ -11,11 +11,34 @@
     font-weight: 500;
     cursor: pointer;
     display: inline-block;
+    transition: 0.3s;
+    position: relative;
+
+    --hoverbg: #{$background_dark-blue};
+    --hovercolor: #{$text_inverse};
+    &:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--hoverbg);
+        transition: 0.3s;
+        transform: scaleX(0);
+        transform-origin: 0 0;
+    }
+
+    &:hover {
+        color: var(--hovercolor);
+        &:before {
+            transform: scaleX(1);
+        }
+    }
 
     span {
         display: flex;
         align-items: center;
         gap: 8px;
+        position: relative;
+        z-index: 1;
     }
 
     &--white {

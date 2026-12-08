@@ -3,7 +3,7 @@
 .Eventos {
     padding-top: 120px;
     padding-bottom: 160px;
-    background: url(/eventos-bg.png) no-repeat center;
+    background: $background_light-grey;
     &__slidetop {
         margin-bottom: 34px;
         justify-content: space-between;

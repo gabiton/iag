@@ -553,11 +553,11 @@ interface NovedadesDocumentData {
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
 /**
- * Content for Team documents
+ * Content for Equipo documents
  */
 interface TeamDocumentData {
 	/**
-	 * Nombre field in *Team*
+	 * Nombre field in *Equipo*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -568,7 +568,7 @@ interface TeamDocumentData {
 	name: prismic.KeyTextField;
 	
 	/**
-	 * Posición field in *Team*
+	 * Posición field in *Equipo*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -579,7 +579,7 @@ interface TeamDocumentData {
 	position: prismic.KeyTextField;
 	
 	/**
-	 * Foto field in *Team*
+	 * Foto field in *Equipo*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -590,7 +590,7 @@ interface TeamDocumentData {
 	photo: prismic.ImageField<never>;
 	
 	/**
-	 * Biografía field in *Team*
+	 * Biografía field in *Equipo*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -601,7 +601,7 @@ interface TeamDocumentData {
 	bio: prismic.RichTextField;
 	
 	/**
-	 * Email field in *Team*
+	 * Email field in *Equipo*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -613,7 +613,7 @@ interface TeamDocumentData {
 }
 
 /**
- * Team document from Prismic
+ * Equipo document from Prismic
  *
  * - **API ID**: `team`
  * - **Repeatable**: `true`

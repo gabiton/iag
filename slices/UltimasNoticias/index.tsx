@@ -36,7 +36,7 @@ export const UltimasNoticias = () => {
                                     </p>
                                     <div className="button__cont">
                                         <a href="" className="button">
-                                            Ver más
+                                            <span>Ver más</span>
                                         </a>
                                     </div>
                                 </div>

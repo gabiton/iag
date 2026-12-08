@@ -23,10 +23,10 @@ export const HomeHero = () => {
                     </p>
                     <div className="HomeHero__buttons">
                         <a href="" className="button">
-                            NUESTROS INFORMES
+                            <span>NUESTROS INFORMES</span>
                         </a>
                         <a href="" className="button button--white">
-                            LEER MÁS SOBRE EL IAG
+                            <span>LEER MÁS SOBRE EL IAG</span>
                         </a>
                     </div>
                 </div>

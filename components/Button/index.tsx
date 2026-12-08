@@ -1,5 +1,11 @@
 const blockClass = "button";
 
 export const Button = ({ children }: { children: React.ReactNode }) => {
-    return <a className={blockClass}>{children}</a>;
+    return (
+        <div className="button__cont">
+            <a className={blockClass}>
+                <span>{children}</span>
+            </a>
+        </div>
+    );
 };

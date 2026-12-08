@@ -1,0 +1,31 @@
+@use "../../scss/block" as *;
+
+.TeamCard {
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    &:focus-visible {
+        outline: 2px solid $brand_blue;
+        outline-offset: 4px;
+    }
+    &:hover h3 {
+        color: $brand_blue;
+    }
+    figure {
+        img {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 308/240;
+            border-radius: 8px;
+        }
+    }
+    &__content {
+        padding: 24px 20px;
+    }
+    &__position {
+        color: $border_control;
+        font-size: 18px;
+    }
+}

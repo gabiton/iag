@@ -1,0 +1,17 @@
+@use "../../scss/block" as *;
+
+.Valores {
+    padding: 120px 0;
+    &__grid {
+        margin-top: 80px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        &__item {
+            padding: 40px 24px;
+            border-radius: 8px;
+            border: 1px solid $area_blue-accent;
+            background: $blue200;
+        }
+    }
+}

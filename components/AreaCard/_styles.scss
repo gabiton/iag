@@ -5,6 +5,14 @@
     border-radius: 16px;
     border: 1px solid $area_cyan-accent;
     background: $surface_blue;
+    transition: 0.3s;
+    &:hover {
+        border-color: $border_active;
+        background: $surface_page;
+        .vermas {
+            color: $brand_blue;
+        }
+    }
     &__icon {
         width: 64px;
         aspect-ratio: 1;

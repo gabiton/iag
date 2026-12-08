@@ -1,0 +1,153 @@
+@use "../../scss/block" as *;
+
+.QueHacemos {
+    padding: 80px 0 120px;
+
+    &__list {
+        display: grid;
+        gap: 16px;
+        margin-top: 48px;
+    }
+
+    &__item {
+        padding: 0 24px;
+        background: $white;
+        border-radius: 24px;
+    }
+
+    &__heading {
+        margin: 0;
+    }
+
+    &__trigger {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 48px;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        min-height: 112px;
+        padding: 24px 0;
+        color: $text_article-title;
+        text-align: left;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid $brand_blue;
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+    }
+
+    &__number {
+        color: $brand_blue;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    &__label {
+        font-size: 24px;
+        line-height: 1.3;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    &__toggle {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        border: 1px solid $border_divider;
+        background: $surface_page;
+        border-radius: 4px;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 1.5px;
+            background: currentColor;
+            transform: translate(-50%, -50%);
+        }
+
+        &::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+            transition: transform 0.2s;
+        }
+
+        &.is-open::after {
+            transform: translate(-50%, -50%) rotate(0);
+        }
+    }
+
+    &__panel {
+        border-top: 1px solid $border_divider;
+    }
+
+    &__body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        padding: 40px 64px 100px 84px;
+    }
+
+    &__intro {
+        max-width: 440px;
+        color: $brand_blue;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+    }
+
+    &__text {
+        color: $text_body;
+        font-size: 18px;
+        line-height: 1.45;
+
+        p:not(:last-child) {
+            margin-bottom: 28px;
+        }
+    }
+
+    @include responsive("tablet-v") {
+        padding: 48px 0 64px;
+
+        &__body {
+            gap: 32px;
+            padding: 32px 0 48px;
+        }
+
+        &__intro {
+            font-size: 30px;
+        }
+    }
+
+    @include responsive("mobile-h") {
+        &__item {
+            padding: 0 16px;
+            border-radius: 16px;
+        }
+
+        &__trigger {
+            grid-template-columns: 28px minmax(0, 1fr) 40px;
+            gap: 12px;
+            min-height: 96px;
+        }
+
+        &__label {
+            font-size: 18px;
+        }
+
+        &__toggle {
+            width: 40px;
+            height: 40px;
+        }
+
+        &__body {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+    }
+}

@@ -40,8 +40,8 @@ export const Publicaciones = ({ hero }: PublicacionesProps) => (
                     <div className="Publicaciones__content__pagination">
                         <div className="Publicaciones__content__pagination__count">Página 1 de 20</div>
                         <div className="Publicaciones__content__pagination__nav">
-                            <a href="" className="button button--outline">Anterior</a>
-                            <a href="" className="button button--outline">Siguiente</a>
+                            <a href="" className="button button--outline"><span>Anterior</span></a>
+                            <a href="" className="button button--outline"><span>Siguiente</span></a>
                         </div>
                     </div>
                     {/*

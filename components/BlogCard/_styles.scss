@@ -8,6 +8,14 @@
     border: 1px solid $border-card;
     padding: 24px;
     border-radius: 16px;
+    transition: 0.3s;
+    &:hover {
+        border-color: $border_active;
+        background: $surface_page;
+        .vermas {
+            color: $brand_blue;
+        }
+    }
     figure {
         margin-bottom: 16px;
         img {

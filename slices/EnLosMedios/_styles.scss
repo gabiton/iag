@@ -1,1 +1,16 @@
 @use "../../scss/block" as *;
+
+.EnLosMedios {
+    padding: 128px 0;
+    background: $white;
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -32,7 +32,7 @@ export const Header = ({
                         </button>
 
                         <a href="" className="button button--green">
-                            APOYANOS
+                            <span>APOYANOS</span>
                         </a>
                     </div>
                 </div>

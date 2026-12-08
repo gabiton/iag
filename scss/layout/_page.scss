@@ -5,15 +5,18 @@
 }
 
 .tag {
-    @each $name, $accent, $surface in (
-        ("cyan-accent", $area_cyan-accent, $surface_cyan),
-        ("blue-accent", $area_blue-accent, $surface_blue),
-        ("purple-accent", $area_purple-accent, $surface_purple),
-        ("magent-accent", $area_magent-accent, $surface_magent),
-        ("orange-accent", $area_orange-accent, $surface_orange),
-        ("yellow-accent", $area_yellow-accent, $surface_yellow),
-        ("grass-accent", $area_grass-accent, $surface_grass)
-    ) {
+    @each $name, $accent,
+        $surface
+            in (
+                ("cyan-accent", $area_cyan-accent, $surface_cyan),
+                ("blue-accent", $area_blue-accent, $surface_blue),
+                ("purple-accent", $area_purple-accent, $surface_purple),
+                ("magent-accent", $area_magent-accent, $surface_magent),
+                ("orange-accent", $area_orange-accent, $surface_orange),
+                ("yellow-accent", $area_yellow-accent, $surface_yellow),
+                ("grass-accent", $area_grass-accent, $surface_grass)
+            )
+    {
         &.tag--area-#{$name} {
             border-color: $accent;
             color: $accent;
@@ -136,4 +139,32 @@ figure {
         display: block;
         object-fit: cover;
     }
+}
+
+.fadedbox {
+    padding: 0 48px 68px;
+    border-radius: 32px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+    &--alt {
+        padding: 68px 48px 0;
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+    }
+}
+.box {
+    padding: 68px 48px 68px;
+    border-radius: 32px 32px;
+    background: $white;
+}
+
+.iconButton {
+    aspect-ratio: 1;
+    color: #fff;
+    cursor: pointer;
+    background: #007ec2;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+    height: 48px;
+    transition: all 0.3s;
+    display: flex;
 }

@@ -1,0 +1,111 @@
+@use "../../scss/block" as *;
+
+.Metodologia {
+    padding: 120px 0 192px;
+    background: url("/metodologia-bg.svg") no-repeat center;
+
+    &__top {
+        display: flex;
+        grid-template-columns: 41% minmax(0, 1fr);
+        gap: 32px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__intro {
+        max-width: 632px;
+        h2 {
+            margin-bottom: 32px;
+        }
+    }
+
+    &__intro,
+    &__text {
+        font-size: 20px;
+        line-height: 1.4;
+
+        p:not(:last-child) {
+            margin-bottom: 28px;
+        }
+    }
+
+    &__text {
+        max-width: 630px;
+    }
+
+    &__image {
+        word-wrap: 100%;
+        img {
+            max-width: 522px;
+            display: block;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            aspect-ratio: 522 / 496;
+        }
+    }
+
+    &__bottom {
+        align-items: center;
+        display: flex;
+        gap: 32px;
+        margin-top: 40px;
+        justify-content: space-between;
+    }
+
+    &__collage {
+        position: relative;
+        padding: 0 rv(50px, 108px) rv(50px, 108px) 0;
+        width: 100%;
+        max-width: 525px;
+    }
+
+    &__image--back img {
+        aspect-ratio: 416 / 390;
+    }
+
+    &__image--front {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 61%;
+
+        img {
+            aspect-ratio: 318 / 298;
+        }
+    }
+
+    @include responsive("tablet-v") {
+        padding: 64px 0 96px;
+
+        &__top,
+        &__bottom {
+            gap: 32px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &__intro,
+        &__text {
+            font-size: 18px;
+        }
+    }
+
+    @include responsive("mobile-h") {
+        background-size: 100% auto;
+
+        &__top,
+        &__bottom {
+            grid-template-columns: 1fr;
+        }
+
+        &__bottom {
+            margin-top: 32px;
+        }
+
+        &__collage {
+            width: 100%;
+            max-width: 524px;
+            justify-self: center;
+        }
+    }
+}

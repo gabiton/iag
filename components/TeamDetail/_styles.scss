@@ -1,0 +1,95 @@
+@use "../../scss/block" as *;
+
+.TeamDetail {
+    &[open],
+    &[open]::backdrop {
+        animation: team-detail-fade-in 0.3s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &[open],
+        &[open]::backdrop {
+            animation: none;
+        }
+    }
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    color: $text_article-title;
+    position: fixed;
+    top: 0;
+    left: 0;
+    inset: 0;
+    padding: 28px;
+    background: transparent;
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+    }
+    z-index: 100;
+    &__content {
+        margin-left: auto;
+        padding: 32px 32px 32px 80px;
+        background: $background_light-base;
+        border-radius: 16px;
+        max-width: 684px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100dvh - 56px);
+    }
+    &__scroll {
+        min-height: 0;
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 48px;
+        max-height: calc(100dvh - 56px - 64px - 72px);
+        overflow-wrap: anywhere;
+    }
+    .position {
+        color: $brand_blue;
+    }
+    figure {
+        margin: 24px 0;
+        img {
+            width: 100%;
+            aspect-ratio: 77/60;
+            border-radius: 16px;
+        }
+    }
+    &__mail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $black;
+        span:not(.icon) {
+            color: $brand_blue;
+            text-decoration: underline;
+        }
+    }
+    .close {
+        margin-left: auto;
+        margin-bottom: 24px;
+    }
+    @include responsive("mobile-h") {
+        padding: 12px;
+        &__content {
+            padding: 24px;
+            max-height: calc(100dvh - 24px);
+        }
+        &__scroll {
+            padding-right: 8px;
+        }
+    }
+}
+
+@keyframes team-detail-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
