@@ -1,15 +1,18 @@
 @use "../../scss/block" as *;
 
 .AreaCard {
-    @each $name, $accent, $background in (
-        ("cyan-accent", $area_cyan-accent, $area_cyan-accent-bg),
-        ("blue-accent", $area_blue-accent, $area_blue-accent-bg),
-        ("purple-accent", $area_purple-accent, $area_purple-accent-bg),
-        ("magent-accent", $area_magent-accent, $area_magent-accent-bg),
-        ("orange-accent", $area_orange-accent, $area_orange-accent-bg),
-        ("yellow-accent", $area_yellow-accent, $area_yellow-accent-bg),
-        ("grass-accent", $area_grass-accent, $area_grass-accent-bg)
-    ) {
+    @each $name, $accent,
+        $background
+            in (
+                ("cyan-accent", $area_cyan-accent, $area_cyan-accent-bg),
+                ("blue-accent", $area_blue-accent, $area_blue-accent-bg),
+                ("purple-accent", $area_purple-accent, $area_purple-accent-bg),
+                ("magent-accent", $area_magent-accent, $area_magent-accent-bg),
+                ("orange-accent", $area_orange-accent, $area_orange-accent-bg),
+                ("yellow-accent", $area_yellow-accent, $area_yellow-accent-bg),
+                ("grass-accent", $area_grass-accent, $area_grass-accent-bg)
+            )
+    {
         &--#{$name} {
             --area-accent: #{$accent};
             --area-bg: #{$background};
@@ -22,7 +25,12 @@
     border: 1px solid var(--area-accent, #{$area_cyan-accent});
     background: var(--area-bg, #{$area_cyan-accent-bg});
     transition: 0.3s;
-    &:hover {
+    position: relative;
+    a {
+        @include absolute;
+    }
+    &:hover,
+    &:focus-within {
         border-color: $border_active;
         background: $surface_page;
         .vermas {
@@ -31,19 +39,22 @@
     }
     &__icon {
         width: 64px;
+        margin-bottom: 56px;
+        /*
         aspect-ratio: 1;
         border-radius: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
         background: var(--area-accent, #{$area_cyan-accent});
-        margin-bottom: 56px;
+        
         color: $white;
         img {
             width: 28px;
             height: 28px;
             object-fit: contain;
         }
+            */
     }
     h3 {
         margin-bottom: 32px;

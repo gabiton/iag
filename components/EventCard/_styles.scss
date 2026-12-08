@@ -66,6 +66,9 @@
         color: $text_muted;
         padding-left: 20px;
     }
+    &__bottomcont {
+        padding-top: 36px;
+    }
     &__bottom {
         margin-top: auto;
         border-top: 1px solid $border_divider;

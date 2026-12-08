@@ -5,8 +5,36 @@
     .scrolled & {
         --color: #{$text_input_dark};
     }
-    &__item { position: relative; }
-    &__item-top { display: flex; align-items: center; gap: 8px; }
+    &__item {
+        position: relative;
+        &:hover {
+            .main-menu__dropdown {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: all;
+                transform: translateY(0);
+            }
+        }
+        &:has(.main-menu__dropdown) .main-menu__item-top {
+            > a,
+            > button {
+                position: relative;
+                &:before {
+                    top: 100%;
+                    bottom: -24px;
+                    left: 0;
+                    width: 100%;
+                    content: "";
+                    position: absolute;
+                }
+            }
+        }
+    }
+    &__item-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
     &__label,
     &__toggle {
         color: var(--color);
@@ -17,12 +45,18 @@
         @include action;
         text-transform: uppercase;
     }
-    &__toggle { padding: 8px; }
+    &__toggle {
+        padding: 8px;
+    }
     a:focus-visible,
-    button:focus-visible { outline: 2px solid $brand_blue; outline-offset: 4px; }
+    button:focus-visible {
+        outline: 2px solid $brand_blue;
+        outline-offset: 4px;
+    }
     &__dropdown {
         position: absolute;
         top: 100%;
+        margin-top: 16px;
         left: 0;
         min-width: 240px;
         max-width: min(360px, 85vw);
@@ -32,18 +66,30 @@
         border-radius: 12px;
         box-shadow: 0 12px 32px rgba($black, 0.12);
         z-index: 2;
-        &[hidden] { display: none; }
+
+        visibility: hidden;
+        transition: 0.3s;
+        transform: translateY(20px);
+        opacity: 0;
+        pointer-events: none;
+
         li a {
             display: block;
             padding: 12px;
             color: $text_primary;
             border-radius: 6px;
-            &:hover { color: $brand_blue; background: $surface_blue; }
+            transition: 0.3s;
+            &:hover {
+                color: $brand_blue;
+                background: $surface_blue;
+            }
         }
     }
 
     @include responsive("tablet-h") {
-        .mobilemenubutton { display: flex; }
+        .mobilemenubutton {
+            display: flex;
+        }
         &__cont {
             display: none;
             position: absolute;
@@ -56,7 +102,9 @@
             overflow-y: auto;
             border-radius: 16px;
             border: 1px solid $border_divider;
-            .menu-open & { display: block; }
+            .menu-open & {
+                display: block;
+            }
         }
         &__menu {
             --color: #{$text_primary};
@@ -65,8 +113,15 @@
             gap: 24px;
             margin-right: 0;
         }
-        &__item-top { justify-content: space-between; }
-        &__dropdown { position: static; box-shadow: none; max-width: none; margin-top: 12px; }
+        &__item-top {
+            justify-content: space-between;
+        }
+        &__dropdown {
+            position: static;
+            box-shadow: none;
+            max-width: none;
+            margin-top: 12px;
+        }
     }
 
     body:has(.has-darkheader) & {
@@ -87,6 +142,12 @@
             @include action;
             color: var(--color);
             text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            svg {
+                display: block;
+            }
         }
     }
 }

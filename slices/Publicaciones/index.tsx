@@ -15,15 +15,15 @@ type HeroProps =
       }
     | { variant: "areas"; title: string; text: string };
 
-type PublicacionesProps = { hero: HeroProps };
+type PublicacionesProps = { hero: HeroProps; children?: React.ReactNode };
 
-export const Publicaciones = ({ hero }: PublicacionesProps) => (
+export const Publicaciones = ({ hero, children }: PublicacionesProps) => (
     <div className={blockClass}>
         <PublicacionesHero hero={hero} />
         <div className="Publicaciones__content">
             <div className="container container--large">
                 <div className="Publicaciones__content__box">
-                    <div className="Publicaciones__content__filter">
+                    {children === undefined && <div className="Publicaciones__content__filter">
                         <div className="select"><Icon icon="area" />ÁREA</div>
                         <div className="select"><Icon icon="area" />Categoría</div>
                         <div className="select"><Icon icon="area" />Fecha</div>
@@ -32,18 +32,20 @@ export const Publicaciones = ({ hero }: PublicacionesProps) => (
                             <Icon icon="search" />
                             <input type="text" placeholder="Buscar por nombre" />
                         </div>
-                    </div>
+                    </div>}
                     <div className="Publicaciones__content__grid">
+                        {children ?? <>
                         <BlogCard /><BlogCard /><BlogCard />
                         <BlogCard /><BlogCard /><BlogCard />
+                        </>}
                     </div>
-                    <div className="Publicaciones__content__pagination">
+                    {children === undefined && <div className="Publicaciones__content__pagination">
                         <div className="Publicaciones__content__pagination__count">Página 1 de 20</div>
                         <div className="Publicaciones__content__pagination__nav">
                             <a href="" className="button button--outline"><span>Anterior</span></a>
                             <a href="" className="button button--outline"><span>Siguiente</span></a>
                         </div>
-                    </div>
+                    </div>}
                     {/*
                     <div className="Publicaciones__content__list">
                         <div className="Publicaciones__content__list__colsnames">

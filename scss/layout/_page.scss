@@ -8,13 +8,13 @@
     @each $name, $accent,
         $surface
             in (
-                ("cyan-accent", $area_cyan-accent, $surface_cyan),
-                ("blue-accent", $area_blue-accent, $surface_blue),
-                ("purple-accent", $area_purple-accent, $surface_purple),
-                ("magent-accent", $area_magent-accent, $surface_magent),
-                ("orange-accent", $area_orange-accent, $surface_orange),
-                ("yellow-accent", $area_yellow-accent, $surface_yellow),
-                ("grass-accent", $area_grass-accent, $surface_grass)
+                ("cyan-accent", $area_cyan-accent, $area_cyan-accent-bg),
+                ("blue-accent", $area_blue-accent, $area_blue-accent-bg),
+                ("purple-accent", $area_purple-accent, $area_purple-accent-bg),
+                ("magent-accent", $area_magent-accent, $area_magent-accent-bg),
+                ("orange-accent", $area_orange-accent, $area_orange-accent-bg),
+                ("yellow-accent", $area_yellow-accent, $area_yellow-accent-bg),
+                ("grass-accent", $area_grass-accent, $area_grass-accent-bg)
             )
     {
         &.tag--area-#{$name} {
@@ -33,6 +33,7 @@
     align-items: center;
     border: 1px solid $border_control;
     background: $background_light-base;
+    font-family: $secondary-font;
 
     &--white {
         border-color: $border_control;
@@ -93,9 +94,15 @@
         justify-content: center;
         align-items: center;
         border: 1px solid $border_divider;
-        cursor: pointer;
+
+        transition: 0.3s;
         &:first-child {
             transform: scaleX(-1);
+        }
+        &:not(.swiper-button-disabled):hover {
+            cursor: pointer;
+            border-color: $brand_blue;
+            color: $brand_blue;
         }
     }
 }

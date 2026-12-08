@@ -1,4 +1,3 @@
-import { filter } from "@prismicio/client";
 import type { Content } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import { createClient } from "@/prismicio";
@@ -6,11 +5,10 @@ import { EventosSlider } from "@/components/EventosSlider";
 
 export const Eventos = async ({ slice }: { slice?: Content.EventosSlice } = {}) => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
-    const yesterday = new Date(new Date(`${today}T00:00:00Z`).getTime() - 86400000).toISOString().slice(0, 10);
-    const events = await createClient().getAllByType("eventos", {
-        filters: [filter.dateAfter("my.eventos.date", yesterday)],
-        orderings: [{ field: "my.eventos.date", direction: "asc" }],
-    });
+    const documents = await createClient().getAllByType("eventos");
+    const events = documents
+        .filter((event) => event.data.date && event.data.date >= today)
+        .sort((first, second) => first.data.date!.localeCompare(second.data.date!));
     if (!events.length) return null;
 
     return <div className="Eventos" data-slice-type={slice?.slice_type} data-slice-variation={slice?.variation}>

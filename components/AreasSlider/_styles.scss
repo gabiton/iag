@@ -1,0 +1,27 @@
+@use "../../scss/block" as *;
+
+.AreasSlider {
+    position: relative;
+    .swiper-wrapper {
+        align-items: stretch;
+    }
+    .swiper-slide {
+        display: flex;
+        height: auto;
+    }
+    .AreaCard {
+        width: 100%;
+    }
+    &__nav {
+        display: flex;
+        padding-top: 24px;
+        justify-content: center;
+        button {
+            background: $surface_cyan;
+            &.swiper-button-disabled,
+            &.swiper-button-lock {
+                opacity: 0.7;
+            }
+        }
+    }
+}

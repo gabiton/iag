@@ -1,13 +1,13 @@
 import { isFilled } from "@prismicio/client";
 import type { Content } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
-import { AreaCard } from "@/components/AreaCard";
+import { AreasSlider } from "@/components/AreasSlider";
 import { createClient } from "@/prismicio";
 
 export const Areas = async ({ slice }: { slice?: Content.AreasSlice } = {}) => {
     const areas = slice
         ? slice.primary.areas.flatMap(({ area }) =>
-            isFilled.contentRelationship(area) && !area.isBroken && area.data ? [{ id: area.id, data: area.data }] : [])
+            isFilled.contentRelationship(area) && !area.isBroken && area.data ? [{ id: area.id, uid: area.uid, data: area.data }] : [])
         : await createClient().getAllByType("categoria", { orderings: [{ field: "my.categoria.name", direction: "asc" }] });
 
     return (
@@ -24,9 +24,7 @@ export const Areas = async ({ slice }: { slice?: Content.AreasSlice } = {}) => {
                             <p>Frente a las deudas políticas, económicas y sociales actuales, trabajamos en áreas temáticas que las abordan y aportan información rigurosa.</p>
                         </>}
                     </div>
-                    <div className="Areas__grid">
-                        {areas.map((area, index) => <AreaCard key={`${area.id}-${index}`} area={area.data} />)}
-                    </div>
+                    <AreasSlider areas={areas} />
                 </div>
             </div>
         </div>
