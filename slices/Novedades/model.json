@@ -1,0 +1,39 @@
+{
+  "description": "Las tres publicaciones más recientes",
+  "id": "novedades",
+  "name": "Novedades",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Novedades",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "tag": {
+          "config": {
+            "label": "Tag"
+          },
+          "type": "Text"
+        },
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

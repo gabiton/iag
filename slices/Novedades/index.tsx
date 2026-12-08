@@ -1,81 +1,33 @@
-"use client";
+import type { Content } from "@prismicio/client";
+import { PrismicRichText } from "@prismicio/react";
+import { createClient } from "@/prismicio";
+import { NovedadesCards } from "@/components/NovedadesCards";
 
-import { useEffect, useRef } from "react";
-import Swiper from "swiper";
-import "swiper/css";
+export const Novedades = async ({ slice }: { slice?: Content.NovedadesSlice } = {}) => {
+    const { results } = await createClient().getByType("novedades", {
+        pageSize: 3,
+        orderings: [
+            { field: "my.novedades.date", direction: "desc" },
+            { field: "document.first_publication_date", direction: "desc" },
+        ],
+    });
 
-import { BlogCard } from "@/components/BlogCard";
-import { Desktop, Mobile } from "../../components/Layout/Container/Responsive";
-
-const blockClass = "novedades";
-
-export const Novedades = () => {
-    const swiperRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const container = swiperRef.current;
-        if (!container) return;
-
-        let swiper: Swiper | undefined;
-        const initializeSwiper = () => {
-            if (swiper || container.clientWidth === 0) return;
-
-            swiper = new Swiper(container, {
-                slidesPerView: "auto",
-                spaceBetween: 16,
-                speed: 500,
-                watchOverflow: true,
-                observer: true,
-                observeParents: true,
-            });
-        };
-
-        initializeSwiper();
-        const resizeObserver = new ResizeObserver(initializeSwiper);
-        resizeObserver.observe(container);
-
-        return () => {
-            resizeObserver.disconnect();
-            swiper?.destroy(true, true);
-        };
-    }, []);
-
-    return (
-        <div className={blockClass}>
-            <div className="container">
-                <div className="block-top">
+    return <div className="novedades" data-slice-type={slice?.slice_type} data-slice-variation={slice?.variation}>
+        <div className="container">
+            <div className="block-top">
+                {slice ? <>
+                    {slice.primary.tag && <div className="tag">{slice.primary.tag}</div>}
+                    <PrismicRichText field={slice.primary.title} components={{ heading2: ({ children }) => <h2 className="h3">{children}</h2> }} />
+                    <PrismicRichText field={slice.primary.text} />
+                </> : <>
                     <div className="tag">Novedades</div>
-                    <h2 className="h3">
-                        Novedades e Informes para entender la Argentina de hoy
-                    </h2>
-                    <p>
-                        Informes, actividades y noticias para conocer nuestro
-                        trabajo y seguir pensando los desafíos de la Argentina.
-                    </p>
-                </div>
-
-                <Desktop>
-                    <div className="novedades__grid">
-                        <BlogCard />
-                        <BlogCard />
-                        <BlogCard />
-                    </div>
-                </Desktop>
-
-                <div className="swiper" ref={swiperRef}>
-                    <div className="swiper-wrapper">
-                        <div className="swiper-slide">
-                            <BlogCard />
-                        </div>
-                        <div className="swiper-slide">
-                            <BlogCard />
-                        </div>
-                        <div className="swiper-slide">
-                            <BlogCard />
-                        </div>
-                    </div>
-                </div>
+                    <h2 className="h3">Novedades e Informes para entender la Argentina de hoy</h2>
+                    <p>Informes, actividades y noticias para conocer nuestro trabajo y seguir pensando los desafíos de la Argentina.</p>
+                </>}
             </div>
+            <NovedadesCards publications={results} />
         </div>
-    );
+    </div>;
 };
+
+export default Novedades;

@@ -237,7 +237,7 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice
 
 /**
  * Content for Homepage documents
@@ -933,6 +933,64 @@ type HomeHeroSliceVariation = HomeHeroSliceDefault
 export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
 
 /**
+ * Primary content in *Novedades → Default → Primary*
+ */
+export interface NovedadesSliceDefaultPrimary {
+	/**
+	 * Tag field in *Novedades → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.default.primary.tag
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+	
+	/**
+	 * Título field in *Novedades → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *Novedades → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Novedades Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Novedades
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type NovedadesSliceDefault = prismic.SharedSliceVariation<"default", Simplify<NovedadesSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Novedades*
+ */
+type NovedadesSliceVariation = NovedadesSliceDefault
+
+/**
+ * Novedades Shared Slice
+ *
+ * - **API ID**: `novedades`
+ * - **Description**: Las tres publicaciones más recientes
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type NovedadesSlice = prismic.SharedSlice<"novedades", NovedadesSliceVariation>;
+
+/**
  * Item in *UltimasNoticias → Default → Primary → Slides*
  */
 export interface UltimasNoticiasSliceDefaultPrimarySlidesItem {
@@ -1006,7 +1064,7 @@ export interface UltimasNoticiasSliceDefaultPrimary {
  * Default variation for UltimasNoticias Slice
  *
  * - **API ID**: `default`
- * - **Description**: Últimas publicaciones automáticas
+ * - **Description**: Slides manuales con tag, título, texto, imagen y botón
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type UltimasNoticiasSliceDefault = prismic.SharedSliceVariation<"default", Simplify<UltimasNoticiasSliceDefaultPrimary>, never>;
@@ -1020,7 +1078,7 @@ type UltimasNoticiasSliceVariation = UltimasNoticiasSliceDefault
  * UltimasNoticias Shared Slice
  *
  * - **API ID**: `ultimas_noticias`
- * - **Description**: Las últimas cinco publicaciones, ordenadas por fecha
+ * - **Description**: Slider de noticias cargadas manualmente
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type UltimasNoticiasSlice = prismic.SharedSlice<"ultimas_noticias", UltimasNoticiasSliceVariation>;
@@ -1076,6 +1134,10 @@ declare module "@prismicio/client" {
 			HomeHeroSliceDefaultPrimary,
 			HomeHeroSliceVariation,
 			HomeHeroSliceDefault,
+			NovedadesSlice,
+			NovedadesSliceDefaultPrimary,
+			NovedadesSliceVariation,
+			NovedadesSliceDefault,
 			UltimasNoticiasSlice,
 			UltimasNoticiasSliceDefaultPrimarySlidesItem,
 			UltimasNoticiasSliceDefaultPrimary,

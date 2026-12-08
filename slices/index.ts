@@ -3,11 +3,13 @@
 import Areas from "./Areas";
 import EnLosMedios from "./EnLosMedios";
 import HomeHero from "./HomeHero";
+import Novedades from "./Novedades";
 import UltimasNoticias from "./UltimasNoticias";
 
 export const components = {
 	areas: Areas,
 	en_los_medios: EnLosMedios,
 	home_hero: HomeHero,
+	novedades: Novedades,
 	ultimas_noticias: UltimasNoticias
 };
