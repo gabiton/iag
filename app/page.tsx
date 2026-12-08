@@ -5,6 +5,7 @@ import { Novedades } from "@/slices/Novedades";
 import { UltimasNoticias } from "@/slices/UltimasNoticias";
 import { Eventos } from "@/slices/Eventos";
 import { Newsletter } from "@/slices/Newsletter";
+import { EnLosMedios } from "@/slices/EnLosMedios";
 
 export default function Home() {
     return (
@@ -14,6 +15,7 @@ export default function Home() {
             <Areas />
             <Novedades />
             <EnDatos />
+            <EnLosMedios />
             <Eventos />
         </>
     );

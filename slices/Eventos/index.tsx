@@ -46,17 +46,6 @@ export const Eventos = () => {
     return (
         <div className="Eventos">
             <div className="container">
-                <div className="block-top block-top--left">
-                    <div className="tag">AGENDA</div>
-                    <h2 className="h3">
-                        Un espacio para encontrarnos y pensar el país.
-                    </h2>
-                    <p>
-                        Conocé los próximos encuentros, charlas y actividades
-                        del IAG. Sumate al intercambio de ideas sobre los
-                        desafíos de la Argentina.
-                    </p>
-                </div>
                 <div className="Eventos__slidetop">
                     <h3 className="h5">Próximos encuentros</h3>
                     <div className="Eventos__slidetop__nav swiper-nav">

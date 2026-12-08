@@ -5,7 +5,7 @@ const blockClass = "Newsletter";
 export const Newsletter = () => {
     return (
         <div className={blockClass}>
-            <div className="container">
+            <div className="container container--large">
                 <div className="Newsletter__content">
                     <div className="Newsletter__content__left">
                         <h2 className="h3">
