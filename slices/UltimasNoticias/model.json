@@ -1,0 +1,7 @@
+{
+  "id": "ultimas_noticias",
+  "type": "SharedSlice",
+  "name": "UltimasNoticias",
+  "description": "Las últimas cinco publicaciones, ordenadas por fecha",
+  "variations": [{ "id": "default", "name": "Default", "docURL": "", "version": "initial", "description": "Últimas publicaciones automáticas", "imageUrl": "", "primary": {}, "items": {} }]
+}

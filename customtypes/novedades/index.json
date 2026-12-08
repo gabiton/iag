@@ -23,6 +23,12 @@
         },
         "type": "StructuredText"
       },
+      "short_text": {
+        "config": {
+          "label": "Texto corto"
+        },
+        "type": "Text"
+      },
       "date": {
         "config": {
           "label": "Fecha"

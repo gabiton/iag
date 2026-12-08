@@ -29,7 +29,7 @@ export default async function Home() {
     return (
         <>
             {slices.length ? <SliceZone slices={slices} components={components} /> : <HomeHero />}
-            <UltimasNoticias />
+            {!slices.some((slice) => slice.slice_type === "ultimas_noticias") && <UltimasNoticias />}
             <Areas />
             <Novedades />
             <EnDatos />

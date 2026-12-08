@@ -14,6 +14,9 @@
             z-index: 1;
         }
         &__nav {
+            &[hidden] {
+                display: none;
+            }
             position: absolute;
             bottom: 40px;
             right: 40px;
@@ -33,6 +36,7 @@
             }
         }
         .swiper-slide {
+            background: $background_dark-blue;
             position: relative;
             aspect-ratio: 1280/696;
         }

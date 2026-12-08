@@ -226,7 +226,7 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice
 
 /**
  * Content for Homepage documents
@@ -469,6 +469,17 @@ interface NovedadesDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	title: prismic.RichTextField;
+	
+	/**
+	 * Texto corto field in *Publicaciones*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: novedades.short_text
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	short_text: prismic.KeyTextField;
 	
 	/**
 	 * Fecha field in *Publicaciones*
@@ -837,6 +848,29 @@ type HomeHeroSliceVariation = HomeHeroSliceDefault
  */
 export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
 
+/**
+ * Default variation for UltimasNoticias Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Últimas publicaciones automáticas
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UltimasNoticiasSliceDefault = prismic.SharedSliceVariation<"default", Record<string, never>, never>;
+
+/**
+ * Slice variation for *UltimasNoticias*
+ */
+type UltimasNoticiasSliceVariation = UltimasNoticiasSliceDefault
+
+/**
+ * UltimasNoticias Shared Slice
+ *
+ * - **API ID**: `ultimas_noticias`
+ * - **Description**: Las últimas cinco publicaciones, ordenadas por fecha
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type UltimasNoticiasSlice = prismic.SharedSlice<"ultimas_noticias", UltimasNoticiasSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -882,7 +916,10 @@ declare module "@prismicio/client" {
 			HomeHeroSliceDefaultPrimaryButtonsItem,
 			HomeHeroSliceDefaultPrimary,
 			HomeHeroSliceVariation,
-			HomeHeroSliceDefault
+			HomeHeroSliceDefault,
+			UltimasNoticiasSlice,
+			UltimasNoticiasSliceVariation,
+			UltimasNoticiasSliceDefault
 		}
 	}
 }
