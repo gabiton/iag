@@ -186,6 +186,17 @@ interface CategoriaDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	icon: prismic.ImageField<never>;
+	
+	/**
+	 * Texto corto field in *Áreas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.short_text
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	short_text: prismic.KeyTextField;
 }
 
 /**
@@ -226,7 +237,7 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice
 
 /**
  * Content for Homepage documents
@@ -697,6 +708,79 @@ export type TeamDocument<Lang extends string = string> = prismic.PrismicDocument
 export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | HomepageDocument | MediosDocument | NovedadesDocument | TeamDocument;
 
 /**
+ * Item in *Areas → Default → Primary → Áreas*
+ */
+export interface AreasSliceDefaultPrimaryAreasItem {
+	/**
+	 * Área field in *Areas → Default → Primary → Áreas*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: areas.default.primary.areas[].area
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	area: ContentRelationshipFieldWithData<[{"fields":["name","short_text","icon","color"],"id":"categoria"}]>;
+}
+
+/**
+ * Primary content in *Areas → Default → Primary*
+ */
+export interface AreasSliceDefaultPrimary {
+	/**
+	 * Título field in *Areas → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: areas.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *Areas → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: areas.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Áreas field in *Areas → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: areas.default.primary.areas[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	areas: prismic.GroupField<Simplify<AreasSliceDefaultPrimaryAreasItem>>;
+}
+
+/**
+ * Default variation for Areas Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Áreas
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AreasSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AreasSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Areas*
+ */
+type AreasSliceVariation = AreasSliceDefault
+
+/**
+ * Areas Shared Slice
+ *
+ * - **API ID**: `areas`
+ * - **Description**: Selección de áreas de trabajo
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AreasSlice = prismic.SharedSlice<"areas", AreasSliceVariation>;
+
+/**
  * Primary content in *EnLosMedios → Default → Primary*
  */
 export interface EnLosMediosSliceDefaultPrimary {
@@ -908,6 +992,11 @@ declare module "@prismicio/client" {
 			TeamDocument,
 			TeamDocumentData,
 			AllDocumentTypes,
+			AreasSlice,
+			AreasSliceDefaultPrimaryAreasItem,
+			AreasSliceDefaultPrimary,
+			AreasSliceVariation,
+			AreasSliceDefault,
 			EnLosMediosSlice,
 			EnLosMediosSliceDefaultPrimary,
 			EnLosMediosSliceVariation,

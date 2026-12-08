@@ -1,0 +1,59 @@
+{
+  "description": "Selección de áreas de trabajo",
+  "id": "areas",
+  "name": "Areas",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Áreas",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "areas": {
+          "config": {
+            "fields": {
+              "area": {
+                "config": {
+                  "customtypes": [
+                    {
+                      "fields": [
+                        "name",
+                        "short_text",
+                        "icon",
+                        "color"
+                      ],
+                      "id": "categoria"
+                    }
+                  ],
+                  "label": "Área",
+                  "select": "document"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Áreas"
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

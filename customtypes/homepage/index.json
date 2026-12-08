@@ -11,6 +11,9 @@
             },
             "ultimas_noticias": {
               "type": "SharedSlice"
+            },
+            "areas": {
+              "type": "SharedSlice"
             }
           }
         },

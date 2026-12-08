@@ -35,6 +35,12 @@
           "label": "Icono"
         },
         "type": "Image"
+      },
+      "short_text": {
+        "config": {
+          "label": "Texto corto"
+        },
+        "type": "Text"
       }
     }
   },
