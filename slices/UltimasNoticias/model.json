@@ -1,7 +1,61 @@
 {
+  "description": "Slider de noticias cargadas manualmente",
   "id": "ultimas_noticias",
-  "type": "SharedSlice",
   "name": "UltimasNoticias",
-  "description": "Las últimas cinco publicaciones, ordenadas por fecha",
-  "variations": [{ "id": "default", "name": "Default", "docURL": "", "version": "initial", "description": "Últimas publicaciones automáticas", "imageUrl": "", "primary": {}, "items": {} }]
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Slides manuales con tag, título, texto, imagen y botón",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "slides": {
+          "config": {
+            "fields": {
+              "tag": {
+                "config": {
+                  "label": "Tag"
+                },
+                "type": "Text"
+              },
+              "title": {
+                "config": {
+                  "label": "Título",
+                  "single": "heading2"
+                },
+                "type": "StructuredText"
+              },
+              "text": {
+                "config": {
+                  "label": "Texto",
+                  "multi": "paragraph,strong,em,hyperlink"
+                },
+                "type": "StructuredText"
+              },
+              "image": {
+                "config": {
+                  "label": "Imagen"
+                },
+                "type": "Image"
+              },
+              "button": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Botón"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Slides"
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
 }

@@ -2,7 +2,6 @@ import { Areas } from "@/slices/Areas";
 import { EnDatos } from "@/slices/EnDatos";
 import { HomeHero } from "@/slices/HomeHero";
 import { Novedades } from "@/slices/Novedades";
-import { UltimasNoticias } from "@/slices/UltimasNoticias";
 import { Eventos } from "@/slices/Eventos";
 import { Newsletter } from "@/slices/Newsletter";
 import { EnLosMedios } from "@/slices/EnLosMedios";
@@ -29,7 +28,6 @@ export default async function Home() {
     return (
         <>
             {slices.length ? <SliceZone slices={slices} components={components} /> : <HomeHero />}
-            {!slices.some((slice) => slice.slice_type === "ultimas_noticias") && <UltimasNoticias />}
             {!slices.some((slice) => slice.slice_type === "areas") && <Areas />}
             <Novedades />
             <EnDatos />

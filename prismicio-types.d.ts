@@ -933,13 +933,83 @@ type HomeHeroSliceVariation = HomeHeroSliceDefault
 export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
 
 /**
+ * Item in *UltimasNoticias → Default → Primary → Slides*
+ */
+export interface UltimasNoticiasSliceDefaultPrimarySlidesItem {
+	/**
+	 * Tag field in *UltimasNoticias → Default → Primary → Slides*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[].tag
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+	
+	/**
+	 * Título field in *UltimasNoticias → Default → Primary → Slides*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *UltimasNoticias → Default → Primary → Slides*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Imagen field in *UltimasNoticias → Default → Primary → Slides*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Botón field in *UltimasNoticias → Default → Primary → Slides*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[].button
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	button: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *UltimasNoticias → Default → Primary*
+ */
+export interface UltimasNoticiasSliceDefaultPrimary {
+	/**
+	 * Slides field in *UltimasNoticias → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: ultimas_noticias.default.primary.slides[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	slides: prismic.GroupField<Simplify<UltimasNoticiasSliceDefaultPrimarySlidesItem>>;
+}
+
+/**
  * Default variation for UltimasNoticias Slice
  *
  * - **API ID**: `default`
  * - **Description**: Últimas publicaciones automáticas
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type UltimasNoticiasSliceDefault = prismic.SharedSliceVariation<"default", Record<string, never>, never>;
+export type UltimasNoticiasSliceDefault = prismic.SharedSliceVariation<"default", Simplify<UltimasNoticiasSliceDefaultPrimary>, never>;
 
 /**
  * Slice variation for *UltimasNoticias*
@@ -1007,6 +1077,8 @@ declare module "@prismicio/client" {
 			HomeHeroSliceVariation,
 			HomeHeroSliceDefault,
 			UltimasNoticiasSlice,
+			UltimasNoticiasSliceDefaultPrimarySlidesItem,
+			UltimasNoticiasSliceDefaultPrimary,
 			UltimasNoticiasSliceVariation,
 			UltimasNoticiasSliceDefault
 		}
