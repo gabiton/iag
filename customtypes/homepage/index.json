@@ -20,6 +20,9 @@
             },
             "en_datos": {
               "type": "SharedSlice"
+            },
+            "en_los_medios": {
+              "type": "SharedSlice"
             }
           }
         },

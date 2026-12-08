@@ -237,7 +237,7 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice | EnLosMediosSlice
 
 /**
  * Content for Homepage documents
