@@ -5,6 +5,7 @@ import { Header } from "@/components/Layout/Header";
 import { Footer } from "@/components/Layout/Footer";
 import { Newsletter } from "@/slices/Newsletter";
 import { ScrollClasses } from "@/components/ScrollClasses";
+import { getMetadataBase } from "@/lib/seo";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -13,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+    metadataBase: getMetadataBase(),
     title: {
         default: "Instituto Argentina Grande",
         template: "%s | Instituto Argentina Grande",

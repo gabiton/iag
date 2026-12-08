@@ -8,8 +8,18 @@ import { Icon } from "@/components/Icon";
 import { createClient } from "@/prismicio";
 import { getAreaColor } from "@/lib/areaColors";
 import { getPublicationCategoryName } from "@/lib/publicationCategory";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ uid: string }> };
+
+export async function generateMetadata({ params }: Props) {
+    const { uid } = await params;
+    const page = await createClient().getByUID("novedades", uid).catch((error) => {
+        if (error instanceof NotFoundError) notFound();
+        throw error;
+    });
+    return buildPageMetadata(page.data, `/publicacion/${page.uid}`, asText(page.data.title));
+}
 
 export default async function PublicacionPage({ params }: Props) {
     const { uid } = await params;
