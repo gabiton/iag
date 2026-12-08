@@ -2,6 +2,72 @@
 
 .main-menu {
     --color: #{$text_inverse};
+    .scrolled & {
+        --color: #{$text_input_dark};
+    }
+    &__item { position: relative; }
+    &__item-top { display: flex; align-items: center; gap: 8px; }
+    &__label,
+    &__toggle {
+        color: var(--color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        @include action;
+        text-transform: uppercase;
+    }
+    &__toggle { padding: 8px; }
+    a:focus-visible,
+    button:focus-visible { outline: 2px solid $brand_blue; outline-offset: 4px; }
+    &__dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 240px;
+        max-width: min(360px, 85vw);
+        padding: 12px;
+        background: $white;
+        border: 1px solid $border_divider;
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba($black, 0.12);
+        z-index: 2;
+        &[hidden] { display: none; }
+        li a {
+            display: block;
+            padding: 12px;
+            color: $text_primary;
+            border-radius: 6px;
+            &:hover { color: $brand_blue; background: $surface_blue; }
+        }
+    }
+
+    @include responsive("tablet-h") {
+        .mobilemenubutton { display: flex; }
+        &__cont {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: $white;
+            padding: 24px;
+            max-height: 70dvh;
+            overflow-y: auto;
+            border-radius: 16px;
+            border: 1px solid $border_divider;
+            .menu-open & { display: block; }
+        }
+        &__menu {
+            --color: #{$text_primary};
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+            margin-right: 0;
+        }
+        &__item-top { justify-content: space-between; }
+        &__dropdown { position: static; box-shadow: none; max-width: none; margin-top: 12px; }
+    }
 
     body:has(.has-darkheader) & {
         --color: #{$text_input_dark};
@@ -12,6 +78,11 @@
         gap: 48px;
         align-items: center;
         margin-right: 24px;
+        @include responsive("tablet-h") {
+            align-items: stretch;
+            gap: 24px;
+            margin-right: 0;
+        }
         a {
             @include action;
             color: var(--color);

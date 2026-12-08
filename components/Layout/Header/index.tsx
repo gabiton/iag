@@ -8,14 +8,16 @@ import {
     type SocialLink,
 } from "../siteSettings";
 import { HeaderLogo } from "./Logo";
+import { getNavigation } from "@/lib/navigation";
 
-export const Header = ({
-    menuItems = defaultNavigationItems,
+export const Header = async ({
+    menuItems,
     socialLinks = defaultSocialLinks,
 }: {
     menuItems?: NavigationItem[];
     socialLinks?: SocialLink[];
 }) => {
+    const navigation = menuItems ?? await getNavigation();
     return (
         <header className="header">
             <div className="container container--large">
@@ -25,7 +27,7 @@ export const Header = ({
                     </div>
 
                     <div className="header__right">
-                        <Menu items={menuItems} socialLinks={socialLinks} />
+                        <Menu items={navigation} socialLinks={socialLinks} />
 
                         <button className="header__right__search">
                             <Icon icon="search" />

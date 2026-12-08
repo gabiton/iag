@@ -1,0 +1,41 @@
+{
+  "format": "custom",
+  "id": "menu",
+  "json": {
+    "Main": {
+      "items": {
+        "config": {
+          "fields": {
+            "label": {
+              "config": {
+                "label": "Etiqueta"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Enlace principal (opcional)"
+              },
+              "type": "Link"
+            },
+            "children": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Subenlaces (opcional)",
+                "repeat": true
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Ítems del menú"
+        },
+        "type": "Group"
+      }
+    }
+  },
+  "label": "Menú",
+  "repeatable": false,
+  "status": true
+}

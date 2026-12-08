@@ -450,6 +450,68 @@ interface MediosDocumentData {
  */
 export type MediosDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<MediosDocumentData>, "medios", Lang>;
 
+/**
+ * Item in *Menú → Ítems del menú*
+ */
+export interface MenuDocumentDataItemsItem {
+	/**
+	 * Etiqueta field in *Menú → Ítems del menú*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: menu.items[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Enlace principal (opcional) field in *Menú → Ítems del menú*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: menu.items[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Subenlaces (opcional) field in *Menú → Ítems del menú*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: menu.items[].children
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	children: prismic.Repeatable<prismic.LinkField<string, string, unknown, prismic.FieldState, never>>;
+}
+
+/**
+ * Content for Menú documents
+ */
+interface MenuDocumentData {
+	/**
+	 * Ítems del menú field in *Menú*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: menu.items[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	items: prismic.GroupField<Simplify<MenuDocumentDataItemsItem>>;
+}
+
+/**
+ * Menú document from Prismic
+ *
+ * - **API ID**: `menu`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type MenuDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<MenuDocumentData>, "menu", Lang>;
+
 type NovedadesDocumentDataSlicesSlice = never
 
 /**
@@ -787,7 +849,7 @@ interface TeamDocumentData {
  */
 export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | HomepageDocument | MediosDocument | NovedadesDocument | TeamDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | HomepageDocument | MediosDocument | MenuDocument | NovedadesDocument | TeamDocument;
 
 /**
  * Item in *Areas → Default → Primary → Áreas*
@@ -1365,6 +1427,9 @@ declare module "@prismicio/client" {
 			HomepageDocumentDataSlicesSlice,
 			MediosDocument,
 			MediosDocumentData,
+			MenuDocument,
+			MenuDocumentData,
+			MenuDocumentDataItemsItem,
 			NovedadesDocument,
 			NovedadesDocumentData,
 			NovedadesDocumentDataSlicesSlice,

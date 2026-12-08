@@ -17,6 +17,8 @@ export type SocialNetwork = "facebook" | "x" | "instagram" | "youtube" | "tiktok
 export type NavigationItem = {
     label: string;
     href: string;
+    target?: string;
+    children?: NavigationItem[];
 };
 
 export type SocialLink = {
