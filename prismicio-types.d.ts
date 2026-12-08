@@ -552,7 +552,78 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | MediosDocument | NovedadesDocument;
+/**
+ * Content for Team documents
+ */
+interface TeamDocumentData {
+	/**
+	 * Nombre field in *Team*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Posición field in *Team*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.position
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	position: prismic.KeyTextField;
+	
+	/**
+	 * Foto field in *Team*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.photo
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	photo: prismic.ImageField<never>;
+	
+	/**
+	 * Biografía field in *Team*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.bio
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	bio: prismic.RichTextField;
+	
+	/**
+	 * Email field in *Team*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: team.email
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	email: prismic.KeyTextField;
+}
+
+/**
+ * Team document from Prismic
+ *
+ * - **API ID**: `team`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
+
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | MediosDocument | NovedadesDocument | TeamDocument;
 
 /**
  * Primary content in *EnLosMedios → Default → Primary*
@@ -633,6 +704,8 @@ declare module "@prismicio/client" {
 			NovedadesDocumentDataGalleryItem,
 			NovedadesDocumentDataDownloadsItem,
 			NovedadesDocumentDataRelatedItem,
+			TeamDocument,
+			TeamDocumentData,
 			AllDocumentTypes,
 			EnLosMediosSlice,
 			EnLosMediosSliceDefaultPrimary,

@@ -1,0 +1,48 @@
+{
+  "format": "custom",
+  "id": "team",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Nombre"
+        },
+        "type": "Text"
+      },
+      "position": {
+        "config": {
+          "label": "Posición"
+        },
+        "type": "Text"
+      },
+      "photo": {
+        "config": {
+          "label": "Foto"
+        },
+        "type": "Image"
+      },
+      "bio": {
+        "config": {
+          "label": "Biografía",
+          "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+        },
+        "type": "StructuredText"
+      },
+      "email": {
+        "config": {
+          "label": "Email"
+        },
+        "type": "Text"
+      }
+    }
+  },
+  "label": "Team",
+  "repeatable": true,
+  "status": true
+}
