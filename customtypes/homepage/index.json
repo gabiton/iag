@@ -17,6 +17,9 @@
             },
             "novedades": {
               "type": "SharedSlice"
+            },
+            "en_datos": {
+              "type": "SharedSlice"
             }
           }
         },

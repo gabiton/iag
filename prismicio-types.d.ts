@@ -237,7 +237,7 @@ interface CategoriaPublicacionDocumentData {
  */
 export type CategoriaPublicacionDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<CategoriaPublicacionDocumentData>, "categoria_publicacion", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice
+type HomepageDocumentDataSlicesSlice = HomeHeroSlice | UltimasNoticiasSlice | AreasSlice | NovedadesSlice | EnDatosSlice
 
 /**
  * Content for Homepage documents
@@ -781,6 +781,130 @@ type AreasSliceVariation = AreasSliceDefault
 export type AreasSlice = prismic.SharedSlice<"areas", AreasSliceVariation>;
 
 /**
+ * Item in *EnDatos → Default → Primary → Datos*
+ */
+export interface EnDatosSliceDefaultPrimarySlidesItem {
+	/**
+	 * Título field in *EnDatos → Default → Primary → Datos*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *EnDatos → Default → Primary → Datos*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Valor field in *EnDatos → Default → Primary → Datos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[].value
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	value: prismic.KeyTextField;
+	
+	/**
+	 * Etiqueta field in *EnDatos → Default → Primary → Datos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *EnDatos → Default → Primary*
+ */
+export interface EnDatosSliceDefaultPrimary {
+	/**
+	 * Tag field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.tag
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+	
+	/**
+	 * Tipo de fondo field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Imagen
+	 * - **API ID Path**: en_datos.default.primary.background_type
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	background_type: prismic.SelectField<"Imagen" | "Video", "filled">;
+	
+	/**
+	 * Imagen de fondo field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.background_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	background_image: prismic.ImageField<never>;
+	
+	/**
+	 * Video de fondo field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.background_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	background_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Datos field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.slides[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	slides: prismic.GroupField<Simplify<EnDatosSliceDefaultPrimarySlidesItem>>;
+}
+
+/**
+ * Default variation for EnDatos Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Argentina en datos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnDatosSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EnDatosSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EnDatos*
+ */
+type EnDatosSliceVariation = EnDatosSliceDefault
+
+/**
+ * EnDatos Shared Slice
+ *
+ * - **API ID**: `en_datos`
+ * - **Description**: Indicadores con fondo multimedia
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnDatosSlice = prismic.SharedSlice<"en_datos", EnDatosSliceVariation>;
+
+/**
  * Primary content in *EnLosMedios → Default → Primary*
  */
 export interface EnLosMediosSliceDefaultPrimary {
@@ -1125,6 +1249,11 @@ declare module "@prismicio/client" {
 			AreasSliceDefaultPrimary,
 			AreasSliceVariation,
 			AreasSliceDefault,
+			EnDatosSlice,
+			EnDatosSliceDefaultPrimarySlidesItem,
+			EnDatosSliceDefaultPrimary,
+			EnDatosSliceVariation,
+			EnDatosSliceDefault,
 			EnLosMediosSlice,
 			EnLosMediosSliceDefaultPrimary,
 			EnLosMediosSliceVariation,
