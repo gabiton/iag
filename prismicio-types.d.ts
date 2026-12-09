@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice | MetodologiaSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice | MetodologiaSlice | EquipoSlice
 
 /**
  * Content for Página documents
@@ -1286,6 +1286,64 @@ type EnLosMediosSliceVariation = EnLosMediosSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type EnLosMediosSlice = prismic.SharedSlice<"en_los_medios", EnLosMediosSliceVariation>;
+
+/**
+ * Primary content in *Equipo → Default → Primary*
+ */
+export interface EquipoSliceDefaultPrimary {
+	/**
+	 * Título field in *Equipo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: equipo.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Subtítulo field in *Equipo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: equipo.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *Equipo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: equipo.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Equipo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Equipo
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EquipoSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EquipoSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Equipo*
+ */
+type EquipoSliceVariation = EquipoSliceDefault
+
+/**
+ * Equipo Shared Slice
+ *
+ * - **API ID**: `equipo`
+ * - **Description**: Presentación del equipo y grilla automática de integrantes
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EquipoSlice = prismic.SharedSlice<"equipo", EquipoSliceVariation>;
 
 /**
  * Primary content in *Eventos → Default → Primary*
@@ -2054,6 +2112,10 @@ declare module "@prismicio/client" {
 			EnLosMediosSliceDefaultPrimary,
 			EnLosMediosSliceVariation,
 			EnLosMediosSliceDefault,
+			EquipoSlice,
+			EquipoSliceDefaultPrimary,
+			EquipoSliceVariation,
+			EquipoSliceDefault,
 			EventosSlice,
 			EventosSliceDefaultPrimary,
 			EventosSliceVariation,

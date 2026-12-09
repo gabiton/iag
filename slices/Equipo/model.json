@@ -1,0 +1,40 @@
+{
+  "description": "Presentación del equipo y grilla automática de integrantes",
+  "id": "equipo",
+  "name": "Equipo",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Equipo",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "subtitle": {
+          "config": {
+            "label": "Subtítulo",
+            "single": "heading3"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
