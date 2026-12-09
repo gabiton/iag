@@ -5,21 +5,17 @@
     padding-bottom: 96px;
     position: relative;
     overflow: hidden;
-    &__grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        @include responsive("tablet-v") {
+
+    .swiper-nav {
+        @include responsive("menu-bp") {
             display: none;
         }
     }
     .swiper {
-        overflow: visible;
-        @include responsiveMin("tablet-v") {
-            display: none;
-        }
-        .swiper-slide {
-            max-width: 400px;
+        @include responsive("menu-bp") {
+            overflow: visible;
+            width: calc(100% - 20px);
+            margin-left: 0;
         }
     }
 }

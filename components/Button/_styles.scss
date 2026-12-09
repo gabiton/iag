@@ -10,9 +10,11 @@
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    display: inline-block;
+    display: inline-flex;
     transition: 0.3s;
     position: relative;
+    text-align: center;
+    justify-content: center;
 
     --hoverbg: #{$background_dark-blue};
     --hovercolor: #{$text_inverse};

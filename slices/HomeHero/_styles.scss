@@ -19,6 +19,9 @@
         position: relative;
         h1 {
             margin-bottom: 40px;
+            @include responsive("menu-bp") {
+                margin-bottom: 16px;
+            }
         }
         p {
             max-width: 740px;
@@ -28,6 +31,9 @@
             display: flex;
             justify-content: center;
             margin-bottom: 40px;
+            @include responsive("menu-bp") {
+                margin-bottom: 16px;
+            }
         }
     }
     &__content {
@@ -69,5 +75,11 @@
         justify-content: center;
         align-items: center;
         margin-top: 40px;
+        @include responsive("menu-bp") {
+            flex-direction: column;
+            .button {
+                width: 100%;
+            }
+        }
     }
 }

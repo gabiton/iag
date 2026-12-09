@@ -3,46 +3,29 @@
 .EnDatos {
     background: $background_dark-blue;
     color: $white;
-    padding: 127px 0;
+    padding: rv(60px, 128px) 0;
     .flex {
         display: flex;
         gap: 16px;
+        @include responsive("menu-bp") {
+            flex-direction: column;
+        }
     }
     .swiper-slide {
         position: relative;
     }
     &__nav {
-        &[hidden] {
-            display: none;
-        }
-        display: flex;
-        justify-content: center;
-        gap: 12px;
         margin-top: 24px;
-
-        .swiper-pagination-bullet {
-            width: 8px;
-            height: 8px;
-            margin: 0 !important;
-            background: $white;
-            opacity: 0.35;
-            cursor: pointer;
-            transition:
-                opacity 0.2s ease,
-                transform 0.2s ease;
-        }
-
-        .swiper-pagination-bullet-active {
-            opacity: 1;
-            transform: scale(1.5);
-        }
     }
     &__left {
         width: 50%;
         position: relative;
-        border-radius: 24px;
+        border-radius: rv(16px, 24px);
         overflow: hidden;
         background: linear-gradient(238deg, #007ec2 57.77%, #05baee 85.19%);
+        @include responsive("menu-bp") {
+            width: 100%;
+        }
 
         figure {
             @include image-background;
@@ -57,8 +40,10 @@
             z-index: 1;
             color: $background_dark-grey;
             z-index: 10;
-        }
-        .swiper-slide {
+            @include responsive("menu-bp") {
+                top: 32px;
+                left: 32px;
+            }
         }
         &__content {
             aspect-ratio: 632/479;
@@ -68,26 +53,36 @@
             align-items: flex-start;
             position: relative;
             justify-content: flex-end;
+            @include responsive("menu-bp") {
+                aspect-ratio: unset;
+                padding: 96px 32px 40px;
+            }
             h2 {
                 margin-bottom: 24px;
+                @include responsive("menu-bp") {
+                    margin-bottom: 16px;
+                }
             }
         }
     }
     &__right {
         width: 50%;
-        border-radius: 24px;
+        border-radius: rv(16px, 24px);
         overflow: hidden;
         background: #1d446a url(/datos-bg.svg) top center;
         background-size: 100% auto;
+        @include responsive("menu-bp") {
+            width: 100%;
+        }
         &__content {
             aspect-ratio: 632/479;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            font-size: 18px;
+            font-size: rv(16px, 18px);
             strong {
-                font-size: 120px;
+                font-size: rv(50px, 120px);
                 font-weight: 400;
                 font-family: $secondary-font;
             }

@@ -1,17 +1,26 @@
 @use "../../scss/block" as *;
 
 .Valores {
-    padding: 120px 0;
+    padding: rv(60px, 120px) 0;
     &__grid {
-        margin-top: 80px;
+        margin-top: rv(40px, 80px);
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
+        @include responsive("tablet-v") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @include responsive("mobile-v") {
+            grid-template-columns: repeat(1, 1fr);
+        }
         &__item {
-            padding: 40px 24px;
+            padding: rv(24px, 40px) 24px;
             border-radius: 8px;
             border: 1px solid $area_blue-accent;
             background: $blue200;
+            h3 {
+                margin-bottom: 16px;
+            }
         }
     }
 }

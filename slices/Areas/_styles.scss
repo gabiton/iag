@@ -1,8 +1,9 @@
 @use "../../scss/block" as *;
 
 .Areas {
-    padding-top: 142px;
+    padding-top: rv(80px, 142px);
     padding-bottom: 32px;
+    overflow: hidden;
 
     &__grid {
         display: grid;

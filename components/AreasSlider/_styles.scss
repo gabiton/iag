@@ -2,6 +2,20 @@
 
 .AreasSlider {
     position: relative;
+
+    &__pagination {
+        padding-top: 24px;
+        @include responsiveMin("menu-bp") {
+            &.pagination-bullets {
+                display: none;
+            }
+        }
+    }
+    .swiper {
+        @include responsive("menu-bp") {
+            overflow: visible;
+        }
+    }
     .swiper-wrapper {
         align-items: stretch;
     }
@@ -16,6 +30,9 @@
         display: flex;
         padding-top: 24px;
         justify-content: center;
+        @include responsive("menu-bp") {
+            display: none !important;
+        }
         button {
             background: $surface_cyan;
             &.swiper-button-disabled,

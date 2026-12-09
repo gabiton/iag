@@ -1,87 +1,116 @@
 @use "../../../scss/block" as *;
 
 .main-menu {
-    --color: #{$text_inverse};
-    .scrolled & {
-        --color: #{$text_input_dark};
-    }
-    &__item {
-        position: relative;
-        &:hover {
-            .main-menu__dropdown {
-                opacity: 1;
-                visibility: visible;
-                pointer-events: all;
-                transform: translateY(0);
-            }
+    @include responsiveMin("menu-bp") {
+        --color: #{$text_inverse};
+        .scrolled & {
+            --color: #{$text_input_dark};
         }
-        &:has(.main-menu__dropdown) .main-menu__item-top {
-            > a,
-            > button {
-                position: relative;
-                &:before {
-                    top: 100%;
-                    bottom: -24px;
-                    left: 0;
-                    width: 100%;
-                    content: "";
-                    position: absolute;
+        &__item {
+            position: relative;
+            &:hover {
+                .main-menu__dropdown {
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: all;
+                    transform: translateY(0);
+                }
+            }
+            &:has(.main-menu__dropdown) .main-menu__item-top {
+                > a,
+                > button {
+                    position: relative;
+                    &:before {
+                        top: 100%;
+                        bottom: -24px;
+                        left: 0;
+                        width: 100%;
+                        content: "";
+                        position: absolute;
+                    }
                 }
             }
         }
-    }
-    &__item-top {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    &__label,
-    &__toggle {
-        color: var(--color);
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        @include action;
-        text-transform: uppercase;
-    }
-    &__toggle {
-        padding: 8px;
-    }
-    a:focus-visible,
-    button:focus-visible {
-        outline: 2px solid $brand_blue;
-        outline-offset: 4px;
-    }
-    &__dropdown {
-        position: absolute;
-        top: 100%;
-        margin-top: 16px;
-        left: 0;
-        min-width: 240px;
-        max-width: min(360px, 85vw);
-        padding: 12px;
-        background: $white;
-        border: 1px solid $border_divider;
-        border-radius: 12px;
-        box-shadow: 0 12px 32px rgba($black, 0.12);
-        z-index: 2;
-
-        visibility: hidden;
-        transition: 0.3s;
-        transform: translateY(20px);
-        opacity: 0;
-        pointer-events: none;
-
-        li a {
-            display: block;
+        &__item-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        &__label,
+        &__toggle {
+            color: var(--color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            @include action;
+            text-transform: uppercase;
+        }
+        &__toggle {
+            padding: 8px;
+        }
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid $brand_blue;
+            outline-offset: 4px;
+        }
+        &__dropdown {
+            position: absolute;
+            top: 100%;
+            margin-top: 16px;
+            left: 0;
+            min-width: 240px;
+            max-width: min(360px, 85vw);
             padding: 12px;
-            color: $text_primary;
-            border-radius: 6px;
+            background: $white;
+            border: 1px solid $border_divider;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba($black, 0.12);
+            z-index: 2;
+
+            visibility: hidden;
             transition: 0.3s;
-            &:hover {
-                color: $brand_blue;
-                background: $surface_blue;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+
+            li a {
+                display: block;
+                padding: 12px;
+                color: $text_primary;
+                border-radius: 6px;
+                transition: 0.3s;
+                &:hover {
+                    color: $brand_blue;
+                    background: $surface_blue;
+                }
+            }
+        }
+
+        body:has(.has-darkheader) & {
+            --color: #{$text_input_dark};
+        }
+
+        &__menu {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            margin-right: 24px;
+            @include responsive("tablet-h") {
+                align-items: stretch;
+                gap: 24px;
+                margin-right: 0;
+            }
+            a {
+                @include action;
+                color: var(--color);
+                text-transform: uppercase;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                svg {
+                    display: block;
+                }
             }
         }
     }
@@ -91,19 +120,78 @@
             display: flex;
         }
         &__cont {
-            display: none;
-            position: absolute;
-            top: 100%;
+            position: fixed;
+            inset: 0;
+            top: 0;
             left: 0;
-            right: 0;
-            background: $white;
-            padding: 24px;
-            max-height: 70dvh;
-            overflow-y: auto;
-            border-radius: 16px;
-            border: 1px solid $border_divider;
+            z-index: 1;
+            padding: 140px 16px 24px;
+            background: linear-gradient(
+                180deg,
+                var(--text-hero-dark, #012d57) 45%,
+                var(--brand-blue, #007ec2) 100%
+            );
+            transform: translateX(-100%);
+            transition: 0.3s;
+
             .menu-open & {
+                transform: translateX(0%);
+            }
+        }
+        &__item {
+            &-top {
+                button,
+                a {
+                    color: $text_inverse;
+                    font-size: 14px;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    display: flex;
+                    width: 100%;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 16px 0;
+                    font-family: $secondary-font;
+                }
+            }
+            .icon-menudd {
+                transition: 0.3s;
                 display: block;
+            }
+            &.is-open {
+                .icon-menudd {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+        &__dropdown {
+            border-bottom: 1px solid rgba($white, 0.2);
+            margin: 0;
+            padding-bottom: 16px;
+            margin-top: 0;
+
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding-bottom: 0;
+            margin: 0;
+            transition: 0.3s;
+            .is-open & {
+                padding-bottom: 16px;
+                max-height: 300px;
+                opacity: 1;
+            }
+            a {
+                color: $text_inverse;
+                font-size: 12px;
+                font-weight: 500;
+                text-transform: uppercase;
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                font-family: $secondary-font;
             }
         }
         &__menu {
@@ -115,39 +203,6 @@
         }
         &__item-top {
             justify-content: space-between;
-        }
-        &__dropdown {
-            position: static;
-            box-shadow: none;
-            max-width: none;
-            margin-top: 12px;
-        }
-    }
-
-    body:has(.has-darkheader) & {
-        --color: #{$text_input_dark};
-    }
-
-    &__menu {
-        display: flex;
-        gap: 48px;
-        align-items: center;
-        margin-right: 24px;
-        @include responsive("tablet-h") {
-            align-items: stretch;
-            gap: 24px;
-            margin-right: 0;
-        }
-        a {
-            @include action;
-            color: var(--color);
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            svg {
-                display: block;
-            }
         }
     }
 }

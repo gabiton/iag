@@ -7,25 +7,39 @@
     width: 100%;
     z-index: 100;
     transition: 0.5s;
+    @include responsive("menu-bp") {
+        top: 30px;
+        --menucolor: #{$white};
+        .scrolled & {
+            top: 0;
+            background: $white;
+            --menucolor: #{$text_input-dark};
+
+            path[fill="#F9FCFF"] {
+                fill: $brand_navy;
+            }
+        }
+        .menu-open & {
+            path[fill="#F9FCFF"] {
+                fill: $white;
+            }
+            --menucolor: #{$white};
+        }
+    }
     &__cont {
         justify-content: space-between;
         display: flex;
         align-items: center;
-        padding: 16px 48px;
-        background: transparent;
-        border-radius: 32px;
-        transition: 0.5s;
-    }
 
-    .scrolled & {
-        top: 20px;
-        .header__cont {
-            background: $white;
+        transition: 0.5s;
+
+        @include responsiveMin("menu-bp") {
+            padding: 16px 48px;
+            background: transparent;
+            border-radius: 32px;
         }
-    }
-    .scrolled-down & {
-        .header__cont {
-            transform: translateY(-150px);
+        @include responsive("menu-bp") {
+            padding: 8px 0;
         }
     }
 
@@ -34,19 +48,67 @@
             fill: $brand_navy;
         }
     }
+
+    @include responsiveMin("menu-bp") {
+        .scrolled & {
+            top: 20px;
+            .header__cont {
+                background: $white;
+            }
+        }
+        .scrolled-down & {
+            .header__cont {
+                transform: translateY(-150px);
+            }
+        }
+    }
+
+    &__left {
+        @include responsive("menu-bp") {
+            position: relative;
+            z-index: 10;
+            svg {
+                width: 180px;
+                height: auto;
+            }
+        }
+    }
     &__right {
         display: flex;
         gap: 24px;
         align-items: center;
+        @include responsive("menu-bp") {
+            flex-direction: row-reverse;
+            gap: 8px;
+        }
 
-        &__search {
-            width: 48px;
-            aspect-ratio: 1;
-            border-radius: 4px;
-            background: $border_divider;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .button--green {
+            @include responsive("menu-bp") {
+                display: none;
+            }
+        }
+        @include responsiveMin("menu-bp") {
+            &__search {
+                width: 48px;
+                aspect-ratio: 1;
+                border-radius: 4px;
+                background: $border_divider;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        @include responsive("menu-bp") {
+            &__search {
+                color: var(--menucolor);
+                z-index: 10;
+                transition: 0.3s;
+            }
+            .mobilemenubutton {
+                position: relative;
+                z-index: 10;
+                transition: 0.3s;
+            }
         }
     }
 }

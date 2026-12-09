@@ -5,7 +5,7 @@ import { NovedadesCards } from "@/components/NovedadesCards";
 
 export const Novedades = async ({ slice }: { slice?: Content.NovedadesSlice } = {}) => {
     const { results } = await createClient().getByType("novedades", {
-        pageSize: 3,
+        pageSize: 6,
         orderings: [
             { field: "my.novedades.date", direction: "desc" },
             { field: "document.first_publication_date", direction: "desc" },

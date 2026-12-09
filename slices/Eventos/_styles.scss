@@ -1,13 +1,9 @@
 @use "../../scss/block" as *;
 
 .Eventos {
-    .swiper-wrapper { align-items: stretch; }
-    .swiper-slide { height: auto; display: flex; }
-    .EventCard { width: 100%; }
-    .swiper-button-lock { display: none; }
-    .swiper-button-disabled { opacity: 0.4; cursor: default; }
-    padding-top: 120px;
-    padding-bottom: 160px;
+    overflow: hidden;
+    padding-top: rv(60px, 120px);
+    padding-bottom: rv(60px, 160px);
     background: $background_light-grey;
     &__slidetop {
         margin-bottom: 34px;
@@ -15,6 +11,42 @@
         align-items: center;
         display: flex;
         &__nav {
+            @include responsive("menu-bp") {
+                display: none !important;
+            }
         }
+    }
+    .swiper {
+        @include responsive("menu-bp") {
+            overflow: visible;
+            width: calc(100% - 20px);
+            margin-left: 0;
+        }
+    }
+    &__pagination {
+        padding-top: 24px;
+        @include responsiveMin("menu-bp") {
+            &.pagination-bullets {
+                display: none;
+            }
+        }
+    }
+
+    .swiper-wrapper {
+        align-items: stretch;
+    }
+    .swiper-slide {
+        height: auto;
+        display: flex;
+    }
+    .EventCard {
+        width: 100%;
+    }
+    .swiper-button-lock {
+        display: none;
+    }
+    .swiper-button-disabled {
+        opacity: 0.4;
+        cursor: default;
     }
 }

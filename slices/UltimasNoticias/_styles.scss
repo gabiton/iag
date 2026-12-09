@@ -1,17 +1,32 @@
 @use "../../scss/block" as *;
 
 .UltimasNoticias {
+    &__pagination {
+        padding: 24px 0;
+        @include responsiveMin("menu-bp") {
+            &.pagination-bullets {
+                display: none;
+            }
+        }
+    }
     &__swiper {
         position: relative;
         border-radius: 16px;
         overflow: hidden;
         box-shadow: 0 64px 100px 0 rgba(177, 217, 255, 0.6);
 
-        .tag {
-            top: 40px;
-            left: 40px;
-            position: absolute;
-            z-index: 1;
+        @include responsiveMin("menu-bp") {
+            .tag {
+                top: 40px;
+                left: 40px;
+                position: absolute;
+                z-index: 1;
+            }
+        }
+        @include responsive("menu-bp") {
+            .tag {
+                display: none;
+            }
         }
         &__nav {
             &[hidden] {
@@ -21,13 +36,28 @@
             bottom: 40px;
             right: 40px;
             z-index: 10;
+            @include responsive("menu-bp") {
+                display: none !important;
+            }
         }
         &__content {
-            position: absolute;
-            bottom: 40px;
-            left: 40px;
-            max-width: 578px;
-            color: $text_inverse;
+            .tag {
+                display: none;
+            }
+            @include responsiveMin("menu-bp") {
+                position: absolute;
+                bottom: 40px;
+                left: 40px;
+                max-width: 578px;
+                color: $text_inverse;
+            }
+            @include responsive("menu-bp") {
+                padding: 16px;
+                .tag {
+                    display: inline-block;
+                    margin-bottom: 16px;
+                }
+            }
             h2 {
                 margin-bottom: 16px;
             }
@@ -36,20 +66,27 @@
             }
         }
         .swiper-slide {
-            background: $background_dark-blue;
             position: relative;
-            aspect-ratio: 1280/696;
+            @include responsiveMin("menu-bp") {
+                aspect-ratio: 1280/696;
+                background: $background_dark-blue;
+            }
+            @include responsive("menu-bp") {
+                background: $background_light-grey;
+            }
         }
         figure {
-            @include image-background;
-            &:after {
-                content: "";
-                @include absolute;
-                background: linear-gradient(
-                    to bottom,
-                    rgba($background_dark-grey, 0) 0%,
-                    rgba($background_dark-grey, 0.7) 100%
-                );
+            @include responsiveMin("menu-bp") {
+                @include image-background;
+                &:after {
+                    content: "";
+                    @include absolute;
+                    background: linear-gradient(
+                        to bottom,
+                        rgba($background_dark-grey, 0) 0%,
+                        rgba($background_dark-grey, 0.7) 100%
+                    );
+                }
             }
         }
     }

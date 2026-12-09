@@ -149,17 +149,17 @@ figure {
 }
 
 .fadedbox {
-    padding: 0 48px 68px;
-    border-radius: 32px;
+    padding: 0 rv(16px, 48px) rv(24px, 68px);
+    border-radius: rv(16px, 32px);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
     &--alt {
-        padding: 68px 48px 0;
+        padding: rv(24px, 68px) rv(16px, 48px) 0;
         background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
     }
 }
 .box {
-    padding: 68px 48px 68px;
-    border-radius: 32px 32px;
+    padding: rv(24px, 68px) rv(16px, 48px) rv(24px, 68px);
+    border-radius: rv(16px, 32px);
     background: $white;
 }
 
@@ -174,4 +174,52 @@ figure {
     height: 48px;
     transition: all 0.3s;
     display: flex;
+}
+
+.pagination-bullets {
+    --bullet-color: #{$border_control};
+    --bullet-size: 8px;
+    --bullet-gap: 12px;
+    --bullet-inactive-opacity: 0.25;
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--bullet-gap);
+
+    &[hidden],
+    &.swiper-pagination-lock {
+        display: none;
+    }
+
+    .swiper-pagination-bullet {
+        flex: 0 0 auto;
+        width: var(--bullet-size);
+        height: var(--bullet-size);
+        margin: 0 !important;
+        border-radius: 50%;
+        background: var(--bullet-color);
+        opacity: var(--bullet-inactive-opacity);
+        cursor: pointer;
+        transition:
+            opacity 0.2s ease,
+            transform 0.2s ease;
+
+        &:focus-visible {
+            outline: 2px solid var(--bullet-color);
+            outline-offset: 4px;
+        }
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    &--white {
+        --bullet-color: #{$white};
+        --bullet-size: 8px;
+        --bullet-gap: 12px;
+        --bullet-inactive-opacity: 0.35;
+    }
 }

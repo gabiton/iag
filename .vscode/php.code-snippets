@@ -7,6 +7,14 @@
 		],
 		"description": "css_responsive"
 	},
+	"css_responsivemin": {
+		"prefix": "@responsivemin",
+		"body": [
+		  	"@include responsiveMin('${1|menu-bp,mobile-s,mobile-v,mobile-h,tablet-v,tablet-h,desktop-s,desktop|}'){",
+		  	"}"
+		],
+		"description": "css_responsivemin"
+	},
 	"php_<?php } ?>": {
 		"scope": "php,html",
 		"prefix": "}}",

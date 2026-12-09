@@ -119,7 +119,7 @@
 }
 
 @mixin body {
-    font-size: 18px;
+    font-size: rv(16px, 18px);
     line-height: math.div(30, 18);
     letter-spacing: -0.02em;
     font-weight: 400;

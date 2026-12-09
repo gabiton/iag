@@ -9,6 +9,9 @@
     color: $black;
     transition: 0.3s;
     border-bottom: 1px solid $border_divider;
+    @include responsive("menu-bp") {
+        flex-direction: column;
+    }
 
     &:nth-child(1) {
         border-top: 1px solid $border_divider;
@@ -28,10 +31,16 @@
     figure {
         max-width: 166px;
         width: 100%;
+        @include responsive("menu-bp") {
+            max-width: unset;
+        }
         img {
             aspect-ratio: 166/106;
             border-radius: 8px;
             object-fit: cover;
+            @include responsive("menu-bp") {
+                aspect-ratio: 288/104;
+            }
         }
     }
     &__content {
@@ -39,6 +48,9 @@
             display: flex;
             gap: 8px;
             margin-bottom: 8px;
+            @include responsive("menu-bp") {
+                font-size: 14px;
+            }
         }
         h3 {
             transition: 0.3s;

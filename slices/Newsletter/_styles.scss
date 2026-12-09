@@ -11,12 +11,15 @@
                 var(--brand-blue, #007ec2) 100%
             )
         );
-        padding: 48px;
+        padding: rv(24px, 48px);
         align-items: center;
         display: flex;
         justify-content: space-between;
         gap: 20px;
         border-radius: 16px;
+        @include responsive("menu-bp") {
+            flex-direction: column;
+        }
 
         &__left {
             color: $white;

@@ -9,6 +9,9 @@
     text-align: center;
     figure {
         @include image-background;
+        video {
+            opacity: 0.5;
+        }
     }
     .container {
         display: flex;
@@ -21,6 +24,9 @@
         }
         h1 {
             margin-bottom: 24px;
+            @include responsive("menu-bp") {
+                margin-bottom: 16px;
+            }
         }
         .button__cont {
             margin-top: 24px;

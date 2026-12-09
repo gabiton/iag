@@ -1,0 +1,31 @@
+@use "../../scss/block" as *;
+
+.NovedadesCards {
+    .swiper {
+        @include responsive("menu-bp") {
+            overflow: visible;
+        }
+    }
+    .swiper-wrapper { align-items: stretch; }
+    .swiper-slide { display: flex; height: auto; }
+    .BlogCard { width: 100%; }
+
+    &__nav {
+        display: flex;
+        justify-content: center;
+        padding-top: 24px;
+        @include responsive("menu-bp") { display: none; }
+        button {
+            background: $surface_cyan;
+            &.swiper-button-disabled { opacity: 0.7; }
+            &.swiper-button-lock { display: none; }
+        }
+    }
+
+    &__pagination {
+        padding-top: 24px;
+        @include responsiveMin("menu-bp") {
+            &.pagination-bullets { display: none; }
+        }
+    }
+}

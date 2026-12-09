@@ -1,16 +1,38 @@
 @use "../../scss/block" as *;
 
 .EnLosMedios {
-    padding: 128px 0;
+    padding: rv(64px, 128px) 0;
     background: $white;
+    .container {
+        @include responsive("menu-bp") {
+            display: flex;
+            flex-direction: column;
+        }
+    }
     &__top {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 40px;
+        .h3 {
+            order: 1;
+            @include responsive("menu-bp") {
+                margin-bottom: 24px;
+            }
+        }
+        .button {
+            order: 3;
+        }
+        @include responsive("menu-bp") {
+            display: contents;
+        }
     }
     &__grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        order: 2;
+        @include responsive("menu-bp") {
+            grid-template-columns: repeat(1, 1fr);
+        }
     }
 }

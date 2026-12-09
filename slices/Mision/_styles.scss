@@ -3,7 +3,7 @@
 .Mision {
     .img1 {
         max-width: 412px;
-        margin-bottom: 72px;
+        margin-bottom: rv(36px, 72px);
         img {
             border-radius: 32px;
             aspect-ratio: 103/72;
@@ -12,14 +12,18 @@
     .flex {
         display: flex;
         justify-content: space-between;
+        gap: 32px;
+        @include responsive("menu-bp") {
+            flex-direction: column;
+        }
     }
     &__top {
-        margin-bottom: 168px;
+        margin-bottom: rv(24px, 168px);
         &__content {
             width: 100%;
             max-width: 524px;
             h2 {
-                margin-bottom: 48px;
+                margin-bottom: rv(24px, 48px);
             }
         }
     }

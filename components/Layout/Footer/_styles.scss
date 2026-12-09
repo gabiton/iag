@@ -2,22 +2,36 @@
 
 .footer {
     &__content {
-        padding: 96px 48px 48px;
+        padding: rv(48px, 96px) rv(24px, 48px) rv(24px, 48px);
         background: $white;
-        border-radius: 32px;
+        border-radius: rv(16px, 32px);
 
         h4 {
             @include action;
             border-bottom: 1px solid $border_divider;
             padding-bottom: 16px;
             margin-bottom: 16px;
+            @include responsive("mobile-v") {
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+            }
         }
         &__top {
             display: flex;
             gap: 16px;
-            margin-bottom: 96px;
+            margin-bottom: rv(48px, 96px);
+            @include responsive("menu-bp") {
+                flex-wrap: wrap;
+                gap: 32px 8px;
+            }
             &__col {
                 width: 25%;
+                @include responsive("menu-bp") {
+                    width: calc(50% - 4px);
+                }
+                @include responsive("mobile-v") {
+                    width: 100%;
+                }
                 ul {
                     display: flex;
                     flex-direction: column;
@@ -26,6 +40,10 @@
                         font-weight: 500;
                         font-size: 14px;
                         font-family: $secondary-font;
+                        transition: 0.3s;
+                        &:hover {
+                            color: $brand_blue;
+                        }
                     }
                 }
             }
@@ -35,16 +53,27 @@
             justify-content: space-between;
             align-items: center;
             gap: 16px;
-            padding-bottom: 96px;
+            padding-bottom: rv(48px, 96px);
             border-bottom: 1px solid $border_divider;
+            @include responsive("menu-bp") {
+                flex-direction: column;
+                align-items: flex-start;
+            }
             &__left {
             }
             &__social {
                 width: 25%;
+                @include responsive("menu-bp") {
+                    width: 100%;
+                    margin-top: 16px;
+                }
                 &__networks {
                     display: flex;
                     gap: 24px;
                     align-items: center;
+                    @include responsive("menu-bp") {
+                        margin-top: 16px;
+                    }
                     a {
                         display: block;
                     }
@@ -52,11 +81,26 @@
             }
         }
         &__copy {
-            padding-top: 38px;
+            padding-top: rv(24px, 36px);
             align-items: center;
             display: flex;
+            @include responsive("menu-bp") {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
             > * {
                 width: 33%;
+                @include responsive("menu-bp") {
+                    width: 100%;
+                }
+            }
+            &__logo {
+                @include responsive("menu-bp") {
+                    display: flex;
+                    justify-content: center;
+                    margin-bottom: 16px;
+                }
             }
             p {
                 font-size: 12px;
@@ -66,6 +110,10 @@
             .by {
                 color: $text_primary;
                 text-align: right;
+                @include responsive("menu-bp") {
+                    text-align: center;
+                    margin-top: 16px !important;
+                }
                 a {
                     color: $text_primary;
                     transition: 0.3s;
@@ -80,7 +128,7 @@
         }
     }
     &__legal {
-        padding-top: 48px;
+        padding-top: rv(24px, 48px);
         padding-bottom: 48px;
         display: flex;
         justify-content: center;
