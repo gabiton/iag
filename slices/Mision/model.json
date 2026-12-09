@@ -1,0 +1,51 @@
+{
+  "description": "Misión con título, texto y tres imágenes",
+  "id": "mision",
+  "name": "Mision",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Misión",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          },
+          "type": "StructuredText"
+        },
+        "top_image": {
+          "config": {
+            "label": "Imagen superior"
+          },
+          "type": "Image"
+        },
+        "side_image": {
+          "config": {
+            "label": "Imagen lateral"
+          },
+          "type": "Image"
+        },
+        "bottom_image": {
+          "config": {
+            "label": "Imagen inferior"
+          },
+          "type": "Image"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

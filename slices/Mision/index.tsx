@@ -1,46 +1,29 @@
-const blockClass = "Mision";
+import { isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import { PrismicImage, PrismicRichText } from "@prismicio/react";
 
-export const Mision = () => {
+export const Mision = ({ slice }: { slice: Content.MisionSlice }) => {
+    const { title, text, top_image, side_image, bottom_image } = slice.primary;
+
     return (
-        <div className={blockClass}>
+        <div className="Mision" data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
             <div className="container container--large">
                 <div className="fadedbox">
                     <div className="Mision__top">
-                        <figure className="img1">
-                            <img src="https://placehold.co/600x400" alt="" />
-                        </figure>
+                        {isFilled.image(top_image) && <figure className="img1"><PrismicImage field={top_image} /></figure>}
                         <div className="flex">
                             <div className="Mision__top__content">
-                                <h2 className="h3">Nuestra misión</h2>
-                                <p>
-                                    Promovemos y generamos un espacio de
-                                    encuentro, debate y producción de
-                                    información para fortalecer la vida
-                                    democrática, defender el interés nacional y
-                                    contribuir al diseño de políticas públicas
-                                    para el desarrollo soberano y con inclusión.
-                                    Trabajamos para aportar al debate sobre los
-                                    principales desafíos de la Argentina y a la
-                                    construcción de un país integrado, federal y
-                                    con justicia social, donde todas las
-                                    personas puedan desarrollar sus proyectos de
-                                    vida y realizar su aporte a la grandeza de
-                                    la patria.
-                                </p>
+                                <PrismicRichText field={title} components={{ heading2: ({ children }) => <h2 className="h3">{children}</h2> }} />
+                                <PrismicRichText field={text} />
                             </div>
-                            <figure className="img2">
-                                <img
-                                    src="https://placehold.co/600x400"
-                                    alt=""
-                                />
-                            </figure>
+                            {isFilled.image(side_image) && <figure className="img2"><PrismicImage field={side_image} /></figure>}
                         </div>
                     </div>
-                    <figure className="img3">
-                        <img src="https://placehold.co/600x400" alt="" />
-                    </figure>
+                    {isFilled.image(bottom_image) && <figure className="img3"><PrismicImage field={bottom_image} /></figure>}
                 </div>
             </div>
         </div>
     );
 };
+
+export default Mision;

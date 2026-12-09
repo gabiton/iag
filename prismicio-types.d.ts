@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice
 
 /**
  * Content for Página documents
@@ -1430,6 +1430,84 @@ type HomeHeroSliceVariation = HomeHeroSliceDefault
 export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
 
 /**
+ * Primary content in *Mision → Default → Primary*
+ */
+export interface MisionSliceDefaultPrimary {
+	/**
+	 * Título field in *Mision → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mision.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *Mision → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mision.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Imagen superior field in *Mision → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mision.default.primary.top_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	top_image: prismic.ImageField<never>;
+	
+	/**
+	 * Imagen lateral field in *Mision → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mision.default.primary.side_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	side_image: prismic.ImageField<never>;
+	
+	/**
+	 * Imagen inferior field in *Mision → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mision.default.primary.bottom_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	bottom_image: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for Mision Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Misión
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MisionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<MisionSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Mision*
+ */
+type MisionSliceVariation = MisionSliceDefault
+
+/**
+ * Mision Shared Slice
+ *
+ * - **API ID**: `mision`
+ * - **Description**: Misión con título, texto y tres imágenes
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MisionSlice = prismic.SharedSlice<"mision", MisionSliceVariation>;
+
+/**
  * Primary content in *Novedades → Default → Primary*
  */
 export interface NovedadesSliceDefaultPrimary {
@@ -1741,6 +1819,10 @@ declare module "@prismicio/client" {
 			HomeHeroSliceDefaultPrimary,
 			HomeHeroSliceVariation,
 			HomeHeroSliceDefault,
+			MisionSlice,
+			MisionSliceDefaultPrimary,
+			MisionSliceVariation,
+			MisionSliceDefault,
 			NovedadesSlice,
 			NovedadesSliceDefaultPrimary,
 			NovedadesSliceVariation,
