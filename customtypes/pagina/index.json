@@ -20,6 +20,9 @@
             },
             "valores": {
               "type": "SharedSlice"
+            },
+            "que_hacemos": {
+              "type": "SharedSlice"
             }
           }
         },

@@ -8,6 +8,7 @@ import HomeHero from "./HomeHero";
 import Mision from "./Mision";
 import Novedades from "./Novedades";
 import PageHero from "./PageHero";
+import QueHacemos from "./QueHacemos";
 import UltimasNoticias from "./UltimasNoticias";
 import Valores from "./Valores";
 
@@ -20,6 +21,7 @@ export const components = {
 	mision: Mision,
 	novedades: Novedades,
 	page_hero: PageHero,
+	que_hacemos: QueHacemos,
 	ultimas_noticias: UltimasNoticias,
 	valores: Valores
 };

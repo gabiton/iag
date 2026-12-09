@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice
 
 /**
  * Content for Página documents
@@ -1655,6 +1655,89 @@ type PageHeroSliceVariation = PageHeroSliceDefault
 export type PageHeroSlice = prismic.SharedSlice<"page_hero", PageHeroSliceVariation>;
 
 /**
+ * Item in *QueHacemos → Default → Primary → Acordeón*
+ */
+export interface QueHacemosSliceDefaultPrimaryItemsItem {
+	/**
+	 * Título acordeón field in *QueHacemos → Default → Primary → Acordeón*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: que_hacemos.default.primary.items[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Título izquierda field in *QueHacemos → Default → Primary → Acordeón*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: que_hacemos.default.primary.items[].left_title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	left_title: prismic.RichTextField;
+	
+	/**
+	 * Texto derecha field in *QueHacemos → Default → Primary → Acordeón*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: que_hacemos.default.primary.items[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *QueHacemos → Default → Primary*
+ */
+export interface QueHacemosSliceDefaultPrimary {
+	/**
+	 * Título field in *QueHacemos → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: que_hacemos.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Acordeón field in *QueHacemos → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: que_hacemos.default.primary.items[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	items: prismic.GroupField<Simplify<QueHacemosSliceDefaultPrimaryItemsItem>>;
+}
+
+/**
+ * Default variation for QueHacemos Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Qué hacemos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QueHacemosSliceDefault = prismic.SharedSliceVariation<"default", Simplify<QueHacemosSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *QueHacemos*
+ */
+type QueHacemosSliceVariation = QueHacemosSliceDefault
+
+/**
+ * QueHacemos Shared Slice
+ *
+ * - **API ID**: `que_hacemos`
+ * - **Description**: Acordeón de actividades
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QueHacemosSlice = prismic.SharedSlice<"que_hacemos", QueHacemosSliceVariation>;
+
+/**
  * Item in *UltimasNoticias → Default → Primary → Slides*
  */
 export interface UltimasNoticiasSliceDefaultPrimarySlidesItem {
@@ -1904,6 +1987,11 @@ declare module "@prismicio/client" {
 			PageHeroSliceDefaultPrimary,
 			PageHeroSliceVariation,
 			PageHeroSliceDefault,
+			QueHacemosSlice,
+			QueHacemosSliceDefaultPrimaryItemsItem,
+			QueHacemosSliceDefaultPrimary,
+			QueHacemosSliceVariation,
+			QueHacemosSliceDefault,
 			UltimasNoticiasSlice,
 			UltimasNoticiasSliceDefaultPrimarySlidesItem,
 			UltimasNoticiasSliceDefaultPrimary,
