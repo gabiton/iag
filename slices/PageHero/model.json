@@ -1,0 +1,65 @@
+{
+  "description": "Cabecera de página con fondo de imagen o video",
+  "id": "page_hero",
+  "name": "PageHero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Page hero",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "button": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Botón (opcional)"
+          },
+          "type": "Link"
+        },
+        "background_type": {
+          "config": {
+            "default_value": "Imagen",
+            "label": "Tipo de fondo",
+            "options": [
+              "Imagen",
+              "Video"
+            ]
+          },
+          "type": "Select"
+        },
+        "background_image": {
+          "config": {
+            "label": "Imagen de fondo"
+          },
+          "type": "Image"
+        },
+        "background_video": {
+          "config": {
+            "label": "Video de fondo",
+            "select": "media"
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

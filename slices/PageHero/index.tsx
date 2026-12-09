@@ -1,27 +1,26 @@
-const blockClass = "PageHero";
+import { isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import { PrismicImage, PrismicLink, PrismicRichText } from "@prismicio/react";
 
-export const PageHero = () => {
+export const PageHero = ({ slice }: { slice: Content.PageHeroSlice }) => {
+    const { title, text, button, background_type, background_image, background_video } = slice.primary;
+
     return (
-        <div className={blockClass}>
+        <div className="PageHero" data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
             <figure className="has-darkheader">
-                <img src="https://placehold.co/600x400" alt="" />
+                {background_type === "Video" && isFilled.linkToMedia(background_video)
+                    ? <video src={background_video.url} poster={background_image?.url ?? undefined} playsInline autoPlay muted loop aria-hidden="true" />
+                    : <PrismicImage field={background_image} alt="" />}
             </figure>
             <div className="container">
-                <h1 className="h2">
-                    Un espacio para construir una Argentina grande
-                </h1>
-                <p>
-                    Somos un espacio de encuentro, debate y producción de
-                    información. Trabajamos para contribuir a un país integrado,
-                    federal y con justicia social, conectando investigación,
-                    formación y políticas públicas.
-                </p>
-                <div className="button__cont">
-                    <a href="" className="button">
-                        <span>conocé nuestro trabajo</span>
-                    </a>
-                </div>
+                <PrismicRichText field={title} components={{ heading1: ({ children }) => <h1 className="h2">{children}</h1> }} />
+                <PrismicRichText field={text} />
+                {isFilled.link(button) && <div className="button__cont">
+                    <PrismicLink field={button} className="button"><span>{button.text || "Ver más"}</span></PrismicLink>
+                </div>}
             </div>
         </div>
     );
 };
+
+export default PageHero;

@@ -12,6 +12,10 @@
     {
       "type": "novedades",
       "path": "/publicacion/:uid"
+    },
+    {
+      "type": "pagina",
+      "path": "/:uid"
     }
   ]
 }

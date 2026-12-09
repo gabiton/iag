@@ -6,6 +6,7 @@ import EnLosMedios from "./EnLosMedios";
 import Eventos from "./Eventos";
 import HomeHero from "./HomeHero";
 import Novedades from "./Novedades";
+import PageHero from "./PageHero";
 import UltimasNoticias from "./UltimasNoticias";
 
 export const components = {
@@ -15,5 +16,6 @@ export const components = {
 	eventos: Eventos,
 	home_hero: HomeHero,
 	novedades: Novedades,
+	page_hero: PageHero,
 	ultimas_noticias: UltimasNoticias
 };

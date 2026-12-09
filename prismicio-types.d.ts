@@ -899,6 +899,66 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
+type PaginaDocumentDataSlicesSlice = PageHeroSlice
+
+/**
+ * Content for Página documents
+ */
+interface PaginaDocumentData {
+	/**
+	 * Slice Zone field in *Página*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: pagina.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<PaginaDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Página*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: pagina.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Página*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: pagina.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Página*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: pagina.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Página document from Prismic
+ *
+ * - **API ID**: `pagina`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PaginaDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PaginaDocumentData>, "pagina", Lang>;
+
 /**
  * Content for Equipo documents
  */
@@ -970,7 +1030,7 @@ interface TeamDocumentData {
  */
 export type TeamDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<TeamDocumentData>, "team", Lang>;
 
-export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | FooterDocument | HomepageDocument | MediosDocument | MenuDocument | NovedadesDocument | TeamDocument;
+export type AllDocumentTypes = AutorDocument | CategoriaDocument | CategoriaPublicacionDocument | EventosDocument | FooterDocument | HomepageDocument | MediosDocument | MenuDocument | NovedadesDocument | PaginaDocument | TeamDocument;
 
 /**
  * Item in *Areas → Default → Primary → Áreas*
@@ -1428,6 +1488,95 @@ type NovedadesSliceVariation = NovedadesSliceDefault
 export type NovedadesSlice = prismic.SharedSlice<"novedades", NovedadesSliceVariation>;
 
 /**
+ * Primary content in *PageHero → Default → Primary*
+ */
+export interface PageHeroSliceDefaultPrimary {
+	/**
+	 * Título field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_hero.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_hero.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Botón (opcional) field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_hero.default.primary.button
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	button: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Tipo de fondo field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Imagen
+	 * - **API ID Path**: page_hero.default.primary.background_type
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	background_type: prismic.SelectField<"Imagen" | "Video", "filled">;
+	
+	/**
+	 * Imagen de fondo field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_hero.default.primary.background_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	background_image: prismic.ImageField<never>;
+	
+	/**
+	 * Video de fondo field in *PageHero → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_hero.default.primary.background_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	background_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for PageHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Page hero
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PageHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PageHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *PageHero*
+ */
+type PageHeroSliceVariation = PageHeroSliceDefault
+
+/**
+ * PageHero Shared Slice
+ *
+ * - **API ID**: `page_hero`
+ * - **Description**: Cabecera de página con fondo de imagen o video
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PageHeroSlice = prismic.SharedSlice<"page_hero", PageHeroSliceVariation>;
+
+/**
  * Item in *UltimasNoticias → Default → Primary → Slides*
  */
 export interface UltimasNoticiasSliceDefaultPrimarySlidesItem {
@@ -1563,6 +1712,9 @@ declare module "@prismicio/client" {
 			NovedadesDocumentDataGalleryItem,
 			NovedadesDocumentDataDownloadsItem,
 			NovedadesDocumentDataRelatedItem,
+			PaginaDocument,
+			PaginaDocumentData,
+			PaginaDocumentDataSlicesSlice,
 			TeamDocument,
 			TeamDocumentData,
 			AllDocumentTypes,
@@ -1593,6 +1745,10 @@ declare module "@prismicio/client" {
 			NovedadesSliceDefaultPrimary,
 			NovedadesSliceVariation,
 			NovedadesSliceDefault,
+			PageHeroSlice,
+			PageHeroSliceDefaultPrimary,
+			PageHeroSliceVariation,
+			PageHeroSliceDefault,
 			UltimasNoticiasSlice,
 			UltimasNoticiasSliceDefaultPrimarySlidesItem,
 			UltimasNoticiasSliceDefaultPrimary,
