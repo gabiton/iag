@@ -23,6 +23,9 @@
             },
             "que_hacemos": {
               "type": "SharedSlice"
+            },
+            "metodologia": {
+              "type": "SharedSlice"
             }
           }
         },

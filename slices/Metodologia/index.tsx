@@ -1,53 +1,30 @@
-const blockClass = "Metodologia";
+import { isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import { PrismicImage, PrismicRichText } from "@prismicio/react";
 
-export const Metodologia = () => {
+export const Metodologia = ({ slice }: { slice: Content.MetodologiaSlice }) => {
+    const { title, intro, text, main_image, back_image, front_image } = slice.primary;
+
     return (
-        <section className={blockClass}>
+        <section className="Metodologia" data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
             <div className="container">
                 <div className="Metodologia__top">
-                    <figure className="Metodologia__image">
-                        <img src="https://placehold.co/524x500" alt="" />
-                    </figure>
+                    {isFilled.image(main_image) && <figure className="Metodologia__image"><PrismicImage field={main_image} /></figure>}
                     <div className="Metodologia__intro">
-                        <h2 className="h3">Nuestra metodología</h2>
-                        <p>
-                            Partimos de los problemas concretos de la Argentina para
-                            producir conocimiento, analizar evidencia y construir
-                            propuestas.
-                        </p>
-                        <p>
-                            Investigamos distintas dimensiones de cada desafío,
-                            combinamos información cuantitativa y cualitativa y ponemos
-                            en diálogo distintas perspectivas y saberes.
-                        </p>
+                        <PrismicRichText field={title} components={{ heading2: ({ children }) => <h2 className="h3">{children}</h2> }} />
+                        <PrismicRichText field={intro} />
                     </div>
                 </div>
                 <div className="Metodologia__bottom">
-                    <div className="Metodologia__text">
-                        <p>
-                            Nuestro trabajo busca conectar investigación, debate y
-                            acción: producir información rigurosa, hacerla accesible y
-                            convertirla en herramientas que puedan contribuir al diseño
-                            y la discusión de políticas públicas.
-                        </p>
-                        <p>
-                            A través de nuestros informes, publicaciones, encuentros y
-                            espacios de formación, buscamos que el conocimiento circule
-                            y contribuya a enriquecer la conversación pública y la
-                            planificación de un nuevo modelo de desarrollo para nuestro
-                            país.
-                        </p>
-                    </div>
-                    <div className="Metodologia__collage">
-                        <figure className="Metodologia__image Metodologia__image--back">
-                            <img src="https://placehold.co/416x390" alt="" />
-                        </figure>
-                        <figure className="Metodologia__image Metodologia__image--front">
-                            <img src="https://placehold.co/318x298" alt="" />
-                        </figure>
-                    </div>
+                    <div className="Metodologia__text"><PrismicRichText field={text} /></div>
+                    {(isFilled.image(back_image) || isFilled.image(front_image)) && <div className="Metodologia__collage">
+                        {isFilled.image(back_image) && <figure className="Metodologia__image Metodologia__image--back"><PrismicImage field={back_image} /></figure>}
+                        {isFilled.image(front_image) && <figure className="Metodologia__image Metodologia__image--front"><PrismicImage field={front_image} /></figure>}
+                    </div>}
                 </div>
             </div>
         </section>
     );
 };
+
+export default Metodologia;

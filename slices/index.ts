@@ -5,6 +5,7 @@ import EnDatos from "./EnDatos";
 import EnLosMedios from "./EnLosMedios";
 import Eventos from "./Eventos";
 import HomeHero from "./HomeHero";
+import Metodologia from "./Metodologia";
 import Mision from "./Mision";
 import Novedades from "./Novedades";
 import PageHero from "./PageHero";
@@ -18,6 +19,7 @@ export const components = {
 	en_los_medios: EnLosMedios,
 	eventos: Eventos,
 	home_hero: HomeHero,
+	metodologia: Metodologia,
 	mision: Mision,
 	novedades: Novedades,
 	page_hero: PageHero,

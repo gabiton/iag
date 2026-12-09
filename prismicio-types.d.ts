@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice | MetodologiaSlice
 
 /**
  * Content for Página documents
@@ -1428,6 +1428,94 @@ type HomeHeroSliceVariation = HomeHeroSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HomeHeroSlice = prismic.SharedSlice<"home_hero", HomeHeroSliceVariation>;
+
+/**
+ * Primary content in *Metodologia → Default → Primary*
+ */
+export interface MetodologiaSliceDefaultPrimary {
+	/**
+	 * Título field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto superior field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Texto inferior field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Imagen principal (superior izquierda) field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.main_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	main_image: prismic.ImageField<never>;
+	
+	/**
+	 * Imagen collage (fondo) field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.back_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	back_image: prismic.ImageField<never>;
+	
+	/**
+	 * Imagen collage (frente) field in *Metodologia → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: metodologia.default.primary.front_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	front_image: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for Metodologia Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Metodología
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MetodologiaSliceDefault = prismic.SharedSliceVariation<"default", Simplify<MetodologiaSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Metodologia*
+ */
+type MetodologiaSliceVariation = MetodologiaSliceDefault
+
+/**
+ * Metodologia Shared Slice
+ *
+ * - **API ID**: `metodologia`
+ * - **Description**: Metodología con textos y tres imágenes
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MetodologiaSlice = prismic.SharedSlice<"metodologia", MetodologiaSliceVariation>;
 
 /**
  * Primary content in *Mision → Default → Primary*
@@ -1975,6 +2063,10 @@ declare module "@prismicio/client" {
 			HomeHeroSliceDefaultPrimary,
 			HomeHeroSliceVariation,
 			HomeHeroSliceDefault,
+			MetodologiaSlice,
+			MetodologiaSliceDefaultPrimary,
+			MetodologiaSliceVariation,
+			MetodologiaSliceDefault,
 			MisionSlice,
 			MisionSliceDefaultPrimary,
 			MisionSliceVariation,

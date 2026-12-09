@@ -1,0 +1,58 @@
+{
+  "description": "Metodología con textos y tres imágenes",
+  "id": "metodologia",
+  "name": "Metodologia",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Metodología",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Texto superior",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto inferior",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "main_image": {
+          "config": {
+            "label": "Imagen principal (superior izquierda)"
+          },
+          "type": "Image"
+        },
+        "back_image": {
+          "config": {
+            "label": "Imagen collage (fondo)"
+          },
+          "type": "Image"
+        },
+        "front_image": {
+          "config": {
+            "label": "Imagen collage (frente)"
+          },
+          "type": "Image"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
