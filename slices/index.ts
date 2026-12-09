@@ -9,6 +9,7 @@ import Mision from "./Mision";
 import Novedades from "./Novedades";
 import PageHero from "./PageHero";
 import UltimasNoticias from "./UltimasNoticias";
+import Valores from "./Valores";
 
 export const components = {
 	areas: Areas,
@@ -19,5 +20,6 @@ export const components = {
 	mision: Mision,
 	novedades: Novedades,
 	page_hero: PageHero,
-	ultimas_noticias: UltimasNoticias
+	ultimas_noticias: UltimasNoticias,
+	valores: Valores
 };

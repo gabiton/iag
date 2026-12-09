@@ -1,0 +1,48 @@
+{
+  "description": "Título y listado de valores",
+  "id": "valores",
+  "name": "Valores",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Valores",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "values": {
+          "config": {
+            "fields": {
+              "title": {
+                "config": {
+                  "label": "Título",
+                  "single": "heading3"
+                },
+                "type": "StructuredText"
+              },
+              "text": {
+                "config": {
+                  "label": "Texto",
+                  "multi": "paragraph,strong,em,hyperlink"
+                },
+                "type": "StructuredText"
+              }
+            },
+            "label": "Valores"
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

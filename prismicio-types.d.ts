@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice
 
 /**
  * Content for Página documents
@@ -1747,6 +1747,79 @@ type UltimasNoticiasSliceVariation = UltimasNoticiasSliceDefault
  */
 export type UltimasNoticiasSlice = prismic.SharedSlice<"ultimas_noticias", UltimasNoticiasSliceVariation>;
 
+/**
+ * Item in *Valores → Default → Primary → Valores*
+ */
+export interface ValoresSliceDefaultPrimaryValuesItem {
+	/**
+	 * Título field in *Valores → Default → Primary → Valores*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: valores.default.primary.values[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *Valores → Default → Primary → Valores*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: valores.default.primary.values[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *Valores → Default → Primary*
+ */
+export interface ValoresSliceDefaultPrimary {
+	/**
+	 * Título field in *Valores → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: valores.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Valores field in *Valores → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: valores.default.primary.values[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	values: prismic.GroupField<Simplify<ValoresSliceDefaultPrimaryValuesItem>>;
+}
+
+/**
+ * Default variation for Valores Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Valores
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ValoresSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ValoresSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Valores*
+ */
+type ValoresSliceVariation = ValoresSliceDefault
+
+/**
+ * Valores Shared Slice
+ *
+ * - **API ID**: `valores`
+ * - **Description**: Título y listado de valores
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ValoresSlice = prismic.SharedSlice<"valores", ValoresSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -1835,7 +1908,12 @@ declare module "@prismicio/client" {
 			UltimasNoticiasSliceDefaultPrimarySlidesItem,
 			UltimasNoticiasSliceDefaultPrimary,
 			UltimasNoticiasSliceVariation,
-			UltimasNoticiasSliceDefault
+			UltimasNoticiasSliceDefault,
+			ValoresSlice,
+			ValoresSliceDefaultPrimaryValuesItem,
+			ValoresSliceDefaultPrimary,
+			ValoresSliceVariation,
+			ValoresSliceDefault
 		}
 	}
 }

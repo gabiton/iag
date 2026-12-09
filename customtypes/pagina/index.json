@@ -17,6 +17,9 @@
             },
             "mision": {
               "type": "SharedSlice"
+            },
+            "valores": {
+              "type": "SharedSlice"
             }
           }
         },

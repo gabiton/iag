@@ -1,61 +1,20 @@
-const blockClass = "Valores";
+import type { Content } from "@prismicio/client";
+import { PrismicRichText } from "@prismicio/react";
 
-export const Valores = () => {
-    return (
-        <div className={blockClass}>
-            <div className="container">
-                <h2 className="h3">Nuestros valores</h2>
-                <div className="Valores__grid">
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
+export const Valores = ({ slice }: { slice: Content.ValoresSlice }) => (
+    <div className="Valores" data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+        <div className="container">
+            <PrismicRichText field={slice.primary.title} components={{ heading2: ({ children }) => <h2 className="h3">{children}</h2> }} />
+            <div className="Valores__grid">
+                {(slice.primary.values ?? []).map((value, index) => (
+                    <div className="Valores__grid__item" key={index}>
+                        <PrismicRichText field={value.title} components={{ heading3: ({ children }) => <h3 className="h4">{children}</h3> }} />
+                        <PrismicRichText field={value.text} />
                     </div>
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
-                    </div>
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
-                    </div>
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
-                    </div>
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
-                    </div>
-                    <div className="Valores__grid__item">
-                        <h3 className="h4">Interés nacional</h3>
-                        <p>
-                            Trabajamos desde una mirada argentina, orientada a
-                            fortalecer las capacidades del país y construir un
-                            horizonte de desarrollo propio.
-                        </p>
-                    </div>
-                </div>
+                ))}
             </div>
         </div>
-    );
-};
+    </div>
+);
+
+export default Valores;
