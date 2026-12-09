@@ -11,7 +11,6 @@ import "swiper/css/pagination";
 import { Icon } from "@/components/Icon";
 
 export const EnDatos = ({ slice }: { slice: Content.EnDatosSlice }) => {
-    const leftSwiperRef = useRef<HTMLDivElement>(null);
     const rightSwiperRef = useRef<HTMLDivElement>(null);
     const paginationRef = useRef<HTMLDivElement>(null);
     const data = slice.primary;
@@ -19,18 +18,12 @@ export const EnDatos = ({ slice }: { slice: Content.EnDatosSlice }) => {
 
     useEffect(() => {
         if (
-            !leftSwiperRef.current ||
             !rightSwiperRef.current ||
             !paginationRef.current ||
             !slides.length
         )
             return;
         const rightSwiper = new Swiper(rightSwiperRef.current, {
-            slidesPerView: 1,
-            speed: 600,
-            allowTouchMove: false,
-        });
-        const leftSwiper = new Swiper(leftSwiperRef.current, {
             modules: [Pagination, A11y],
             slidesPerView: 1,
             rewind: true,
@@ -38,13 +31,8 @@ export const EnDatos = ({ slice }: { slice: Content.EnDatosSlice }) => {
             watchOverflow: true,
             pagination: { el: paginationRef.current, clickable: true },
             a11y: { paginationBulletMessage: "Ir al dato {{index}}" },
-            on: {
-                slideChange: (swiper) =>
-                    rightSwiper.slideTo(swiper.activeIndex),
-            },
         });
         return () => {
-            leftSwiper.destroy(true, true);
             rightSwiper.destroy(true, true);
         };
     }, [slides]);
@@ -81,31 +69,20 @@ export const EnDatos = ({ slice }: { slice: Content.EnDatosSlice }) => {
                         )}
                     </figure>
                     {data.tag && <div className="tag">{data.tag}</div>}
-                    <div className="swiper" ref={leftSwiperRef}>
-                        <div className="swiper-wrapper">
-                            {slides.map((slide, index) => (
-                                <div className="swiper-slide" key={index}>
-                                    <div className="EnDatos__left__content">
-                                        <PrismicRichText
-                                            field={slide.title}
-                                            components={{
-                                                heading2: ({ children }) => (
-                                                    <h2 className="h4">
-                                                        {children}
-                                                    </h2>
-                                                ),
-                                            }}
-                                        />
-                                        <PrismicRichText field={slide.text} />
-
-                                        {isFilled.link(slide.link) && <PrismicLink field={slide.link} className="vermas">
-                                            {slide.link.text || "Ver más"}{" "}
-                                            <Icon icon="arrow-top-right" />
-                                        </PrismicLink>}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="EnDatos__left__content">
+                        <PrismicRichText
+                            field={data.title}
+                            components={{
+                                heading2: ({ children }) => <h2 className="h4">{children}</h2>,
+                            }}
+                        />
+                        <PrismicRichText field={data.text} />
+                        {isFilled.link(data.link) && (
+                            <PrismicLink field={data.link} className="vermas">
+                                {data.link.text || "Ver más"}{" "}
+                                <Icon icon="arrow-top-right" />
+                            </PrismicLink>
+                        )}
                     </div>
                 </div>
                 <div className="EnDatos__right">
@@ -125,7 +102,7 @@ export const EnDatos = ({ slice }: { slice: Content.EnDatosSlice }) => {
             </div>
             <div className="container">
                 <div
-                    className="EnDatos__nav"
+                    className="EnDatos__nav pagination-bullets pagination-bullets--white"
                     ref={paginationRef}
                     hidden={slides.length < 2}
                     aria-label="Navegación de datos"

@@ -1110,26 +1110,6 @@ export type AreasSlice = prismic.SharedSlice<"areas", AreasSliceVariation>;
  */
 export interface EnDatosSliceDefaultPrimarySlidesItem {
 	/**
-	 * Título field in *EnDatos → Default → Primary → Datos*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: en_datos.default.primary.slides[].title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	title: prismic.RichTextField;
-	
-	/**
-	 * Texto field in *EnDatos → Default → Primary → Datos*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: en_datos.default.primary.slides[].text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-	
-	/**
 	 * Valor field in *EnDatos → Default → Primary → Datos*
 	 *
 	 * - **Field Type**: Text
@@ -1148,16 +1128,6 @@ export interface EnDatosSliceDefaultPrimarySlidesItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	label: prismic.KeyTextField;
-	
-	/**
-	 * Enlace (opcional) field in *EnDatos → Default → Primary → Datos*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: en_datos.default.primary.slides[].link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
@@ -1173,6 +1143,36 @@ export interface EnDatosSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	tag: prismic.KeyTextField;
+	
+	/**
+	 * Título field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Texto field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Enlace (opcional) field in *EnDatos → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: en_datos.default.primary.link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
 	 * Tipo de fondo field in *EnDatos → Default → Primary*

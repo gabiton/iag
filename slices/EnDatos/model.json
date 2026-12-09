@@ -18,6 +18,28 @@
           },
           "type": "Text"
         },
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "link": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Enlace (opcional)"
+          },
+          "type": "Link"
+        },
         "background_type": {
           "config": {
             "default_value": "Imagen",
@@ -45,20 +67,6 @@
         "slides": {
           "config": {
             "fields": {
-              "title": {
-                "config": {
-                  "label": "Título",
-                  "single": "heading2"
-                },
-                "type": "StructuredText"
-              },
-              "text": {
-                "config": {
-                  "label": "Texto",
-                  "multi": "paragraph,strong,em,hyperlink"
-                },
-                "type": "StructuredText"
-              },
               "value": {
                 "config": {
                   "label": "Valor"
@@ -70,14 +78,6 @@
                   "label": "Etiqueta"
                 },
                 "type": "Text"
-              },
-              "link": {
-                "config": {
-                  "allowTargetBlank": true,
-                  "allowText": true,
-                  "label": "Enlace (opcional)"
-                },
-                "type": "Link"
               }
             },
             "label": "Datos"
