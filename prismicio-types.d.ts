@@ -166,6 +166,17 @@ interface CategoriaDocumentData {
 	name: prismic.KeyTextField;
 	
 	/**
+	 * Nombre Tag field in *Áreas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.tag_name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag_name: prismic.KeyTextField;
+	
+	/**
 	 * Color field in *Áreas*
 	 *
 	 * - **Field Type**: Select
@@ -197,17 +208,6 @@ interface CategoriaDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	short_text: prismic.KeyTextField;
-	
-	/**
-	 * Nombre Tag field in *Áreas*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: categoria.tag_name
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	tag_name: prismic.KeyTextField;
 }
 
 /**
