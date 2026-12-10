@@ -4,11 +4,12 @@ import { PrismicRichText, PrismicLink, PrismicImage } from "@prismicio/react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Noticia } from "@/components/Noticia";
+import { BlogCard } from "@/components/BlogCard";
 import { Icon } from "@/components/Icon";
 import { createClient } from "@/prismicio";
 import { getAreaColor } from "@/lib/areaColors";
 import { getPublicationCategoryName } from "@/lib/publicationCategory";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getMetadataBase } from "@/lib/seo";
 
 type Props = { params: Promise<{ uid: string }> };
 
@@ -57,6 +58,7 @@ export default async function PublicacionPage({ params }: Props) {
     const downloads = (page.data.downloads ?? []).filter(({ file }) => isFilled.linkToMedia(file));
 
     return <Noticia
+        shareUrl={new URL(`/publicacion/${encodeURIComponent(page.uid)}`, getMetadataBase()).href}
         publicationCategory={getPublicationCategoryName(page.data.publication_category)}
         title={asText(page.data.title)}
         date={page.data.date
@@ -69,20 +71,14 @@ export default async function PublicacionPage({ params }: Props) {
             <PrismicRichText field={page.data.body} />
         </>}
         sidebar={<>
-            {authors.length > 0 && <><h4 className="h5">Autores/as</h4><div className="Noticia__content__content__sidebar__authors">{authors.map((author) => <div className="Noticia__content__content__sidebar__authors__author" key={author.id}>
+            {authors.length > 0 && <><h4 className="h5">Autores/as</h4><div className="Noticia__content__content__sidebar__authors">{authors.map((author) => author.uid ? <Link className="Noticia__content__content__sidebar__authors__author" href={author.url || `/autor/${author.uid}`} key={author.id}>
                 {isFilled.image(author.data?.foto) && <figure><PrismicImage field={author.data?.foto} /></figure>}{author.data?.name}
-            </div>)}</div></>}
+            </Link> : <div className="Noticia__content__content__sidebar__authors__author" key={author.id}>{author.data?.name}</div>)}</div></>}
             {downloads.length > 0 && <><h4 className="h5">Documentos e Informes</h4><div className="Noticia__content__content__sidebar__downloads">{downloads.map(({ title, file }, index) => <PrismicLink field={file} className="button" key={index}><span><Icon icon="download" />{title || "Descargar archivo"}</span></PrismicLink>)}</div></>}
         </>}
-        related={related.length ? related.map((document) => {
-            const image = document.data.gallery?.find(({ image }) => isFilled.image(image))?.image ?? document.data.meta_image;
-            return <div className="swiper-slide" key={document.id}><Link className="BlogCard" href={document.url || `/publicacion/${document.uid}`}>
-                {isFilled.image(image) && <figure><PrismicImage field={image} /></figure>}
-                <div className="BlogCard__tags">{getPublicationCategoryName(document.data.publication_category) && <div className="tag">{getPublicationCategoryName(document.data.publication_category)}</div>}</div>
-                <h3 className="h5">{asText(document.data.title)}</h3>
-                <div className="vermas">Ver más <Icon icon="arrow-top-right" /></div>
-            </Link></div>;
-        }) : null}
+        related={related.length ? related.map((document) => <div className="swiper-slide" key={document.id}>
+            <BlogCard publication={document} />
+        </div>) : null}
     />;
 }
 

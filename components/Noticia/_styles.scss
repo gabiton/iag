@@ -62,6 +62,11 @@
                         align-items: center;
                         gap: 16px;
                         padding: 8px 0;
+                        color: $text_primary;
+                        transition: 0.3s;
+                        &:hover {
+                            color: $brand_blue;
+                        }
                         &:not(:last-child) {
                             border-bottom: 1px solid $border_divider;
                         }
@@ -84,6 +89,13 @@
                 width: 820px;
                 border-left: 1px solid $border_divider;
                 padding: 80px;
+
+                .intro {
+                    font-size: rv(18px, 24px);
+                    font-weight: 400;
+                    letter-spacing: -0.48px;
+                    line-height: 1.33;
+                }
             }
         }
     }
@@ -95,6 +107,11 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 36px;
+        }
+        .swiper-slide {
+            height: auto;
+            .BlogCard {
+            }
         }
     }
 }

@@ -8,6 +8,24 @@
         padding-bottom: 760px;
         > figure {
             @include image-background;
+
+            background: linear-gradient(
+                180deg,
+                var(--brand-navy, #002d57) 0%,
+                var(--gradient-blue-550, #0062bd) 100%
+            );
+            &:after {
+                background: linear-gradient(
+                    180deg,
+                    var(--gradient-blue-700-opacity-0, rgba(1, 73, 141, 0))
+                        54.01%,
+                    var(--gradient-blue-700, #01498d) 100%
+                );
+            }
+            video {
+                mix-blend-mode: lighten;
+                opacity: 0.25;
+            }
         }
         .container {
             display: flex;
@@ -84,6 +102,7 @@
         }
         &__filter {
             display: flex;
+            flex-wrap: wrap;
             gap: 16px;
             border-bottom: 1px solid $border_divider;
             padding-bottom: 24px;
@@ -93,6 +112,11 @@
             }
             .input {
                 flex: 2;
+                min-width: 180px;
+            }
+            @include responsive("tablet-v") {
+                .FilterDropdown { flex-basis: calc(50% - 8px); }
+                .input { flex-basis: 100%; }
             }
             .select,
             .input {
@@ -124,11 +148,17 @@
             }
         }
         &__grid {
+            scroll-margin-top: 120px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
         &__pagination {
+            button:disabled {
+                opacity: 0.4;
+                cursor: default;
+                pointer-events: none;
+            }
             margin-top: 24px;
             display: flex;
             justify-content: space-between;

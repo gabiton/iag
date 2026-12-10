@@ -2,6 +2,10 @@
   "repositoryName": "instituto-argentina-grande",
   "routes": [
     {
+      "type": "autor",
+      "path": "/autor/:uid"
+    },
+    {
       "type": "categoria",
       "path": "/area/:uid"
     },

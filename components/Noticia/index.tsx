@@ -8,6 +8,7 @@ import "swiper/css";
 
 import { Icon } from "../Icon";
 import { BlogCard } from "../BlogCard";
+import { ShareButton } from "@/components/ShareButton";
 
 const blockClass = "Noticia";
 
@@ -19,10 +20,11 @@ type NoticiaProps = {
     related?: ReactNode;
     tags?: ReactNode;
     date?: string | null;
+    shareUrl?: string;
     publicationCategory?: string;
 };
 
-export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, publicationCategory = "Novedad" }: NoticiaProps) => {
+export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, shareUrl, publicationCategory = "Novedad" }: NoticiaProps) => {
     const swiperRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
     const prevButtonRef = useRef<HTMLButtonElement>(null);
@@ -128,12 +130,7 @@ export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, pu
                             <strong>Fecha:</strong> {date ?? "21/07/2026"}
                         </div>}
                         <div className="Noticia__content__daterow__share">
-                            <button className="button button--outline">
-                                <span>
-                                    <Icon icon="share" />
-                                    COMPARTIR
-                                </span>
-                            </button>
+                            {shareUrl && <ShareButton url={shareUrl} title={title || ""} />}
                         </div>
                     </div>
 
