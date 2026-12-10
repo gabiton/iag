@@ -899,7 +899,7 @@ interface NovedadesDocumentData {
  */
 export type NovedadesDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NovedadesDocumentData>, "novedades", Lang>;
 
-type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice | MetodologiaSlice | EquipoSlice
+type PaginaDocumentDataSlicesSlice = PageHeroSlice | MisionSlice | ValoresSlice | QueHacemosSlice | MetodologiaSlice | EquipoSlice | PublicacionesSlice
 
 /**
  * Content for Página documents
@@ -1801,6 +1801,85 @@ type PageHeroSliceVariation = PageHeroSliceDefault
 export type PageHeroSlice = prismic.SharedSlice<"page_hero", PageHeroSliceVariation>;
 
 /**
+ * Primary content in *Publicaciones → Default → Primary*
+ */
+export interface PublicacionesSliceDefaultPrimary {
+	/**
+	 * Tag field in *Publicaciones → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: publicaciones.default.primary.tag
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+	
+	/**
+	 * Título field in *Publicaciones → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: publicaciones.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Tipo de fondo field in *Publicaciones → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Imagen
+	 * - **API ID Path**: publicaciones.default.primary.background_type
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	background_type: prismic.SelectField<"Imagen" | "Video", "filled">;
+	
+	/**
+	 * Imagen de fondo field in *Publicaciones → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: publicaciones.default.primary.background_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	background_image: prismic.ImageField<never>;
+	
+	/**
+	 * Video de fondo field in *Publicaciones → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: publicaciones.default.primary.background_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	background_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for Publicaciones Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Publicaciones
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PublicacionesSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PublicacionesSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Publicaciones*
+ */
+type PublicacionesSliceVariation = PublicacionesSliceDefault
+
+/**
+ * Publicaciones Shared Slice
+ *
+ * - **API ID**: `publicaciones`
+ * - **Description**: Cabecera y listado de publicaciones
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PublicacionesSlice = prismic.SharedSlice<"publicaciones", PublicacionesSliceVariation>;
+
+/**
  * Item in *QueHacemos → Default → Primary → Acordeón*
  */
 export interface QueHacemosSliceDefaultPrimaryItemsItem {
@@ -2141,6 +2220,10 @@ declare module "@prismicio/client" {
 			PageHeroSliceDefaultPrimary,
 			PageHeroSliceVariation,
 			PageHeroSliceDefault,
+			PublicacionesSlice,
+			PublicacionesSliceDefaultPrimary,
+			PublicacionesSliceVariation,
+			PublicacionesSliceDefault,
 			QueHacemosSlice,
 			QueHacemosSliceDefaultPrimaryItemsItem,
 			QueHacemosSliceDefaultPrimary,

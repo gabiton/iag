@@ -29,6 +29,9 @@
             },
             "equipo": {
               "type": "SharedSlice"
+            },
+            "publicaciones": {
+              "type": "SharedSlice"
             }
           }
         },

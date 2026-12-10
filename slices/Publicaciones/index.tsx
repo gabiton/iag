@@ -1,11 +1,15 @@
 ﻿import { BlogCard } from "@/components/BlogCard";
 import { Icon } from "@/components/Icon";
 import { NewsListItem } from "@/components/NewsListItem";
+import { asText, isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import { PrismicImage } from "@prismicio/react";
+import { createClient } from "@/prismicio";
 
 const blockClass = "Publicaciones";
 
 type HeroProps =
-    | { variant: "publications"; tag: string; title: string }
+    | { variant: "publications"; tag: string; title: string; background?: Pick<Content.PublicacionesSlice["primary"], "background_type" | "background_image" | "background_video"> }
     | {
           variant: "author";
           image: string;
@@ -106,10 +110,32 @@ function PublicacionesHero({ hero }: { hero: HeroProps }) {
 
     return (
         <div className="Publicaciones__hero">
+            {hero.background && <figure>
+                {hero.background.background_type === "Video" && isFilled.linkToMedia(hero.background.background_video)
+                    ? <video src={hero.background.background_video.url} poster={hero.background.background_image?.url ?? undefined} playsInline autoPlay muted loop aria-hidden="true" />
+                    : <PrismicImage field={hero.background.background_image} alt="" />}
+            </figure>}
             <div className="container">
-                <div className="tag">{hero.tag}</div>
+                {hero.tag && <div className="tag">{hero.tag}</div>}
                 <h1 className="h3">{hero.title}</h1>
             </div>
         </div>
     );
+}
+
+export default async function PublicacionesSlice({ slice }: { slice: Content.PublicacionesSlice }) {
+    const publications = await createClient().getAllByType("novedades", {
+        orderings: [
+            { field: "my.novedades.date", direction: "desc" },
+            { field: "document.first_publication_date", direction: "desc" },
+        ],
+    });
+
+    return <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+        <Publicaciones hero={{ variant: "publications", tag: slice.primary.tag || "", title: asText(slice.primary.title), background: slice.primary }}>
+            {publications.length
+                ? publications.map((publication) => <BlogCard key={publication.id} publication={publication} />)
+                : <p>Todavía no hay publicaciones.</p>}
+        </Publicaciones>
+    </section>;
 }

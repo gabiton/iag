@@ -1,0 +1,56 @@
+{
+  "description": "Cabecera y listado de publicaciones",
+  "id": "publicaciones",
+  "name": "Publicaciones",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Publicaciones",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {
+        "tag": {
+          "config": {
+            "label": "Tag"
+          },
+          "type": "Text"
+        },
+        "title": {
+          "config": {
+            "label": "Título",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "background_type": {
+          "config": {
+            "default_value": "Imagen",
+            "label": "Tipo de fondo",
+            "options": [
+              "Imagen",
+              "Video"
+            ]
+          },
+          "type": "Select"
+        },
+        "background_image": {
+          "config": {
+            "label": "Imagen de fondo"
+          },
+          "type": "Image"
+        },
+        "background_video": {
+          "config": {
+            "label": "Video de fondo",
+            "select": "media"
+          },
+          "type": "Link"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
