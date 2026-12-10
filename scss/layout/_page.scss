@@ -34,6 +34,7 @@
     border: 1px solid $border_control;
     background: $background_light-base;
     font-family: $secondary-font;
+    white-space: nowrap;
 
     &--white {
         border-color: $border_control;

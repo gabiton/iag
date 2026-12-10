@@ -7,7 +7,7 @@ import { Noticia } from "@/components/Noticia";
 import { BlogCard } from "@/components/BlogCard";
 import { Icon } from "@/components/Icon";
 import { createClient } from "@/prismicio";
-import { getAreaColor } from "@/lib/areaColors";
+import { TagArea } from "@/components/TagArea";
 import { getPublicationCategoryName } from "@/lib/publicationCategory";
 import { buildPageMetadata, getMetadataBase } from "@/lib/seo";
 
@@ -64,7 +64,7 @@ export default async function PublicacionPage({ params }: Props) {
         date={page.data.date
             ? new Intl.DateTimeFormat("es-AR", { timeZone: "UTC" }).format(new Date(`${page.data.date}T00:00:00Z`))
             : null}
-        tags={<>{categories.map((category) => <div key={category.id} className={`tag tag--area-${getAreaColor(category.data?.color)}`}>{category.data?.name}</div>)}</>}
+        tags={<>{categories.map((category) => <TagArea key={category.id} name={category.data?.name} tagName={category.data?.tag_name} color={category.data?.color} />)}</>}
         gallery={images.length ? images.map(({ image }, index) => <div className="swiper-slide" key={index}><PrismicImage field={image} /></div>) : null}
         text={<>
             <PrismicRichText field={page.data.intro} components={{ paragraph: ({ children }) => <p className="intro">{children}</p> }} />

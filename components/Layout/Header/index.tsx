@@ -9,6 +9,7 @@ import {
 } from "../siteSettings";
 import { HeaderLogo } from "./Logo";
 import { getNavigation } from "@/lib/navigation";
+import { SearchButton } from "./SearchButton";
 
 export const Header = async ({
     menuItems,
@@ -29,9 +30,7 @@ export const Header = async ({
                     <div className="header__right">
                         <Menu items={navigation} socialLinks={socialLinks} />
 
-                        <button className="header__right__search">
-                            <Icon icon="search" />
-                        </button>
+                        <SearchButton />
 
                         <a href="" className="button button--green">
                             <span>APOYANOS</span>

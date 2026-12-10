@@ -4,7 +4,8 @@ import type { Content } from "@prismicio/client";
 import { PrismicImage } from "@prismicio/react";
 import Link from "next/link";
 import { getPublicationCategoryName } from "@/lib/publicationCategory";
-import { getAreaColor } from "@/lib/areaColors";
+import { TagArea } from "@/components/TagArea";
+import { TagCategoria } from "@/components/TagCategoria";
 
 const blockClass = "BlogCard";
 
@@ -25,18 +26,13 @@ export const BlogCard = ({
                     {isFilled.image(image) && <PrismicImage field={image} />}
                 </figure>
                 <div className="BlogCard__tags">
-                    {category && <div className="tag">{category}</div>}
+                    <TagCategoria name={category} />
                     {(publication.data.categories ?? []).map(
                         ({ category: area }, index) =>
                             isFilled.contentRelationship(area) &&
                             !area.isBroken &&
                             area.data?.name ? (
-                                <div
-                                    key={`${area.id}-${index}`}
-                                    className={`tag tag--area-${getAreaColor(area.data.color)}`}
-                                >
-                                    {area.data.name}
-                                </div>
+                                <TagArea key={`${area.id}-${index}`} name={area.data.name} tagName={area.data.tag_name} color={area.data.color} />
                             ) : null,
                     )}
                 </div>

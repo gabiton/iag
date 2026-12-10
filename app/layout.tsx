@@ -6,6 +6,7 @@ import { Footer } from "@/components/Layout/Footer";
 import { Newsletter } from "@/slices/Newsletter";
 import { ScrollClasses } from "@/components/ScrollClasses";
 import { getMetadataBase } from "@/lib/seo";
+import { GlobalSearch } from "@/components/GlobalSearch";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({
             <body>
                 <ScrollClasses />
                 <Header></Header>
+                <GlobalSearch />
                 {children}
                 <Newsletter />
                 <Footer />

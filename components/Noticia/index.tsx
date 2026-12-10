@@ -9,6 +9,7 @@ import "swiper/css";
 import { Icon } from "../Icon";
 import { BlogCard } from "../BlogCard";
 import { ShareButton } from "@/components/ShareButton";
+import { TagCategoria } from "@/components/TagCategoria";
 
 const blockClass = "Noticia";
 
@@ -76,7 +77,7 @@ export const Noticia = ({ title, text, gallery, sidebar, related, tags, date, sh
             <div className="container container--large has-darkheader">
                 <div className="Noticia__content">
                     <div className="Noticia__content__tags">
-                        {publicationCategory && <div className="tag">{publicationCategory}</div>}
+                        <TagCategoria name={publicationCategory} />
                         {tags ?? <div className="tag">ECONOMÍA Y PRODUCCIÓN</div>}
                     </div>
                     <h1 className="h3">
