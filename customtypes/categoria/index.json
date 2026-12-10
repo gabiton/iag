@@ -41,6 +41,12 @@
           "label": "Texto corto"
         },
         "type": "Text"
+      },
+      "tag_name": {
+        "config": {
+          "label": "Nombre Tag"
+        },
+        "type": "Text"
       }
     }
   },

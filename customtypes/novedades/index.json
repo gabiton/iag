@@ -59,6 +59,7 @@
                   {
                     "fields": [
                       "name",
+                      "tag_name",
                       "color",
                       "icon"
                     ],

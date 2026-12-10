@@ -197,6 +197,17 @@ interface CategoriaDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	short_text: prismic.KeyTextField;
+	
+	/**
+	 * Nombre Tag field in *Áreas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: categoria.tag_name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag_name: prismic.KeyTextField;
 }
 
 /**
@@ -647,7 +658,7 @@ export interface NovedadesDocumentDataCategoriesItem {
 	 * - **API ID Path**: novedades.categories[].category
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	category: ContentRelationshipFieldWithData<[{"fields":["name","color","icon"],"id":"categoria"}]>;
+	category: ContentRelationshipFieldWithData<[{"fields":["name","tag_name","color","icon"],"id":"categoria"}]>;
 }
 
 /**
@@ -1044,7 +1055,7 @@ export interface AreasSliceDefaultPrimaryAreasItem {
 	 * - **API ID Path**: areas.default.primary.areas[].area
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	area: ContentRelationshipFieldWithData<[{"fields":["name","short_text","icon","color"],"id":"categoria"}]>;
+	area: ContentRelationshipFieldWithData<[{"fields":["name","tag_name","short_text","icon","color"],"id":"categoria"}]>;
 }
 
 /**

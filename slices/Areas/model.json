@@ -35,6 +35,7 @@
                     {
                       "fields": [
                         "name",
+                        "tag_name",
                         "short_text",
                         "icon",
                         "color"
